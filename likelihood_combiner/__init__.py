@@ -1,3 +1,8 @@
+try:
+    from ._version import __version__
+except ImportError:
+    __version__ = "0.0.0+unknown"
+
 from .cluster import *
 from .combiner import *
 from .io import *
@@ -7,6 +12,3 @@ from .plotter import *
 from .reader import *
 from .sensitivity import *
 from .utils import *
-
-from .version import get_version
-__version__ = get_version(pep440=False)

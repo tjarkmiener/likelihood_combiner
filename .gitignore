@@ -17,4 +17,7 @@
 __pycache__/
 *.py[cod]
 
-likelihood_combiner.egg-info/
+*.egg-info/
+build/
+dist/
+likelihood_combiner/_version.py

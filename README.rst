@@ -55,11 +55,11 @@ Clone the LikelihoodCombiner repository:
 Install Package with Anaconda/pypi
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Next, download and install `Anaconda <https://www.anaconda.com/download/>`_\ , or, for a minimal installation, `Miniconda <https://conda.io/miniconda.html>`_. Create a new conda environment that includes all the dependencies for LikelihoodCombiner:
+Next, create a new conda environment using ``conda-forge``:
 
 .. code-block:: bash
 
-   conda env create -f </installation/path>/likelihood_combiner/environment.yml
+   conda create -n lklcom -c conda-forge python=3.12 pip
 
 Finally, install LikelihoodCombiner into the new conda environment with pip:
 
