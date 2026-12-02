@@ -1,52 +1,40 @@
 package:
   name: likelihood_combiner
-  version: "0.5.2"
+  version: "0.5.3"
 
 source:
-  git_url: https://github.com/TjarkMiener/likelihood_combiner
-  git_rev: v0.5.2
+  path: .
 
 build:
-  noarch: generic
+  noarch: python
   number: 0
+  script: "{{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation"
 
 requirements:
-  build:
-    - python>=3.9
-    - matplotlib
-    - numpy>=1.15.0
-    - jupyter
-    - scipy
-    - pandas
-    - pyyaml
-    - pytables
   host:
-    - python>=3.9
-    - matplotlib
-    - numpy>=1.15.0
-    - jupyter
-    - scipy
-    - pandas
-    - pyyaml
-    - pytables
+    - python>=3.12
+    - pip
+    - setuptools>=77
+    - setuptools_scm>=8
   run:
-    - python>=3.9
+    - python>=3.12
     - matplotlib
-    - numpy>=1.15.0
-    - jupyter
+    - numpy
     - scipy
     - pandas
     - pyyaml
     - pytables
-  test:
-    imports:
-      - likelihood_combiner
+
+test:
+  imports:
+    - likelihood_combiner
 
 about:
   home: https://github.com/TjarkMiener/likelihood_combiner
-  license: GPL-3.0 License
+  license: GPL-3.0-only
   license_file: LICENSE
   summary: LikelihoodCombiner combines likelihoods from different experiments.
+
 extra:
   recipe-maintainers:
     - TjarkMiener

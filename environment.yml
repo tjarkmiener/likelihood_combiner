@@ -1,14 +1,14 @@
 # conda env create -f environment.yml
 name: lklcom
 channels:
-    - conda-forge
-    - menpo
+  - conda-forge
 dependencies:
-    - python=3.9
-    - jupyter
-    - matplotlib
-    - numpy>=1.15.0
-    - scipy
-    - pandas
-    - pyyaml
-    - pytables
+  - python>=3.12
+  - pip
+  - jupyter
+  - matplotlib
+  - numpy
+  - scipy
+  - pandas
+  - pyyaml
+  - pytables

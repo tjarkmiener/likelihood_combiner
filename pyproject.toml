@@ -1,3 +1,69 @@
+[build-system]
+requires = ["setuptools>=77", "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lklcom"
+description = "LikelihoodCombiner combines DM-related likelihoods from different experiments."
+readme = "README.rst"
+authors = [{name = "Tjark Miener", email = "tmiener@ucm.es"}]
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+]
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "scipy",
+    "tables",
+]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+tests = ["pytest"]
+docs = [
+    "ipywidgets",
+    "jupyter",
+    "nbsphinx",
+    "sphinx",
+    "sphinx-changelog",
+    "sphinx-rtd-theme",
+]
+dev = ["lklcom[docs,tests]", "towncrier"]
+
+[project.urls]
+repository = "https://github.com/TjarkMiener/likelihood_combiner"
+documentation = "https://lklcom.readthedocs.io/en/latest/"
+
+[project.scripts]
+lklcom-local = "likelihood_combiner.local:main"
+lklcom-cluster = "likelihood_combiner.cluster:main"
+gLike_to_lklcom = "likelihood_combiner.io:_gLike_to_lklcom"
+lklcom_to_gLike = "likelihood_combiner.io:_lklcom_to_gLike"
+gLikeLimits_to_lklcomLimits = "likelihood_combiner.io:_gLikeLimits_to_lklcomLimits"
+merge_to_lklcom = "likelihood_combiner.io:_merge_to_lklcom"
+gloryduck_reducer = "likelihood_combiner.io:_gloryduck_reducer"
+
+[tool.setuptools]
+packages = ["likelihood_combiner"]
+
+[tool.setuptools.package-data]
+likelihood_combiner = ["resources/Bonnivard/*.output", "resources/GeringerSameth/*.txt"]
+
+[tool.setuptools_scm]
+version_file = "likelihood_combiner/_version.py"
+
 [tool.towncrier]
 package = "likelihood_combiner"
 name = "lklcom"
