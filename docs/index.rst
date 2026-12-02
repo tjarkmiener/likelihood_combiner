@@ -12,3 +12,4 @@ Welcome to lklcom's documentation!
    README
    basic_usage
    modules
+   changelog
