@@ -10,3 +10,4 @@ recommonmark
 sphinx>=1.4
 nbsphinx
 sphinx_rtd_theme
+sphinx-changelog
