@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Publication &amp; Citation &#8212; lklcom 1.0.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/lklcom.css?v=de14cdd0" />
+    <link rel="stylesheet" type="text/css" href="../_static/zenodo-icon.css?v=2410d434" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=8d563738"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'citation/index';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://tjarkmiener.github.io/lklcom/_static/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'v1.0.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/Gloryduck_favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Change Log" href="../changelog.html" />
+    <link rel="prev" title="CLI Tools, Plotting &amp; Utilities" href="../api-reference/tools.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 1.0.0 documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 1.0.0 documentation - Home"/>
+  
+  
+</a></div>
+    
+      <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer-guide/index.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api-reference/index.html">
+    API Docs
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Publication & Citation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Change Log
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/tjarkmiener/lklcom" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/lklcom/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://doi.org/10.5281/zenodo.3666281" title="Zenodo" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../_static/zenodo-icon-grey.ico" class="icon-link-image" alt="Zenodo"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://doi.org/10.1088/1475-7516/2026/03/035" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../user-guide/index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer-guide/index.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api-reference/index.html">
+    API Docs
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Publication & Citation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Change Log
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/tjarkmiener/lklcom" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/lklcom/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://doi.org/10.5281/zenodo.3666281" title="Zenodo" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../_static/zenodo-icon-grey.ico" class="icon-link-image" alt="Zenodo"/></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://doi.org/10.1088/1475-7516/2026/03/035" title="Paper" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-file-lines fa-lg" aria-hidden="true"></i><span class="visually-hidden">Paper</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Publication &amp; Citation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="publication-citation">
+<span id="citation"></span><h1>Publication &amp; Citation<a class="headerlink" href="#publication-citation" title="Link to this heading">#</a></h1>
+<section id="the-gloryduck-publication">
+<h2>The Gloryduck Publication<a class="headerlink" href="#the-gloryduck-publication" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">lklcom</span></code> (<strong>LikelihoodCombiner</strong>) was developed within the <strong>Gloryduck</strong> project to perform the global joint likelihood combination presented in:</p>
+<ul class="simple">
+<li><p><em>Combined dark matter search towards dwarf spheroidal galaxies with Fermi-LAT, HAWC, H.E.S.S., MAGIC, and VERITAS</em>, <em>Journal of Cosmology and Astroparticle Physics</em> (<strong>JCAP</strong>), <strong>2026</strong> (03) 035 (<a class="reference external" href="https://doi.org/10.1088/1475-7516/2026/03/035">DOI: 10.1088/1475-7516/2026/03/035</a>, <a class="reference external" href="https://arxiv.org/abs/2508.20229">arXiv:2508.20229</a>).</p></li>
+</ul>
+<p>Dwarf spheroidal galaxies (dSphs) are prime targets for indirect dark matter searches in gamma rays owing to their high dark matter content and low astrophysical background. In the Gloryduck study, observations of dSphs from five gamma-ray observatories—the space-borne <em>Fermi</em>-LAT telescope, the ground-based imaging atmospheric Cherenkov telescope arrays H.E.S.S., MAGIC, and VERITAS, and the HAWC water Cherenkov detector—were analyzed under a common statistical framework and combined with <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> via a global joint likelihood analysis. This five-instrument combination improves the 95% confidence level upper limits on the velocity-weighted dark matter self-annihilation cross section <span class="math notranslate nohighlight">\(\langle \sigma v \rangle\)</span> by up to a factor of 2–3 compared to individual instruments across dark matter particle masses from 5 GeV to 100 TeV.</p>
+</section>
+<section id="id1">
+<h2>Citation<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="citing-the-jcap-paper">
+<h3>Citing the JCAP Paper<a class="headerlink" href="#citing-the-jcap-paper" title="Link to this heading">#</a></h3>
+<p>If you use <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> or results from the Gloryduck project in your research, <strong>please cite the Gloryduck JCAP paper</strong> (<a class="reference external" href="https://doi.org/10.1088/1475-7516/2026/03/035">10.1088/1475-7516/2026/03/035</a>). You can download the official IOP BibTeX file directly: <a class="reference download internal" download="" href="../_downloads/9ca7303c90eac11cabe85dfcec3457b9/IOPEXPORT_BIB_GLORYDUCK.bib"><code class="xref download docutils literal notranslate"><span class="pre">IOPEXPORT_BIB_GLORYDUCK.bib</span></code></a></p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show full BibTeX entry (<code class="docutils literal notranslate"><span class="pre">Abdollahi_2026</span></code>)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@article</span><span class="p">{</span><span class="nl">Abdollahi_2026</span><span class="p">,</span>
+<span class="w">    </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1088/1475-7516/2026/03/035}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{https://doi.org/10.1088/1475-7516/2026/03/035}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">month</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{mar}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">publisher</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{IOP Publishing}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">number</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{03}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">pages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{035}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Abdollahi, S. and Baldini, L. and Bellazzini, R. and Berenji, B. and Bissaldi, E. and</span>
+<span class="s">        Bonino, R. and Bruel, P. and Buson, S. and Charles, E. and Chen, A.W. and Ciprini, S. and</span>
+<span class="s">        Crnogorcevic, M. and Cuoco, A. and D'Ammando, F. and de Angelis, A. and Di Mauro, M. and</span>
+<span class="s">        Di Lalla, N. and Di Venere, L. and Domínguez, A. and Fegan, S.J. and Fiori, A. and Fusco, P. and</span>
+<span class="s">        Gammaldi, V. and Gargano, F. and Gasparrini, D. and Giacchino, F. and Giglietto, N. and</span>
+<span class="s">        Giliberti, M. and Giordano, F. and Giroletti, M. and Grenier, I.A. and Guiriec, S. and</span>
+<span class="s">        Gustafsson, M. and Hays, E. and Hewitt, J.W. and Horan, D. and Katagiri, H. and Kuss, M. and</span>
+<span class="s">        Li, J. and Longo, F. and Loparco, F. and Lorusso, L. and Martí-Devesa, G. and</span>
+<span class="s">        Mazziotta, M.N. and McEnery, J.E. and Mereu, I. and Meyer, M. and Michelson, P.F. and</span>
+<span class="s">        Mirabal, N. and Mitthumsiri, W. and Mizuno, T. and Morselli, A. and Moskalenko, I.V. and</span>
+<span class="s">        Negro, M. and Omodei, N. and Orienti, M. and Orlando, E. and Panzarini, G. and Persic, M. and</span>
+<span class="s">        Pesce-Rollins, M. and Pillera, R. and Porter, T.A. and Principe, G. and Rainò, S. and</span>
+<span class="s">        Rando, R. and Razzano, M. and Reimer, O. and Sánchez-Conde, M. and Saz Parkinson, P.M. and</span>
+<span class="s">        Serini, D. and Suson, D.J. and Torres, D.F. and Zaharijas, G. and Albert, A. and Alfaro, R. and</span>
+<span class="s">        Alvarez, C. and Arteaga-Velázquez, J.C. and Avila Rojas, D. and Ayala Solares, H.A. and</span>
+<span class="s">        Babu, R. and Belmont-Moreno, E. and Caballero-Mora, K.S. and Capistrán, T. and</span>
+<span class="s">        Carramiñana, A. and Casanova, S. and Chaparro-Amaro, O. and Cotti, U. and Cotzomi, J. and</span>
+<span class="s">        Coutiño de León, S. and de la Fuente, E. and Diaz Hernandez, R. and Dingus, B.L. and</span>
+<span class="s">        DuVernois, M.A. and Durocher, M. and Díaz-Vélez, J.C. and Engel, K. and Espinoza, C. and</span>
+<span class="s">        Fan, K.L. and Fraija, N. and García-González, J.A. and Garfias, F. and González, M.M. and</span>
+<span class="s">        Goodman, J.A. and Harding, J.P. and Hernandez, S. and Herzog, I. and Hinton, J. and</span>
+<span class="s">        Huang, D. and Hueyotl-Zahuantitla, F. and Hüntemeyer, P. and Iriarte, A. and Joshi, V. and</span>
+<span class="s">        Kaufmann, S. and Kieda, D. and Kunde, G.J. and Lara, A. and Lee, J. and León Vargas, H. and</span>
+<span class="s">        Linnemann, J.T. and Longinotti, A.L. and Luis-Raya, G. and Lundeen, J. and Malone, K. and</span>
+<span class="s">        Martinez, O. and Martínez-Castro, J. and Martínez-Huerta, H. and Matthews, J.A. and</span>
+<span class="s">        Miranda-Romagnoli, P. and Morales-Soto, J.A. and Moreno, E. and Mostafá, M. and</span>
+<span class="s">        Nayerhoda, A. and Nellen, L. and Nisa, M.U. and Noriega-Papaqui, R. and Olivera-Nieto, L. and</span>
+<span class="s">        Omodei, N. and Peisker, A. and Pérez Araujo, Y. and Pérez-Pérez, E.G. and Rho, C.D. and</span>
+<span class="s">        Rosa-González, D. and Salazar, H. and Salazar-Gallegos, D. and Sandoval, A. and</span>
+<span class="s">        Schneider, M. and Serna-Franco, J. and Smith, A.J. and Son, Y. and Springer, R.W. and</span>
+<span class="s">        Tibolla, O. and Tollefson, K. and Torres, I. and Torres-Escobedo, R. and Turner, R. and</span>
+<span class="s">        Ureña-Mena, F. and Varela, E. and Villaseñor, L. and Wang, X. and Watson, I.J. and</span>
+<span class="s">        Whitaker, K. and Willox, E. and Yu, S. and Yun-Cárcamo, S. and Zhou, H. and Aharonian, F. and</span>
+<span class="s">        Ait Benkhali, F. and Armand, C. and Aschersleben, J. and Backes, M. and Barbosa Martins, V. and</span>
+<span class="s">        Batzofin, R. and Becherini, Y. and Berge, D. and Bi, B. and Böttcher, M. and Boisson, C. and</span>
+<span class="s">        Bolmont, J. and de Bony de Lavergne, M. and Borowska, J. and Bouyahiaoui, M. and</span>
+<span class="s">        Bradascio, F. and Breuhaus, M. and Brun, F. and Bruno, B. and Bulik, T. and</span>
+<span class="s">        Burger-Scheidlin, C. and Caroff, S. and Casanova, S. and Cecil, R. and Celic, J. and</span>
+<span class="s">        Cerruti, M. and Chand, T. and Chandra, S. and Chen, A. and Chibueze, J. and Chibueze, O. and</span>
+<span class="s">        Cotter, G. and Dai, S. and Damascene Mbarubucyeye, J. and Dmytriiev, A. and Doroshenko, V. and</span>
+<span class="s">        Ernenwein, J.-P. and Fichet de Clairfontaine, G. and Filipovic, M. and Fontaine, G. and</span>
+<span class="s">        Füßling, M. and Funk, S. and Gabici, S. and Ghafourizadeh, S. and Giavitto, G. and</span>
+<span class="s">        Glawion, D. and Glicenstein, J.F. and Grolleron, G. and Haerer, L. and Hinton, J.A. and</span>
+<span class="s">        Hofmann, W. and Holch, T.L. and Holler, M. and Horns, D. and Jamrozy, M. and Jankowsky, F. and</span>
+<span class="s">        Jardin-Blicq, A. and Joshi, V. and Jung-Richardt, I. and Kasai, E. and Katarzyński, K. and</span>
+<span class="s">        Khatoon, R. and Khélifi, B. and Kluźniak, W. and Komin, Nu. and Kostunin, D. and Lang, R.G. and</span>
+<span class="s">        Le Stum, S. and Leitl, F. and Lemière, A. and Lemoine-Goumard, M. and Lenain, J.-P. and</span>
+<span class="s">        Leuschner, F. and Lohse, T. and Luashvili, A. and Lypova, I. and Mackey, J. and Malyshev, D. and</span>
+<span class="s">        Malyshev, D. and Marandon, V. and Marchegiani, P. and Marx, R. and Meyer, M. and</span>
+<span class="s">        Mitchell, A. and Moderski, R. and Montanari, A. and Moulin, E. and Nakashima, K. and</span>
+<span class="s">        de Naurois, M. and Niemiec, J. and Priyana Noel, A. and Oakes, L. and O'Brien, P. and</span>
+<span class="s">        Ohm, S. and Olivera-Nieto, L. and de Ona Wilhelmi, E. and Ostrowski, M. and Panny, S. and</span>
+<span class="s">        Panter, M. and Parsons, R.D. and Poireau, V. and Prokhorov, D.A. and Pühlhofer, G. and</span>
+<span class="s">        Quirrenbach, A. and Reichherzer, P. and Reimer, A. and Reimer, O. and Rieger, F. and</span>
+<span class="s">        Rinchiuso, L. and Rowell, G. and Rudak, B. and Sahakian, V. and Sailer, S. and</span>
+<span class="s">        Santangelo, A. and Sasaki, M. and Schäfer, J. and Schwanke, U. and Shapopi, J.N.S. and</span>
+<span class="s">        Sol, H. and Specovius, A. and Spencer, S. and Stawarz, Ł. and Steenkamp, R. and</span>
+<span class="s">        Steinmassl, S. and Steppa, C. and Sushch, I. and Suzuki, H. and Takahashi, T. and Tanaka, T. and</span>
+<span class="s">        Tavernier, T. and Taylor, A.M. and Terrier, R. and Thorpe-Morgan, C. and van Eldik, C. and</span>
+<span class="s">        Vecchi, M. and Veh, J. and Venter, C. and Vink, J. and Wach, T. and Wagner, S.J. and</span>
+<span class="s">        Wierzcholska, A. and Wong, Yu Wun and Zacharias, M. and Zargaryan, D. and Zdziarski, A.A. and</span>
+<span class="s">        Zech, A. and Zouari, S. and Żywucka, N. and Abe, H. and Abe, S. and Acciari, V.A. and</span>
+<span class="s">        Agudo, I. and Aniello, T. and Ansoldi, S. and Antonelli, L.A. and Arbet Engels, A. and</span>
+<span class="s">        Arcaro, C. and Artero, M. and Asano, K. and Baack, D. and Babić, A. and Baquero, A. and</span>
+<span class="s">        Barres de Almeida, U. and Barrio, J.A. and Batković, I. and Baxter, J. and</span>
+<span class="s">        Becerra González, J. and Bednarek, W. and Bernardini, E. and Bernardos, M. and Bernete, J. and</span>
+<span class="s">        Berti, A. and Bigongiari, C. and Biland, A. and Blanch, O. and Bonnoli, G. and Bošnjak, Ž. and</span>
+<span class="s">        Burelli, I. and Busetto, G. and Campoy Ordaz, A. and Carosi, A. and Carosi, R. and</span>
+<span class="s">        Carretero-Castrillo, M. and Castro-Tirado, A.J. and Ceribella, G. and Chai, Y. and</span>
+<span class="s">        Cifuentes, A. and Cikota, S. and Colombo, E. and Contreras, J.L. and Cortina, J. and</span>
+<span class="s">        Covino, S. and D'Amico, G. and D'Elia, V. and Da Vela, P. and Dazzi, F. and De Angelis, A. and</span>
+<span class="s">        De Lotto, B. and Del Popolo, A. and Delfino, M. and Delgado, J. and Delgado Mendez, C. and</span>
+<span class="s">        Depaoli, D. and Di Pierro, F. and Di Venere, L. and Dominis Prester, D. and Donini, A. and</span>
+<span class="s">        Dorner, D. and Doro, M. and Elsaesser, D. and Emery, G. and Escudero, J. and Fariña, L. and</span>
+<span class="s">        Fattorini, A. and Foffano, L. and Font, L. and Fröse, S. and Fukami, S. and Fukazawa, Y. and</span>
+<span class="s">        García López, R.J. and Garczarczyk, M. and Gasparyan, S. and Gaug, M. and</span>
+<span class="s">        Giesbrecht Paiva, J.G. and Giglietto, N. and Giordano, F. and Gliwny, P. and Godinović, N. and</span>
+<span class="s">        Grau, R. and Green, D. and Green, J.G. and Hadasch, D. and Hahn, A. and Hassan, T. and</span>
+<span class="s">        Heckmann, L. and Herrera, J. and Hrupec, D. and Hütten, M. and Imazawa, R. and Inada, T. and</span>
+<span class="s">        Iotov, R. and Ishio, K. and Jiménez Martínez, I. and Jormanainen, J. and Kerszberg, D. and</span>
+<span class="s">        Kluge, G.W. and Kobayashi, Y. and Kouch, P.M. and Kubo, H. and Kushida, J. and</span>
+<span class="s">        Láinez Lezáun, M. and Lamastra, A. and Leone, F. and Lindfors, E. and Lombardi, S. and</span>
+<span class="s">        Longo, F. and López-Coto, R. and López-Moya, M. and López-Oramas, A. and Loporchio, S. and</span>
+<span class="s">        Lorini, A. and Machado de Oliveira Fraga, B. and Majumdar, P. and Makariev, M. and</span>
+<span class="s">        Maneva, G. and Mang, N. and Manganaro, M. and Mangano, S. and Mannheim, K. and Mariotti, M. and</span>
+<span class="s">        Martínez, M. and Mas-Aguilar, A. and Mazin, D. and Menchiari, S. and Mender, S. and</span>
+<span class="s">        Miceli, D. and Miener, T. and Miranda, J.M. and Mirzoyan, R. and Molero González, M. and</span>
+<span class="s">        Molina, E. and Mondal, H.A. and Moralejo, A. and Morcuende, D. and Nanci, C. and</span>
+<span class="s">        Neustroev, V. and Nievas Rosillo, M. and Nigro, C. and Nilsson, K. and Nishijima, K. and</span>
+<span class="s">        Njoh Ekoume, T. and Noda, K. and Nozaki, S. and Ohtani, Y. and Okumura, A. and</span>
+<span class="s">        Otero-Santos, J. and Paiano, S. and Palatiello, M. and Paneque, D. and Paoletti, R. and</span>
+<span class="s">        Paredes, J.M. and Pavletić, L. and Persic, M. and Pihet, M. and Pirola, G. and Podobnik, F. and</span>
+<span class="s">        Prada Moroni, P.G. and Prandini, E. and Principe, G. and Priyadarshi, C. and Rhode, W. and</span>
+<span class="s">        Ribó, M. and Rico, J. and Righi, C. and Sahakyan, N. and Saito, T. and Satalecka, K. and</span>
+<span class="s">        Saturni, F.G. and Schleicher, B. and Schmidt, K. and Schmuckermaier, F. and Schubert, J.L. and</span>
+<span class="s">        Schweizer, T. and Sciaccaluga, A. and Sitarek, J. and Sliusar, V. and Sobczynska, D. and</span>
+<span class="s">        Spolon, A. and Stamerra, A. and Strišković, J. and Strom, D. and Strzys, M. and Suda, Y. and</span>
+<span class="s">        Suutarinen, S. and Tajima, H. and Takahashi, M. and Takeishi, R. and Tavecchio, F. and</span>
+<span class="s">        Temnikov, P. and Terauchi, K. and Terzić, T. and Teshima, M. and Tosti, L. and Truzzi, S. and</span>
+<span class="s">        Tutone, A. and Ubach, S. and van Scherpenberg, J. and Vazquez Acosta, M. and Ventura, S. and</span>
+<span class="s">        Verguilov, V. and Viale, I. and Vigorito, C.F. and Vitale, V. and Vovk, I. and Walter, R. and</span>
+<span class="s">        Will, M. and Wunderlich, C. and Yamamoto, T. and Acharyya, A. and Adams, C.B. and Archer, A. and</span>
+<span class="s">        Bangale, P. and Bartkoske, J.T. and Batista, P. and Benbow, W. and Buckley, J.H. and</span>
+<span class="s">        Chen, Y. and Christiansen, J.L. and Chromey, A.J. and Errando, M. and Escobar Godoy, M. and</span>
+<span class="s">        Falcone, A. and Feldman, S. and Feng, Q. and Finley, J.P. and Foote, G.M. and Fortson, L. and</span>
+<span class="s">        Furniss, A. and Gallagher, G. and Giuri, C. and Hanlon, W. and Hervet, O. and Hinrichs, C.E. and</span>
+<span class="s">        Hoang, J. and Holder, J. and Hughes, Z. and Humensky, T.B. and Jin, W. and Johnson, M.N. and</span>
+<span class="s">        Kaaret, P. and Kertzman, M. and Kherlakian, M. and Kieda, D. and Kleiner, T.K. and</span>
+<span class="s">        Korzoun, N. and Krennrich, F. and Kumar, S. and Lundy, M. and Maier, G. and McGrath, C.E. and</span>
+<span class="s">        Millard, M.J. and Millis, J. and Mooney, C.L. and Moriarty, P. and Mukherjee, R. and</span>
+<span class="s">        Nieto, D. and O'Brien, S. and Ong, R.A. and Pohl, M. and Pueschel, E. and Quinn, J. and</span>
+<span class="s">        Rabinowitz, P.L. and Ragan, K. and Reynolds, P.T. and Ribeiro, D. and Roache, E. and</span>
+<span class="s">        Ryan, J.L. and Sadeh, I. and Saha, L. and Santander, M. and Sembroski, G.H. and Shang, R. and</span>
+<span class="s">        Splettstoesser, M. and Tak, D. and Talluri, A.K. and Tucci, J.V. and Vassiliev, V.V. and</span>
+<span class="s">        Weinstein, A. and Williams, D.A. and Wong, S.L. and The Fermi-LAT collaboration and</span>
+<span class="s">        The HAWC collaboration and The H.E.S.S. collaboration and The MAGIC collaboration and</span>
+<span class="s">        The VERITAS collaboration}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Combined dark matter search towards dwarf spheroidal galaxies with Fermi-LAT, HAWC, H.E.S.S., MAGIC, and VERITAS}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Journal of Cosmology and Astroparticle Physics}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="citing-the-software">
+<h3>Citing the Software<a class="headerlink" href="#citing-the-software" title="Link to this heading">#</a></h3>
+<p>If <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> is used in your studies, please also cite the <strong>software archive on Zenodo</strong> using the concept DOI <a class="reference external" href="https://doi.org/10.5281/zenodo.3666281">10.5281/zenodo.3666281</a> (which always resolves to the latest release, or select the version-specific DOI from <a class="reference external" href="https://zenodo.org/search?q=parent.id:3666281&amp;sort=version&amp;f=allversions:true">all Zenodo versions</a> for exact reproducibility). You can download the Zenodo BibTeX file directly: <a class="reference download internal" download="" href="../_downloads/481cad48d803ea160ba134e1311898c0/ZENODOEXPORT_BIB_LKLCOM.bib"><code class="xref download docutils literal notranslate"><span class="pre">ZENODOEXPORT_BIB_LKLCOM.bib</span></code></a></p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show full BibTeX entry (<code class="docutils literal notranslate"><span class="pre">lklcom_software</span></code>)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@software</span><span class="p">{</span><span class="nl">lklcom_software</span><span class="p">,</span>
+<span class="w">    </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Miener, Tjark and Nieto, Daniel}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{{LklCom: Combining likelihoods from different experiments.}}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">month</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{mar}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2021}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">publisher</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Zenodo}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.5281/zenodo.3666281}</span><span class="p">,</span>
+<span class="w">    </span><span class="na">url</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{https://doi.org/10.5281/zenodo.3666281}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+</section>
+<section id="authors-and-maintainers">
+<span id="id2"></span><h2>Authors and Maintainers<a class="headerlink" href="#authors-and-maintainers" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">lklcom</span></code> is primarily developed and maintained by <strong>Tjark Miener</strong>, currently a European MOMENTUM postdoctoral researcher at <a class="reference external" href="https://www.iaa.csic.es">Instituto de Astrofísica de Andalucía (IAA-CSIC)</a> (originally initiated with <a class="reference external" href="https://orcid.org/0000-0003-3343-0755">Daniel Nieto</a> at Universidad Complutense de Madrid). Feedback, suggestions, issue reports, and contributions—as well as technical or scientific collaborations aimed at improving the package and its applications—are very welcome.</p>
+<div class="note admonition">
+<p class="admonition-title">Tjark Miener</p>
+<div class="text-center docutils container">
+<p><a class="reference external" href="mailto:tmiener&#37;&#52;&#48;iaa&#46;csic&#46;es"><img alt="Email" class="dark-light" src="https://img&#46;shields&#46;io/badge/Email-tmiener&#37;&#52;&#48;iaa&#46;csic&#46;es-D14836?style=flat-square&amp;logo=minutemailer&amp;logoColor=white" /></a> <a class="reference external" href="https://orcid.org/0000-0003-1821-7964"><img alt="ORCID" class="dark-light" src="https://img.shields.io/badge/ORCID-0000--0003--1821--7964-a6ce39?style=flat-square&amp;logo=orcid&amp;logoColor=white" /></a> <a class="reference external" href="https://github.com/tjarkmiener"><img alt="GitHub" class="dark-light" src="https://img.shields.io/badge/GitHub-tjarkmiener-181717?style=flat-square&amp;logo=github&amp;logoColor=white" /></a> <a class="reference external" href="https://www.linkedin.com/in/tjark-miener-1391482b7/"><img alt="LinkedIn" class="dark-light" src="https://img.shields.io/badge/LinkedIn-Tjark_Miener-0A66C2?style=flat-square&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSAzYTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0bS0uNSAxNS41di01LjNhMy4yNiAzLjI2IDAgMCAwLTMuMjYtMy4yNmMtLjg1IDAtMS44NC41Mi0yLjI4IDEuM3YtMS4xMWgtMi43OXY4LjM3aDIuNzl2LTQuOTNjMC0uNzcuNjItMS40IDEuMzktMS40YTEuNCAxLjQgMCAwIDEgMS40IDEuNHY0LjkzaDIuNzVNNi44OCA4LjU2YTEuNjggMS42OCAwIDAgMCAxLjY4LTEuNjhjMC0uOTMtLjc1LTEuNjktMS42OC0xLjY5YTEuNjkgMS42OSAwIDAgMC0xLjY5IDEuNjljMCAuOTMuNzYgMS42OCAxLjY5IDEuNjhtMS4zOSA5Ljk0di04LjM3SDUuNXY4LjM3aDIuNzd6Ii8%2BPC9zdmc%2B" /></a></p>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../api-reference/tools.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">CLI Tools, Plotting &amp; Utilities</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../changelog.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Change Log</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-gloryduck-publication">The Gloryduck Publication</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Citation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#citing-the-jcap-paper">Citing the JCAP Paper</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#citing-the-software">Citing the Software</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#authors-and-maintainers">Authors and Maintainers</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/citation/index.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Tjark Miener.  Last updated 03 Dec 2026 20:48.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
