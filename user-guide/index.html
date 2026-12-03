@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>User Guide &#8212; lklcom 0.5.4.dev64+gef4ba229e documentation</title>
+    <title>User Guide &#8212; lklcom 0.5.4.dev66+gbf37a191f documentation</title>
   
   
   
@@ -30,6 +30,10 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/lklcom.css?v=de14cdd0" />
     <link rel="stylesheet" type="text/css" href="../_static/zenodo-icon.css?v=2410d434" />
@@ -40,11 +44,11 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ab0db7a"></script>
+    <script src="../_static/documentation_options.js?v=696a9c27"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user-guide/index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
@@ -57,12 +61,12 @@
     <link rel="icon" href="../_static/Gloryduck_favicon.ico"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Basic usage of lklcom" href="basic_usage.html" />
+    <link rel="next" title="LklCom tutorials" href="auto_tutorials/index.html" />
     <link rel="prev" title="Home" href="../index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.4.dev64+gef4ba229e" />
+  <meta name="docsearch:version" content="0.5.4.dev66+gbf37a191f" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -132,8 +136,8 @@
     
     
     
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev64+gef4ba229e documentation - Home"/>
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev64+gef4ba229e documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev66+gbf37a191f documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev66+gbf37a191f documentation - Home"/>
   
   
 </a></div>
@@ -455,7 +459,10 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="basic_usage.html">Basic usage of lklcom</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="auto_tutorials/index.html">LklCom tutorials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="auto_tutorials/basic_usage.html"><strong>Tutorial 1</strong> Basic usage of <code class="docutils literal notranslate"><span class="pre">lklcom</span></code></a></li>
+</ul>
+</details></li>
 </ul>
 </div>
 </nav></div>
@@ -574,7 +581,7 @@ $<span class="w"> </span>lklcom-run-cluster<span class="w"> </span>your_config.y
 <section id="mock-data">
 <h4>Mock Data<a class="headerlink" href="#mock-data" title="Link to this heading">#</a></h4>
 <p>The mock data included in the repository were produced with <a class="reference external" href="https://github.com/javierrico/gLike/">gLike</a> using its <a class="reference external" href="https://github.com/javierrico/gLike/tree/master/data">example mock data</a>. These files <strong>do not</strong> correspond to IACT observations of Segue 1 or Ursa Major II and are provided solely for testing the framework.</p>
-<p>For a step-by-step walkthrough of J-factor handling, likelihood readers, stacked analysis, and upper-limit plotting, see the <a class="reference internal" href="basic_usage.html"><span class="doc">Basic Usage Tutorial</span></a>.</p>
+<p>For a step-by-step walkthrough of J-factor handling, likelihood readers, stacked analysis, and upper-limit plotting, see the <a class="reference internal" href="auto_tutorials/index.html"><span class="doc">LklCom tutorials</span></a>.</p>
 <div class="toctree-wrapper compound">
 </div>
 </section>
@@ -602,11 +609,11 @@ $<span class="w"> </span>lklcom-run-cluster<span class="w"> </span>your_config.y
       </div>
     </a>
     <a class="right-next"
-       href="basic_usage.html"
+       href="auto_tutorials/index.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Basic usage of lklcom</p>
+        <p class="prev-next-title">LklCom tutorials</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -675,7 +682,7 @@ $<span class="w"> </span>lklcom-run-cluster<span class="w"> </span>your_config.y
 
   <p class="copyright">
     
-      © Copyright Tjark Miener.  Last updated 03 Dec 2026 15:19.
+      © Copyright Tjark Miener.  Last updated 03 Dec 2026 16:49.
       <br/>
     
   </p>

@@ -77,9 +77,9 @@ Mock Data
 
 The mock data included in the repository were produced with `gLike <https://github.com/javierrico/gLike/>`_ using its `example mock data <https://github.com/javierrico/gLike/tree/master/data>`_. These files **do not** correspond to IACT observations of Segue 1 or Ursa Major II and are provided solely for testing the framework.
 
-For a step-by-step walkthrough of J-factor handling, likelihood readers, stacked analysis, and upper-limit plotting, see the :doc:`Basic Usage Tutorial <basic_usage>`.
+For a step-by-step walkthrough of J-factor handling, likelihood readers, stacked analysis, and upper-limit plotting, see the :doc:`LklCom tutorials <auto_tutorials/index>`.
 
 .. toctree::
    :hidden:
 
-   basic_usage
+   auto_tutorials/index

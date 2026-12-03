@@ -33,7 +33,7 @@
       :link: user-guide/index
       :link-type: doc
 
-      Install the latest ``lklcom`` version, run command-line analyses, and explore the tutorial.
+      Install the latest ``lklcom`` version, run command-line analyses, and explore the tutorials.
 
    .. grid-item-card:: Developer Guide
       :link: developer-guide/index
