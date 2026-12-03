@@ -14,14 +14,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04]
-        python-version: ["3.12", "3.13", "3.14", "3.15"]
         include:
+          - os: ubuntu-24.04
+            python-version: "3.12"
+            pixi-environment: test-py312
           - os: macos-latest
             python-version: "3.12"
+            pixi-environment: test-py312
+          - os: ubuntu-24.04
+            python-version: "3.13"
+            pixi-environment: test-py313
+          - os: ubuntu-24.04
+            python-version: "3.14"
+            pixi-environment: test-py314
+          - os: ubuntu-24.04
+            python-version: "3.15"
+            pixi-environment: test-py315
     runs-on: ${{ matrix.os }}
-    env:
-      PIXI_ENV: test-py${{ replace(matrix.python-version, '.', '') }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,12 +38,12 @@ jobs:
       - name: Set up Pixi
         uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          environments: ${{ env.PIXI_ENV }}
+          environments: ${{ matrix.pixi-environment }}
       - name: Run tests
         run: |
-          pixi run -e "${PIXI_ENV}" python --version | grep -F "Python ${{ matrix.python-version }}."
-          (cd /tmp && pixi run --manifest-path "${GITHUB_WORKSPACE}/pixi.toml" -e "${PIXI_ENV}" python -c "import likelihood_combiner; print(likelihood_combiner.__version__)")
-          pixi run -e "${PIXI_ENV}" test
+          pixi run -e "${{ matrix.pixi-environment }}" python --version | grep -F "Python ${{ matrix.python-version }}."
+          (cd /tmp && pixi run --manifest-path "${GITHUB_WORKSPACE}/pixi.toml" -e "${{ matrix.pixi-environment }}" python -c "import likelihood_combiner; print(likelihood_combiner.__version__)")
+          pixi run -e "${{ matrix.pixi-environment }}" test
 
   pip:
     strategy:
