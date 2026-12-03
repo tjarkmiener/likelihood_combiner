@@ -135,49 +135,46 @@ class LklCom_hdf5(LklCom):
                         likelihood or ts values (ascending).
         """
 
-        # Opening the hdf5 file.
-        h5 = tables.open_file(self.combination_data, "r")
-
         # Initializing of the nested dictionary.
         tstables = {}
         for source in self.logJ:
             tstables[source] = {}
-        for source, collaboration in self.combination_info:
-            # Initializing of the returning dictionary.
-            tstables[source][collaboration] = {}
 
-            # Getting the table from the lklcom hdf5 file.
-            table_name = "data" if simulation == 0 else f"simu_{simulation}"
-            table = eval(
-                f"h5.root.{collaboration}.{source}.{self.channel}.{table_name}"
-            )
+        # Opening the hdf5 file.
+        with tables.open_file(self.combination_data, "r") as h5:
+            for source, collaboration in self.combination_info:
+                # Initializing of the returning dictionary.
+                tstables[source][collaboration] = {}
 
-            # Reading the data from the table.
-            masses = np.array(table.cols._f_col("masses"))
-            ts_values = np.array(table.cols._f_col("ts_values"))
-            # The first element of the first row correspond to the logJ-Factor and to the sigmav range.
-            logJ_from_table = np.float32(masses[0])
-            # Delete the logJ-factor of the
-            masses = np.array(masses[1:], dtype=np.float32)
-            # The first element of the first row correspond to the logJ-Factor.
-            sigmav_range = np.float32(ts_values[0])
-            # Delete the logJ-factor of the
-            ts_values = np.array(ts_values[1:], dtype=np.float32)
-
-            # Delete the first entry, so only TS values are stored in ts_val.
-            # Re-scale the sigmav values, if the logJ is not matching with the total logJ-Factor.
-            if self.logJ[source][collaboration] != logJ_from_table:
-                sigmav_range *= np.power(10.0, logJ_from_table) / np.power(
-                    10.0, self.logJ[source][collaboration]
+                # Getting the table from the lklcom hdf5 file.
+                table_name = "data" if simulation == 0 else f"simu_{simulation}"
+                table = h5.get_node(
+                    f"/{collaboration}/{source}/{self.channel}/{table_name}"
                 )
 
-            # Store the arrays in the dictionary.
-            tstables[source][collaboration]["masses"] = masses
-            tstables[source][collaboration]["sigmav_range"] = sigmav_range
-            tstables[source][collaboration]["ts_values"] = ts_values
+                # Reading the data from the table.
+                masses = table.col("masses")
+                ts_values = table.col("ts_values")
+                # The first element of the first row correspond to the logJ-Factor and to the sigmav range.
+                logJ_from_table = np.float32(masses[0])
+                # Delete the logJ-factor of the
+                masses = np.array(masses[1:], dtype=np.float32)
+                # The first element of the first row correspond to the logJ-Factor.
+                sigmav_range = np.float32(ts_values[0])
+                # Delete the logJ-factor of the
+                ts_values = np.array(ts_values[1:], dtype=np.float32)
 
-        # Closing hdf5 file.
-        h5.close()
+                # Delete the first entry, so only TS values are stored in ts_val.
+                # Re-scale the sigmav values, if the logJ is not matching with the total logJ-Factor.
+                if self.logJ[source][collaboration] != logJ_from_table:
+                    sigmav_range *= np.power(10.0, logJ_from_table) / np.power(
+                        10.0, self.logJ[source][collaboration]
+                    )
+
+                # Store the arrays in the dictionary.
+                tstables[source][collaboration]["masses"] = masses
+                tstables[source][collaboration]["sigmav_range"] = sigmav_range
+                tstables[source][collaboration]["ts_values"] = ts_values
 
         return tstables
 
