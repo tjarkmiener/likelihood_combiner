@@ -6,7 +6,12 @@ Helper functions, which might be useful.
 
 import numpy as np
 
+from lklcom.cli.output import is_quiet
+from lklcom.cli.progress import create_progress_bar
+
 __all__ = ["get_sigmav_range", "progress_bar", "round_sigmav_range"]
+
+_legacy_progress_task = None
 
 
 def get_sigmav_range(
@@ -74,7 +79,7 @@ def round_sigmav_range(sigmav_range, precision=3):
 
 def progress_bar(current_value, total):
     """
-    Print progress bar in parallel processing mode.
+    Display or update a progress bar in parallel processing mode.
 
     Parameters
     ----------
@@ -83,10 +88,26 @@ def progress_bar(current_value, total):
     total: int
         total number of simulation.
     """
+    global _legacy_progress_task
 
-    increments = 50
-    percentual = (current_value / total) * 100
-    i = int(percentual // (100 / increments))
-    percentual = int(percentual)
-    text = "\r[{0: <{1}}] {2}%".format("=" * i, increments, percentual)
-    print(text, end="\n" if percentual == 100 else "")
+    if total <= 0 or is_quiet():
+        return
+
+    progress = create_progress_bar()
+    if _legacy_progress_task is None:
+        progress.start()
+        _legacy_progress_task = progress.add_task(
+            "[bold cyan]Combining...",
+            total=total,
+            completed=0,
+            metrics="[dim]sim:[/] 0",
+        )
+
+    progress.update(
+        _legacy_progress_task,
+        completed=current_value,
+        metrics=f"[dim]sim:[/] {current_value}/{total}",
+    )
+    if current_value >= total:
+        progress.stop()
+        _legacy_progress_task = None

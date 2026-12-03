@@ -4,6 +4,7 @@ jfactor.py
 Collection of classes to handle the J-Fator.
 """
 
+import logging
 import os
 
 import numpy as np
@@ -11,6 +12,8 @@ import tables
 from scipy.interpolate import interp1d
 
 __all__ = ["Bonnivard", "Custom", "GeringerSameth", "JFactor"]
+
+logger = logging.getLogger(__name__)
 
 
 class JFactor:
@@ -243,6 +246,11 @@ class JFactor:
                         and file_info[0] == self.channel
                     ):
                         combination_info.append((file_info[1], file_info[2]))
+        logger.debug(
+            "Resolved %d source-collaboration combination(s) for channel '%s'",
+            len(combination_info),
+            self.channel,
+        )
         return combination_info
 
 

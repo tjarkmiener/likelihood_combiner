@@ -5,12 +5,18 @@ Functions to translate between gLike text (.txt) and lklcom HDF5 data formats.
 """
 
 import argparse
+import logging
 import os
 import tarfile
+import time
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import tables
+
+from lklcom.cli.output import plural
+from lklcom.cli.progress import _iter_with_progress
 
 __all__ = [
     "gLikeLimits_to_lklcomLimits",
@@ -20,6 +26,8 @@ __all__ = [
     "merge_to_lklcom",
     "write_to_lklcom",
 ]
+
+logger = logging.getLogger(__name__)
 
 
 def write_to_lklcom(
@@ -119,7 +127,7 @@ def write_to_lklcom(
             table.flush()
 
 
-def gLike_to_lklcom(input_dir, output_file, mode="w"):
+def gLike_to_lklcom(input_dir, output_file, mode="w", quiet=None):
     """
     Translate gLike txt files into an lklcom hdf5 file.
 
@@ -133,6 +141,8 @@ def gLike_to_lklcom(input_dir, output_file, mode="w"):
         path to the lklcom hdf5 file.
     mode: str
         mode to open the lklcom hdf5 file.
+    quiet: bool or None, optional
+        Whether to hide progress bars. Default is ``None``.
     """
 
     # Deleting the output file, when the mode "w" (write) is selected.
@@ -143,10 +153,17 @@ def gLike_to_lklcom(input_dir, output_file, mode="w"):
         if os.path.isfile(output_file):
             os.remove(output_file)
 
+    start = time.perf_counter()
     # Getting the txt files of the input directory.
-    files = np.array([x for x in os.listdir(input_dir) if x.endswith(".txt")])
+    files = sorted(x for x in os.listdir(input_dir) if x.endswith(".txt"))
     # Looping over the files and store the likelihood or ts tables into the lklcom hdf5 file.
-    for counter, file in enumerate(files):
+    for file in _iter_with_progress(
+        files,
+        description=f"Converting [{Path(output_file).name}]...",
+        label_name="file",
+        quiet=quiet,
+        min_items=2,
+    ):
         # Parsing the file name.
         file_info = file.replace(".txt", "").split("_")
         file_info[2] = file_info[2].replace("-", "")
@@ -186,6 +203,13 @@ def gLike_to_lklcom(input_dir, output_file, mode="w"):
             simulation=simulation,
         )
 
+    logger.info(
+        "Converted %s to %s in %.3g s",
+        plural(len(files), "file"),
+        output_file,
+        time.perf_counter() - start,
+    )
+
 
 def _gLike_to_lklcom():
     """
@@ -206,7 +230,7 @@ def _gLike_to_lklcom():
     gLike_to_lklcom(input_dir=args.input, output_file=args.output, mode=args.mode)
 
 
-def lklcom_to_gLike(input_file, output_dir, reduce=True):
+def lklcom_to_gLike(input_file, output_dir, reduce=True, quiet=None):
     """
     Translate an lklcom hdf5 file into gLike txt files.
 
@@ -220,11 +244,14 @@ def lklcom_to_gLike(input_file, output_dir, reduce=True):
         path to the output directory.
     reduce: bool
         flag, if the txt files should be reduced/compressed.
+    quiet: bool or None, optional
+        Whether to hide progress bars. Default is ``None``.
     """
 
+    start = time.perf_counter()
     # Opening the hdf5 file.
     with tables.open_file(input_file, "r") as h5:
-        # Looping over the likelihood or ts tables and store them into the gLike txt files.
+        table_entries = []
         for h5_groups in h5.walk_groups("/"):
             for table in h5.list_nodes(h5_groups, classname="Table"):
                 # Constructing the filename from the lklcom hdf5 file.
@@ -235,72 +262,90 @@ def lklcom_to_gLike(input_file, output_dir, reduce=True):
                     if table_info[4] == "data"
                     else "_{}.txt".format(table_info[4].split("_")[-1])
                 )
-                # Opening the gLike txt file to dump the likelihood or ts table.
-                with open(f"{output_dir}/{filename}", "w+") as gLike_file:
-                    # Writing the first line, which contains the J-Factor and the different masses
-                    # Detecting the kinematic limit to skip the masses below that limit
-                    kinematic_limit = 0
-                    masses = table.col("masses")
-                    ts_values = table.col("ts_values").T
+                table_entries.append((table, table_info, filename))
 
-                    for i, mass in enumerate(masses):
-                        if reduce:
-                            if i == 0:
-                                # log J-Factor
-                                gLike_file.write(f"{mass:.2f} ")
-                            else:
-                                # Detecting which channel correspond to which file
-                                # Channel have to be in the filename!
-                                if "WW" == table_info[3] and mass < 80.39:
-                                    kinematic_limit = i
-                                    continue
-                                if "ZZ" == table_info[3] and mass < 91.19:
-                                    kinematic_limit = i
-                                    continue
-                                if "tt" == table_info[3] and mass < 173.1:
-                                    kinematic_limit = i
-                                    continue
-                                # the bb limit, because Cirelli et al. doesn't provide 5 GeV
-                                if "bb" == table_info[3] and mass < 5.5:
-                                    kinematic_limit = i
-                                    continue
-                                gLike_file.write(f"{mass:.0f} ")
+        # Looping over the likelihood or ts tables and store them into the gLike txt files.
+        for table, table_info, filename in _iter_with_progress(
+            table_entries,
+            description=f"Exporting [{Path(input_file).name}]...",
+            label_name="file",
+            label_fn=lambda entry: entry[2],
+            quiet=quiet,
+            min_items=2,
+        ):
+            # Opening the gLike txt file to dump the likelihood or ts table.
+            with open(f"{output_dir}/{filename}", "w+") as gLike_file:
+                # Writing the first line, which contains the J-Factor and the different masses
+                # Detecting the kinematic limit to skip the masses below that limit
+                kinematic_limit = 0
+                masses = table.col("masses")
+                ts_values = table.col("ts_values").T
+
+                for i, mass in enumerate(masses):
+                    if reduce:
+                        if i == 0:
+                            # log J-Factor
+                            gLike_file.write(f"{mass:.2f} ")
                         else:
-                            gLike_file.write(f"{mass} ")
+                            # Detecting which channel correspond to which file
+                            # Channel have to be in the filename!
+                            if "WW" == table_info[3] and mass < 80.39:
+                                kinematic_limit = i
+                                continue
+                            if "ZZ" == table_info[3] and mass < 91.19:
+                                kinematic_limit = i
+                                continue
+                            if "tt" == table_info[3] and mass < 173.1:
+                                kinematic_limit = i
+                                continue
+                            # the bb limit, because Cirelli et al. doesn't provide 5 GeV
+                            if "bb" == table_info[3] and mass < 5.5:
+                                kinematic_limit = i
+                                continue
+                            gLike_file.write(f"{mass:.0f} ")
+                    else:
+                        gLike_file.write(f"{mass} ")
+                gLike_file.write("\n")
+
+                # Reducing the TS values (as agreed within the GloryDuck project).
+                for line in ts_values[::-1]:
+                    for i, value in enumerate(line):
+                        if reduce:
+                            # Fist element of each line is the <sigma v> value
+                            if i == 0:
+                                gLike_file.write(f"{value:.3e} ")
+                            else:
+                                # Skipping the masses below the kinematic limit
+                                if i <= kinematic_limit:
+                                    continue
+                                # Different strength of reducing depending on ROI
+                                if value > 100:
+                                    gLike_file.write(f"{value:.0f} ")
+                                elif value > 1:
+                                    gLike_file.write(f"{value:.3f} ")
+                                elif value > 0.01:
+                                    gLike_file.write(f"{value:.3e} ")
+                                elif value > 1e-5:
+                                    gLike_file.write(f"{value:.2e} ")
+                                elif value < -1:
+                                    gLike_file.write(f"{value:.3f} ")
+                                elif value < -0.01:
+                                    gLike_file.write(f"{value:.3e} ")
+                                elif value < -1e-5:
+                                    gLike_file.write(f"{value:.2e} ")
+                                else:
+                                    gLike_file.write("0 ")
+                        else:
+                            gLike_file.write(f"{value} ")
+
                     gLike_file.write("\n")
 
-                    # Reducing the TS values (as agreed within the GloryDuck project).
-                    for line in ts_values[::-1]:
-                        for i, value in enumerate(line):
-                            if reduce:
-                                # Fist element of each line is the <sigma v> value
-                                if i == 0:
-                                    gLike_file.write(f"{value:.3e} ")
-                                else:
-                                    # Skipping the masses below the kinematic limit
-                                    if i <= kinematic_limit:
-                                        continue
-                                    # Different strength of reducing depending on ROI
-                                    if value > 100:
-                                        gLike_file.write(f"{value:.0f} ")
-                                    elif value > 1:
-                                        gLike_file.write(f"{value:.3f} ")
-                                    elif value > 0.01:
-                                        gLike_file.write(f"{value:.3e} ")
-                                    elif value > 1e-5:
-                                        gLike_file.write(f"{value:.2e} ")
-                                    elif value < -1:
-                                        gLike_file.write(f"{value:.3f} ")
-                                    elif value < -0.01:
-                                        gLike_file.write(f"{value:.3e} ")
-                                    elif value < -1e-5:
-                                        gLike_file.write(f"{value:.2e} ")
-                                    else:
-                                        gLike_file.write("0 ")
-                            else:
-                                gLike_file.write(f"{value} ")
-
-                        gLike_file.write("\n")
+    logger.info(
+        "Exported %s to %s in %.3g s",
+        plural(len(table_entries), "table"),
+        output_dir,
+        time.perf_counter() - start,
+    )
 
 
 def _lklcom_to_gLike():
@@ -326,7 +371,7 @@ def _lklcom_to_gLike():
     lklcom_to_gLike(input_file=args.input, output_dir=args.output, reduce=args.reduce)
 
 
-def gLikeLimits_to_lklcomLimits(input_dir, output_file):
+def gLikeLimits_to_lklcomLimits(input_dir, output_file, quiet=None):
     """
     Translate gLike upper-limit txt files into an lklcom results hdf5 file.
 
@@ -338,16 +383,25 @@ def gLikeLimits_to_lklcomLimits(input_dir, output_file):
         path to the input directory, which holds txt files of the results of gLike or any other framework.
     output_file: path
         path to the lklcom results hdf5 file.
+    quiet: bool or None, optional
+        Whether to hide progress bars. Default is ``None``.
     """
 
+    start = time.perf_counter()
     # Getting the txt files of the input directory.
-    files = np.array([x for x in os.listdir(input_dir) if x.endswith(".txt")])
+    files = sorted(x for x in os.listdir(input_dir) if x.endswith(".txt"))
     channels = np.unique([file.split("_")[0] for file in files])
     # Looping over the files and store the likelihood or ts tables into the lklcom hdf5 file.
     svUL = {}
     for channel in channels:
         svUL[channel] = {}
-    for file in files:
+    for file in _iter_with_progress(
+        files,
+        description=f"Converting limits [{Path(output_file).name}]...",
+        label_name="file",
+        quiet=quiet,
+        min_items=2,
+    ):
         # Parsing the file name.
         file_info = file.replace(".txt", "").split("_")
         # Getting the number of the simulation.
@@ -375,6 +429,13 @@ def gLikeLimits_to_lklcomLimits(input_dir, output_file):
             output_file, key=f"{channel}/{file_info[1]}", mode="a"
         )
 
+    logger.info(
+        "Converted %s into %s in %.3g s",
+        plural(len(files), "limit file"),
+        output_file,
+        time.perf_counter() - start,
+    )
+
 
 def _gLikeLimits_to_lklcomLimits():
     """
@@ -394,7 +455,7 @@ def _gLikeLimits_to_lklcomLimits():
     gLikeLimits_to_lklcomLimits(input_dir=args.input, output_file=args.output)
 
 
-def merge_to_lklcom(input_dir, output_file):
+def merge_to_lklcom(input_dir, output_file, quiet=None):
     """
     Merge single-simulation lklcom hdf5 files produced on a cluster into an lklcom results hdf5 file.
 
@@ -406,10 +467,13 @@ def merge_to_lklcom(input_dir, output_file):
         path to the input directory holding single-simulation lklcom hdf5 files.
     output_file: path
         path to the lklcom results hdf5 file.
+    quiet: bool or None, optional
+        Whether to hide progress bars. Default is ``None``.
     """
 
+    start = time.perf_counter()
     # Getting the h5 files of the input directory.
-    files = np.array([x for x in os.listdir(input_dir) if x.endswith((".h5", ".hdf5"))])
+    files = sorted(x for x in os.listdir(input_dir) if x.endswith((".h5", ".hdf5")))
     channels = np.unique([file.split("_")[0] for file in files])
 
     j_nuisance = False
@@ -417,7 +481,13 @@ def merge_to_lklcom(input_dir, output_file):
     for channel in channels:
         svUL[channel] = {}
         svUL_Jnuisance[channel] = {}
-    for file in files:
+    for file in _iter_with_progress(
+        files,
+        description=f"Merging [{Path(output_file).name}]...",
+        label_name="file",
+        quiet=quiet,
+        min_items=2,
+    ):
         # Parsing the file name.
         file_info = file.replace(".hdf5", "").replace(".h5", "").split("_")
 
@@ -445,6 +515,13 @@ def merge_to_lklcom(input_dir, output_file):
                 output_file, key=f"{channel}/sigmavULs_Jnuisance", mode="a"
             )
 
+    logger.info(
+        "Merged %s into %s in %.3g s",
+        plural(len(files), "file"),
+        output_file,
+        time.perf_counter() - start,
+    )
+
 
 def _merge_to_lklcom():
     """
@@ -464,7 +541,7 @@ def _merge_to_lklcom():
     merge_to_lklcom(input_dir=args.input, output_file=args.output)
 
 
-def gloryduck_reducer(input_dir, reduce=True, shift=True):
+def gloryduck_reducer(input_dir, reduce=True, shift=True, quiet=None):
     """
     Reduce and/or shift the GloryDuck txt files.
     Important note: The channel have to be in the filename!
@@ -479,6 +556,8 @@ def gloryduck_reducer(input_dir, reduce=True, shift=True):
         flag, if the txt files should be reduced/compressed.
     shift: bool
         flag, if the txt files should be shifted (TS values minimum to zero).
+    quiet: bool or None, optional
+        Whether to hide progress bars. Default is ``None``.
     """
 
     # Checking if the main directory exits
@@ -491,21 +570,21 @@ def gloryduck_reducer(input_dir, reduce=True, shift=True):
     if not os.path.exists(reduce_directory):
         os.makedirs(reduce_directory)
 
-    # Collacting all txt files
-    files = np.array([x for x in os.listdir(input_dir) if x.endswith(".txt")])
+    start = time.perf_counter()
+    # Collecting all txt files
+    files = sorted(x for x in os.listdir(input_dir) if x.endswith(".txt"))
 
     # Opening the tar gz file
     tar_gz_filename = "reduced_files_GD.tar.gz"
     with tarfile.open(tar_gz_filename, "w:gz") as tar_gz_file:
         # Looping over the files to reduce them
-        file_counter = 0.0
-        nb_of_files = len(files)
-        for f in files:
-            # Showing progress bar
-            file_counter += 1.0
-            percentage = file_counter / nb_of_files * 100.0
-            print(f + " " + f"{percentage:.1f}" + "%")
-
+        for f in _iter_with_progress(
+            files,
+            description="Reducing GloryDuck files...",
+            label_name="file",
+            quiet=quiet,
+            min_items=2,
+        ):
             # Opening the original txt files and storing the entries in a 2D array.
             filename = f"{input_dir}/{f}"
             with open(filename, "r") as file:
@@ -592,9 +671,12 @@ def gloryduck_reducer(input_dir, reduce=True, shift=True):
             # Adding the final reduced file to the tar gz file
             tar_gz_file.add(reduce_filename)
 
-    # Printing
-    print("---------------------------------")
-    print(f"Wrote the zipped tar file {tar_gz_filename}")
+    logger.info(
+        "Wrote reduced archive %s (%s) in %.3g s",
+        tar_gz_filename,
+        plural(len(files), "file"),
+        time.perf_counter() - start,
+    )
 
 
 def _gloryduck_reducer():

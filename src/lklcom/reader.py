@@ -4,10 +4,14 @@ reader.py
 Collection of classes to read likelihood or ts tables.
 """
 
+import logging
+
 import numpy as np
 import tables
 
 __all__ = ["LklCom", "LklCom_custom", "LklCom_hdf5", "LklCom_txtdir"]
+
+logger = logging.getLogger(__name__)
 
 
 class LklCom:
@@ -176,6 +180,13 @@ class LklCom_hdf5(LklCom):
                 tstables[source][collaboration]["sigmav_range"] = sigmav_range
                 tstables[source][collaboration]["ts_values"] = ts_values
 
+        logger.debug(
+            "Read %d table(s) for simulation %s (channel '%s') from %s",
+            len(self.combination_info),
+            simulation,
+            self.channel,
+            self.combination_data,
+        )
         return tstables
 
 
@@ -278,6 +289,13 @@ class LklCom_txtdir(LklCom):
             tstables[source][collaboration]["sigmav_range"] = sigmav_range
             tstables[source][collaboration]["ts_values"] = ts_values
 
+        logger.debug(
+            "Read %d txt table(s) for simulation %s (channel '%s') from %s",
+            len(self.combination_info),
+            simulation,
+            self.channel,
+            self.combination_data,
+        )
         return tstables
 
 
