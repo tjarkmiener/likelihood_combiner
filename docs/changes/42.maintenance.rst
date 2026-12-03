@@ -1,1 +1,0 @@
-Update the GitHub Pages deployment workflow so release tag builds on ``main`` also refresh the ``main`` (``dev``) and root documentation directories with the released version string while preserving the ``dev`` version switcher state.

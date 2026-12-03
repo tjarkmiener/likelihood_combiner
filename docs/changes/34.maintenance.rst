@@ -1,1 +1,0 @@
-Add downloadable Zenodo software BibTeX (``ZENODOEXPORT_BIB_LKLCOM.bib``) to the repository, documentation, and ``README.rst``.

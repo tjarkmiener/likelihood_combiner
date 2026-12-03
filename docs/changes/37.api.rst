@@ -1,1 +1,0 @@
-Rename the ``gLike`` text conversion command-line scripts from ``*-root-*`` to ``*-txt-*`` (``lklcom-convert-txt-to-hdf5``, ``lklcom-convert-hdf5-to-txt``, and ``lklcom-convert-txt-limits-to-hdf5``) and update documentation and docstrings accordingly.
