@@ -20,27 +20,12 @@ Citation
 Citing the JCAP Paper
 ---------------------
 
-If you use ``lklcom`` or results from the Gloryduck project in your research, **please cite the Gloryduck JCAP paper** (`10.1088/1475-7516/2026/03/035 <https://doi.org/10.1088/1475-7516/2026/03/035>`__):
+If you use ``lklcom`` or results from the Gloryduck project in your research, **please cite the Gloryduck JCAP paper** (`10.1088/1475-7516/2026/03/035 <https://doi.org/10.1088/1475-7516/2026/03/035>`__). You can download the official IOP BibTeX file directly: :download:`IOPEXPORT_BIB_GLORYDUCK.bib <../../IOPEXPORT_BIB_GLORYDUCK.bib>`
 
-.. code-block:: bibtex
+.. dropdown:: Show full BibTeX entry (``Abdollahi_2026``)
 
-   @article{Fermi-LAT:2025gei,
-     author        = {Abdollahi, S. and others},
-     collaboration = {Fermi-LAT, HAWC, H.E.S.S., MAGIC, VERITAS},
-     title         = {{Combined dark matter search towards dwarf spheroidal galaxies with Fermi-LAT, HAWC, H.E.S.S., MAGIC, and VERITAS}},
-     journal       = {Journal of Cosmology and Astroparticle Physics},
-     publisher     = {IOP Publishing},
-     year          = {2026},
-     month         = {mar},
-     volume        = {2026},
-     number        = {03},
-     pages         = {035},
-     doi           = {10.1088/1475-7516/2026/03/035},
-     url           = {https://doi.org/10.1088/1475-7516/2026/03/035},
-     eprint        = {2508.20229},
-     archivePrefix = {arXiv},
-     primaryClass  = {astro-ph.HE},
-   }
+   .. literalinclude:: ../../IOPEXPORT_BIB_GLORYDUCK.bib
+      :language: bibtex
 
 Citing the Software
 -------------------
