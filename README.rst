@@ -23,7 +23,7 @@ LlkCom: Combining likelihoods from different experiments.
    :target: https://anaconda.org/tmiener/likelihood_combiner
    :alt: Anaconda-Server Badge
 
-.. figure:: https://github.com/tjarkmiener/lklcom/raw/main/images/Gloryduck_logo_transparent.png
+.. figure:: https://github.com/tjarkmiener/lklcom/raw/main/images/Gloryduck_logo_transparent.svg
    :alt: Gloryduck logo
 
 
