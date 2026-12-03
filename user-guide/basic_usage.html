@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="dark">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Basic usage of lklcom &#8212; lklcom 0.5.4.dev41+g26f8cfbeb documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../_static/lklcom.css?v=361c3f37" />
+    <link rel="stylesheet" type="text/css" href="../_static/zenodo-icon.css?v=2410d434" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=50a7e81a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user-guide/basic_usage';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/Gloryduck_favicon.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Developer Guide" href="../developer-guide/index.html" />
+    <link rel="prev" title="User Guide" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.4.dev41+g26f8cfbeb" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="dark">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+    
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev41+g26f8cfbeb documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev41+g26f8cfbeb documentation - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer-guide/index.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api-reference/index.html">
+    API Docs
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Change Log
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/tjarkmiener/lklcom" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/lklcom/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://doi.org/10.5281/zenodo.3666281" title="Zenodo" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../_static/zenodo-icon-grey.ico" class="icon-link-image" alt="Zenodo"/></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../developer-guide/index.html">
+    Developer Guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api-reference/index.html">
+    API Docs
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Change Log
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Quick Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/tjarkmiener/lklcom" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/lklcom/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fab fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://doi.org/10.5281/zenodo.3666281" title="Zenodo" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><img src="../_static/zenodo-icon-grey.ico" class="icon-link-image" alt="Zenodo"/></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Basic usage of lklcom</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">User Guide</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Basic usage of lklcom</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="Basic-usage-of-lklcom">
+<h1>Basic usage of lklcom<a class="headerlink" href="#Basic-usage-of-lklcom" title="Link to this heading">#</a></h1>
+<section id="Import-libraries">
+<h2>Import libraries<a class="headerlink" href="#Import-libraries" title="Link to this heading">#</a></h2>
+<p>First, we need to import some libraries.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plotting libraries</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">lklcom</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lklcom.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_sigmav_range</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="c1"># Reading the HDF5 file with pandas</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Path-to-input-file">
+<h2>Path to input file<a class="headerlink" href="#Path-to-input-file" title="Link to this heading">#</a></h2>
+<p>For this walk-through we are using mock data produced with gLike and translated in the lklcom hdf5 via lklcom.io.gLike_to_lklcom. However, lklcom can also read directly from the txt files produced by gLike.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># You can find this mock data in https://github.com/tjarkmiener/lklcom/blob/main/input/mock_data.hdf5</span>
+<span class="n">mock_file</span> <span class="o">=</span> <span class="s2">"/data2/users/tjark/lklcom/input/mock_data.hdf5"</span>
+<span class="n">output_dir</span> <span class="o">=</span> <span class="s2">"/data2/users/tjark/lklcom/output/basic_usage/"</span>
+<span class="n">output_file</span> <span class="o">=</span> <span class="s2">"/data2/users/tjark/lklcom/output/basic_usage_results.hdf5"</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="J-Factor-handling">
+<h2>J-Factor handling<a class="headerlink" href="#J-Factor-handling" title="Link to this heading">#</a></h2>
+<p>The J-Factor is handled via an abstract class, which holds the common functions. Three differnt subclasses are currently implemented. Two subclasses handle the retrieving of the J-Factors with a built-in sets (Bonnivard et al. and Geringer-Sameth et al.). If you would like to use your own J-Factor set, you can hardcode the values in the Custom subclass or implement antoher subclass.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># You can init with an array of sources and a dictionary of collaborations/instruments.</span>
+<span class="c1"># The values of this dictionary should hold the angular cut, the instrument</span>
+<span class="c1"># is applying while data reduction.</span>
+<span class="n">geringer_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">GeringerSameth</span><span class="p">(</span><span class="n">channel</span><span class="o">=</span><span class="s2">"tautau"</span><span class="p">,</span>
+                                        <span class="n">sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"Segue1"</span><span class="p">,</span> <span class="s2">"Draco"</span><span class="p">,</span> <span class="s2">"UrsaMajorII"</span><span class="p">],</span>
+                                        <span class="n">collaborations</span><span class="o">=</span><span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">0.12</span><span class="p">,</span> <span class="s2">"MAGIC"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"HAWC"</span><span class="p">:</span><span class="mf">2.6</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="o">.</span><span class="n">get_logJ</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="o">.</span><span class="n">get_DlogJ</span><span class="p">())</span>
+
+<span class="c1"># An optional argument is the "combination_data". Here you can pass in the data input.</span>
+<span class="c1"># It will parse through your input file (or input dir for gLike files) and select only valid J-Factors.</span>
+<span class="n">geringer_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">GeringerSameth</span><span class="p">(</span><span class="n">channel</span><span class="o">=</span><span class="s2">"bb"</span><span class="p">,</span>
+                                        <span class="n">sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"Segue1"</span><span class="p">,</span> <span class="s2">"Draco"</span><span class="p">],</span>
+                                        <span class="n">collaborations</span><span class="o">=</span><span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">2.6</span><span class="p">},</span>
+                                        <span class="n">combination_data</span><span class="o">=</span><span class="n">mock_file</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="o">.</span><span class="n">get_logJ</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="o">.</span><span class="n">get_DlogJ</span><span class="p">())</span>
+
+
+<span class="c1"># The Bonnivard subclass works the same.</span>
+<span class="n">bonnivard_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">Bonnivard</span><span class="p">(</span><span class="n">channel</span><span class="o">=</span><span class="s2">"mumu"</span><span class="p">,</span>
+                                        <span class="n">sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"UrsaMajorII"</span><span class="p">],</span>
+                                        <span class="n">collaborations</span><span class="o">=</span><span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">},</span>
+                                        <span class="n">combination_data</span><span class="o">=</span><span class="n">mock_file</span><span class="p">,</span>
+                                        <span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bonnivard_jfactor</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bonnivard_jfactor</span><span class="o">.</span><span class="n">get_logJ</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bonnivard_jfactor</span><span class="o">.</span><span class="n">get_DlogJ</span><span class="p">())</span>
+
+
+<span class="c1"># To hardcode the values, you can call the Custom subclass.</span>
+<span class="n">custom_logJ</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Segue1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">19.25</span><span class="p">}}</span>
+<span class="n">custom_DlogJ</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Segue1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">}}</span>
+<span class="n">custom_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">Custom</span><span class="p">(</span><span class="n">logJ</span><span class="o">=</span><span class="n">custom_logJ</span><span class="p">,</span>
+                                       <span class="n">DlogJ</span><span class="o">=</span><span class="n">custom_DlogJ</span><span class="p">,</span>
+                                       <span class="n">channel</span><span class="o">=</span><span class="s2">"mumu"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">custom_jfactor</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">custom_jfactor</span><span class="o">.</span><span class="n">get_logJ</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">custom_jfactor</span><span class="o">.</span><span class="n">get_DlogJ</span><span class="p">())</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&lt;lklcom.jfactor.GeringerSameth object at 0x7f9692f89c40&gt;
+{&#39;Segue1&#39;: {&#39;MAGIC&#39;: 18.94, &#39;IACT&#39;: 19.02, &#39;HAWC&#39;: 19.36}, &#39;Draco&#39;: {&#39;HAWC&#39;: 19.05, &#39;MAGIC&#39;: 18.01, &#39;IACT&#39;: 18.12}, &#39;UrsaMajorII&#39;: {&#39;MAGIC&#39;: 18.68, &#39;IACT&#39;: 18.79, &#39;HAWC&#39;: 19.42}}
+{&#39;Segue1&#39;: {&#39;MAGIC&#39;: 0.37, &#39;IACT&#39;: 0.35, &#39;HAWC&#39;: 0.35}, &#39;Draco&#39;: {&#39;HAWC&#39;: 0.21, &#39;MAGIC&#39;: 0.18, &#39;IACT&#39;: 0.15}, &#39;UrsaMajorII&#39;: {&#39;MAGIC&#39;: 0.48, &#39;IACT&#39;: 0.46, &#39;HAWC&#39;: 0.42}}
+&lt;lklcom.jfactor.GeringerSameth object at 0x7f9692f89e20&gt;
+{&#39;Segue1&#39;: {&#39;IACT&#39;: 19.36}}
+{&#39;Segue1&#39;: {&#39;IACT&#39;: 0.35}}
+&lt;lklcom.jfactor.Bonnivard object at 0x7f97f5c2c490&gt;
+{&#39;UrsaMajorII&#39;: {&#39;IACT&#39;: 18.9449}}
+{&#39;UrsaMajorII&#39;: {&#39;IACT&#39;: 0.4038}}
+&lt;lklcom.jfactor.Custom object at 0x7f97f5ba00d0&gt;
+{&#39;Segue1&#39;: {&#39;IACT&#39;: 19.25}}
+{&#39;Segue1&#39;: {&#39;IACT&#39;: 0.25}}
+</pre></div></div>
+</div>
+</section>
+<section id="Lkl-reading">
+<h2>Lkl reading<a class="headerlink" href="#Lkl-reading" title="Link to this heading">#</a></h2>
+<p>The reading is handled by the abstract LklCom reader class. There are three subclasses. The recommended subclasses are the “LklCom_hdf5” for lklcom hdf5 file and “LklCom_txtdir” for gLike txt files in one directory. Those are the most efficient one, because it only reads the tables, when they are needed and free the memory afterwards. The “LklCom_custom” should be only used to hardcode the values.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># In this walk-through we only demonstrate thee usage with the lklcom hdf5 file.</span>
+<span class="n">lklcom_reader_geringer</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">LklCom_hdf5</span><span class="p">(</span><span class="n">LklCom_jfactor_class</span><span class="o">=</span><span class="n">geringer_jfactor</span><span class="p">)</span>
+<span class="c1"># This is reading the data table.</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">lklcom_reader_geringer</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+
+<span class="n">lklcom_reader_bonnivard</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">LklCom_hdf5</span><span class="p">(</span><span class="n">LklCom_jfactor_class</span><span class="o">=</span><span class="n">bonnivard_jfactor</span><span class="p">)</span>
+<span class="c1"># This is reading the table for simulation nr. 15</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">lklcom_reader_bonnivard</span><span class="p">(</span><span class="n">simulation</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+
+
+<span class="n">lklcom_reader_custom</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">LklCom_hdf5</span><span class="p">(</span><span class="n">LklCom_jfactor_class</span><span class="o">=</span><span class="n">custom_jfactor</span><span class="p">,</span>
+                                        <span class="n">combination_data</span><span class="o">=</span><span class="n">mock_file</span><span class="p">)</span>
+<span class="c1"># This is reading the table for simulation nr. 25</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">lklcom_reader_custom</span><span class="p">(</span><span class="n">simulation</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;Segue1&#39;: {&#39;IACT&#39;: {&#39;masses&#39;: array([   100.,    200.,    500.,   1000.,   2000.,   5000.,  10000.,
+        20000.,  50000., 100000.], dtype=float32), &#39;sigmav_range&#39;: array([1.00000145e-28, 1.02329148e-28, 1.04713148e-28, ...,
+       9.54994389e-19, 9.77238414e-19, 1.00000149e-18], dtype=float32), &#39;ts_values&#39;: array([[-3.83904e-06, -3.92846e-06, -4.01997e-06, ...,  3.56673e+04,
+         3.64986e+04,  3.73493e+04],
+       [-2.62588e-05, -2.68704e-05, -2.74963e-05, ...,  2.47741e+05,
+         2.53513e+05,  2.59418e+05],
+       [-1.28464e-04, -1.31457e-04, -1.34519e-04, ...,  1.13541e+06,
+         1.16185e+06,  1.18892e+06],
+       ...,
+       [-1.09436e-05, -1.11985e-05, -1.14594e-05, ...,  4.87005e+05,
+         4.98349e+05,  5.09958e+05],
+       [ 8.32651e-07,  8.52046e-07,  8.71893e-07, ...,  2.02451e+05,
+         2.07167e+05,  2.11993e+05],
+       [ 2.43789e-06,  2.49468e-06,  2.55278e-06, ...,  9.39908e+04,
+         9.61802e+04,  9.84206e+04]], dtype=float32)}}}
+{&#39;UrsaMajorII&#39;: {&#39;IACT&#39;: {&#39;masses&#39;: array([   100.,    200.,    500.,   1000.,   2000.,   5000.,  10000.,
+        20000.,  50000., 100000.], dtype=float32), &#39;sigmav_range&#39;: array([2.9860706e-28, 3.0556164e-28, 3.1268043e-28, ..., 2.8516766e-18,
+       2.9180986e-18, 2.9860707e-18], dtype=float32), &#39;ts_values&#39;: array([[ 1.66339e-05,  1.70214e-05,  1.74178e-05, ...,  7.05838e+05,
+         7.22280e+05,  7.39104e+05],
+       [-7.74911e-05, -7.92961e-05, -8.11431e-05, ...,  1.85597e+06,
+         1.89920e+06,  1.94344e+06],
+       [-1.50086e-04, -1.53581e-04, -1.57159e-04, ...,  1.65791e+06,
+         1.69653e+06,  1.73605e+06],
+       ...,
+       [-8.27178e-07, -8.46446e-07, -8.66162e-07, ...,  4.67969e+04,
+         4.78870e+04,  4.90026e+04],
+       [-2.44085e-07, -2.49770e-07, -2.55588e-07, ...,  1.04781e+04,
+         1.07223e+04,  1.09722e+04],
+       [-1.01096e-07, -1.03451e-07, -1.05861e-07, ...,  3.79230e+03,
+         3.88077e+03,  3.97131e+03]], dtype=float32)}}}
+{&#39;Segue1&#39;: {&#39;IACT&#39;: {&#39;masses&#39;: array([   100.,    200.,    500.,   1000.,   2000.,   5000.,  10000.,
+        20000.,  50000., 100000.], dtype=float32), &#39;sigmav_range&#39;: array([1.2882514e-28, 1.3182549e-28, 1.3489667e-28, ..., 1.2302711e-18,
+       1.2589269e-18, 1.2882515e-18], dtype=float32), &#39;ts_values&#39;: array([[-3.82044e-06, -3.90943e-06, -4.00050e-06, ...,  9.28757e+05,
+         9.50391e+05,  9.72529e+05],
+       [-6.54992e-05, -6.70248e-05, -6.85860e-05, ...,  2.19421e+06,
+         2.24532e+06,  2.29762e+06],
+       [-1.21573e-04, -1.24405e-04, -1.27303e-04, ...,  1.90142e+06,
+         1.94571e+06,  1.99104e+06],
+       ...,
+       [-1.57061e-06, -1.60719e-06, -1.64463e-06, ...,  4.76336e+04,
+         4.87432e+04,  4.98787e+04],
+       [-2.94563e-07, -3.01424e-07, -3.08445e-07, ...,  1.13739e+04,
+         1.16390e+04,  1.19102e+04],
+       [-6.77176e-08, -6.92950e-08, -7.09090e-08, ...,  4.14150e+03,
+         4.23808e+03,  4.33690e+03]], dtype=float32)}}}
+</pre></div></div>
+</div>
+</section>
+<section id="DM-related-stacked-analysis">
+<h2>DM-related stacked analysis<a class="headerlink" href="#DM-related-stacked-analysis" title="Link to this heading">#</a></h2>
+<p>Now, we can combine the data via the combiner function. It should be called with a sigmav range, LklCom reader class and a output directory.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Get the standard sigmav range used for GloryDuck.</span>
+<span class="c1"># However, custom sigmav ranges can be selected.</span>
+<span class="n">sigmav_range</span> <span class="o">=</span> <span class="n">get_sigmav_range</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sigmav_range</span><span class="p">)</span>
+<span class="c1"># Call the combiner function to caluclate the UL for each simulation.</span>
+<span class="k">for</span> <span class="n">simulation</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">31</span><span class="p">):</span>
+    <span class="n">lklcom</span><span class="o">.</span><span class="n">combiner</span><span class="p">(</span><span class="n">sigmav_range</span><span class="o">=</span><span class="n">sigmav_range</span><span class="p">,</span>
+                    <span class="n">LklCom_reader_class</span><span class="o">=</span><span class="n">lklcom_reader_geringer</span><span class="p">,</span>
+                    <span class="n">output</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
+                    <span class="n">simulations</span><span class="o">=</span><span class="p">[</span><span class="n">simulation</span><span class="p">])</span>
+
+<span class="c1"># Merge the output files into one single hdf5 containing all ULs</span>
+<span class="n">lklcom</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">merge_to_lklcom</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[1.000e-28 1.023e-28 1.047e-28 ... 9.550e-19 9.772e-19 1.000e-18]
+</pre></div></div>
+</div>
+<p>The stacked analysis can also be performed via a function called “run_cluster()”, which was initially created to run SLURM jobs on a computing farm. You can also run the cluster script on the command line:</p>
+<p><code class="docutils literal notranslate"><span class="pre">lklcom-run-cluster</span> <span class="pre">[config/example_config.yml]</span> <span class="pre">[--channel</span> <span class="pre">CHANNEL]</span>&#160;&#160;&#160;&#160; <span class="pre">[--input</span> <span class="pre">INPUT_PATH]</span> <span class="pre">[--output</span> <span class="pre">OUTPUT_DIR]</span> <span class="pre">[--simulation</span> <span class="pre">SIMULATION]</span></code></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Minimum settings for the combination.</span>
+<span class="n">settings</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s1">'Data'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'buildin_j_factors'</span><span class="p">:</span> <span class="s1">'GeringerSameth'</span><span class="p">,</span> <span class="s1">'j_nuisance'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'simulations'</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span>
+                <span class="s1">'Configuration'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'sources'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Segue1'</span><span class="p">,</span> <span class="s1">'UrsaMajorII'</span><span class="p">],</span> <span class="s1">'collaborations'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'IACT'</span><span class="p">:</span> <span class="mf">2.6</span><span class="p">}}</span>
+           <span class="p">}</span>
+<span class="c1"># Run the cluster function with the basic settings.</span>
+<span class="k">for</span> <span class="n">simulation</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s1">'Data'</span><span class="p">][</span><span class="s1">'simulations'</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+    <span class="n">lklcom</span><span class="o">.</span><span class="n">cluster</span><span class="o">.</span><span class="n">run_cluster</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
+                               <span class="n">channel</span><span class="o">=</span><span class="s2">"WW"</span><span class="p">,</span>
+                               <span class="nb">input</span><span class="o">=</span><span class="n">mock_file</span><span class="p">,</span>
+                               <span class="n">output</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
+                               <span class="n">simulation</span><span class="o">=</span><span class="n">simulation</span><span class="p">)</span>
+
+<span class="c1"># Merge the output files into one single hdf5 containing all ULs</span>
+<span class="n">lklcom</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">merge_to_lklcom</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Parallel-processing-via-the-local-script">
+<h2>Parallel processing via the local script<a class="headerlink" href="#Parallel-processing-via-the-local-script" title="Link to this heading">#</a></h2>
+<p>It is highly recommended to use the local script to automatically set up parallel processing for your analysis via python multiprocessing. You can run the local script on the command line:</p>
+<p>On linux: <code class="docutils literal notranslate"><span class="pre">lklcom-run-local</span> <span class="pre">[config/example_config.yml]</span> <span class="pre">[--input</span> <span class="pre">INPUT_PATH]</span> <span class="pre">[--output</span> <span class="pre">OUTPUT_FILE]</span></code></p>
+<p>On MacOS, Win: <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/local.py</span> <span class="pre">[config/example_config.yml]</span> <span class="pre">[--input</span> <span class="pre">INPUT_PATH]</span> <span class="pre">[--output</span> <span class="pre">OUTPUT_FILE]</span></code></p>
+</section>
+<section id="Plot-the-sigmav-ULs">
+<h2>Plot the sigmav ULs<a class="headerlink" href="#Plot-the-sigmav-ULs" title="Link to this heading">#</a></h2>
+<p>The lklcom holds some functions (in plotter.py) to plot the results from the result hdf5 file.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">channels_LaTex</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"bb"</span><span class="p">:</span><span class="s2">"b</span><span class="se">\\</span><span class="s2">bar</span><span class="si">{b}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"tautau"</span><span class="p">:</span><span class="s2">"</span><span class="se">\\</span><span class="s2">tau^{+}</span><span class="se">\\</span><span class="s2">tau^{-}"</span><span class="p">,</span>
+        <span class="s2">"mumu"</span><span class="p">:</span><span class="s2">"\mu^{+}\mu^{-}"</span><span class="p">,</span>
+        <span class="s2">"tt"</span><span class="p">:</span><span class="s2">"t</span><span class="se">\\</span><span class="s2">bar</span><span class="si">{t}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"WW"</span><span class="p">:</span><span class="s2">"W^{+}W^{-}"</span><span class="p">,</span>
+        <span class="s2">"gammagamma"</span><span class="p">:</span><span class="s2">"\gamma\gamma"</span><span class="p">,</span>
+        <span class="s2">"hh"</span><span class="p">:</span><span class="s2">"hh"</span><span class="p">,</span>
+        <span class="s2">"ZZ"</span><span class="p">:</span><span class="s2">"ZZ"</span><span class="p">,</span>
+        <span class="s2">"ee"</span><span class="p">:</span><span class="s2">"e^{+}e^{-}"</span>
+    <span class="p">}</span>
+
+<span class="n">channels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"bb"</span><span class="p">,</span> <span class="s2">"WW"</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">channel</span> <span class="ow">in</span> <span class="n">channels</span><span class="p">:</span>
+    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">channel</span> <span class="o">!=</span> <span class="s2">"gammagamma"</span><span class="p">:</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">plotter</span><span class="o">.</span><span class="n">plot_thermal_relic</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">plotter</span><span class="o">.</span><span class="n">plot_sigmav_ULs_from_hdf5</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">output_file</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s2">"magic comb"</span><span class="p">)</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">plotter</span><span class="o">.</span><span class="n">plot_sigmav_CLbands_from_hdf5</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">output_file</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">channel</span> <span class="o">!=</span> <span class="s2">"gammagamma"</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xbound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span><span class="n">upper</span><span class="o">=</span><span class="mf">100000.0</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ybound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">1e-28</span><span class="p">,</span><span class="n">upper</span><span class="o">=</span><span class="mf">1e-20</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xbound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span><span class="n">upper</span><span class="o">=</span><span class="mf">25000.0</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ybound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">1e-30</span><span class="p">,</span><span class="n">upper</span><span class="o">=</span><span class="mf">1e-20</span><span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.85</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="sa">r</span><span class="s1">'$\chi\chi \to </span><span class="si">{}</span><span class="s1">$'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">channels_LaTex</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">channel</span><span class="p">)]),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span><span class="n">horizontalalignment</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span><span class="n">verticalalignment</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">transAxes</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"lklcom magic mock"</span><span class="p">)</span>
+    <span class="c1">#plt.savefig(f'mock_{channel}.png')</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/user-guide_basic_usage_15_0.png" src="../_images/user-guide_basic_usage_15_0.png" />
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<img alt="../_images/user-guide_basic_usage_15_1.png" src="../_images/user-guide_basic_usage_15_1.png" />
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">User Guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../developer-guide/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Developer Guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Import-libraries">Import libraries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Path-to-input-file">Path to input file</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#J-Factor-handling">J-Factor handling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Lkl-reading">Lkl reading</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#DM-related-stacked-analysis">DM-related stacked analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Parallel-processing-via-the-local-script">Parallel processing via the local script</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Plot-the-sigmav-ULs">Plot the sigmav ULs</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/user-guide/basic_usage.ipynb.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Tjark Miener.  Last updated 03 Dec 2026 11:00.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
