@@ -7,8 +7,9 @@ LlkCom: Combining likelihoods from different experiments.
    :target: https://doi.org/10.5281/zenodo.3666281
    :alt: DOI
 
-.. image:: https://travis-ci.com/TjarkMiener/likelihood_combiner.svg?branch=master
-   :target: https://travis-ci.com/TjarkMiener/likelihood_combiner.svg?branch=master
+.. image:: https://github.com/TjarkMiener/likelihood_combiner/actions/workflows/ci.yml/badge.svg
+   :target: https://github.com/TjarkMiener/likelihood_combiner/actions/workflows/ci.yml
+   :alt: Continuous Integration
 
 .. image:: https://readthedocs.org/projects/lklcom/badge/?version=latest
     :target: https://lklcom.readthedocs.io/en/latest/?badge=latest
@@ -42,90 +43,49 @@ LlkCom: Combining likelihoods from different experiments.
 
 ----
 
-Clone Repository with Git
-^^^^^^^^^^^^^^^^^^^^^^^^^
+Installation
+------------
 
-Clone the LikelihoodCombiner repository:
+See the `installation documentation <https://lklcom.readthedocs.io/en/latest/installation.html>`_ for full details.
+
+**User Installation**
+
+With `Pixi <https://pixi.sh/>`__:
 
 .. code-block:: bash
 
-   cd </installation/path>
-   git clone https://github.com/TjarkMiener/likelihood_combiner
+   pixi add --pypi lklcom
 
-Install Package with Anaconda/pypi
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Next, create a new conda environment using ``conda-forge``:
+With ``pip`` (e.g. in a ``conda`` environment or ``venv``):
 
 .. code-block:: bash
 
    conda create -n lklcom -c conda-forge python=3.12 pip
-
-Finally, install LikelihoodCombiner into the new conda environment with pip:
-
-.. code-block:: bash
-
-   conda activate lklcom
-   cd </installation/path>/likelihood_combiner
-   pip install --upgrade .
-
-Or install LikelihoodCombiner via pypi (tested for Linux users):
-
-.. code-block:: bash
-
    conda activate lklcom
    pip install lklcom
 
-NOTE for developers: If you wish to fork/clone the respository and make changes to any of the LikelihoodCombiner modules, the package must be reinstalled for the changes to take effect.
+**Developer Setup**
 
-Installing as a conda package
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-To install it as a conda package, first install Anaconda by following the instructions here: https://www.anaconda.com/distribution/.
-
-Then, create and enter a new Python3 environment with:
+With Pixi:
 
 .. code-block:: bash
 
-   conda create -n [ENVIRONMENT_NAME]
-   conda activate [ENVIRONMENT_NAME]
+   git clone https://github.com/TjarkMiener/likelihood_combiner.git
+   cd likelihood_combiner
+   pixi install -e dev
+   pixi run -e dev test
 
-From the environment, add the necessary channels for all dependencies:
-
-.. code-block:: bash
-
-   conda config --add channels conda-forge
-   conda config --add channels menpo
-
-Install the package:
+With ``pip``:
 
 .. code-block:: bash
 
-   conda install -c tmiener likelihood_combiner
+   git clone https://github.com/TjarkMiener/likelihood_combiner.git
+   cd likelihood_combiner
+   conda create -n lklcom-dev -c conda-forge python=3.12 pip
+   conda activate lklcom-dev
+   pip install -e ".[dev]"
 
-This should automatically install all dependencies (NOTE: this may take some time, as by default MKL is included as a dependency of NumPy and it is very large).
-
-If you want to import any functionality from LikelihoodCombiner into your own Python scripts, then you are all set. However, if you wish to make use of any of the scripts in likelihood_combiner/scripts (like local.py), you should also clone the repository locally and checkout the corresponding tag (i.e. for version v0.5.4):
-
-.. code-block:: bash
-
-   git clone https://github.com/TjarkMiener/likelihood_combiner
-   git checkout v0.5.4
-
-LikelihoodCombiner should already have been installed in your environment by Conda, so no further installation steps (i.e. with setuptools or pip) are necessary and you should be able to run scripts/local.py directly.
-
-Dependencies
-^^^^^^^^^^^^
-
-
-* Python3
-* Jupyter
-* NumPy
-* SciPy
-* Pandas
-* PyTables
-* PyYAML
-* Matplotlib
+To clean up, run ``pixi clean`` or ``conda remove --name lklcom --all``.
 
 Run the Combiner
 ----------------
@@ -143,24 +103,3 @@ Mock data
 ^^^^^^^^^
 
 The data you can find in the LikelihoodCombiner, where produced with `gLike <https://github.com/javierrico/gLike/>`_ using the `mock data <https://github.com/javierrico/gLike/tree/master/data>`_. These txt files **don't** correspond to IACT observations of Segue 1 or Ursa Major II and are only included for testing the code framework.
-
-Uninstall LikelihoodCombiner
-----------------------------
-
-Remove Anaconda Environment
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-First, remove the conda environment in which LikelihoodCombiner is installed and all its dependencies:
-
-.. code-block:: bash
-
-   conda remove --name lklcom --all
-
-Remove LikelihoodCombiner
-^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Next, completely remove LikelihoodCombiner from your system:
-
-.. code-block:: bash
-
-   rm -rf </installation/path>/likelihood_combiner

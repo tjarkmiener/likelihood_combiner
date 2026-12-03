@@ -21,3 +21,6 @@ __pycache__/
 build/
 dist/
 likelihood_combiner/_version.py
+pixi.lock
+.pixi/
+docs/_build/

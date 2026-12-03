@@ -38,6 +38,7 @@ docs = [
     "nbsphinx",
     "sphinx",
     "sphinx-changelog",
+    "sphinx-design",
     "sphinx-rtd-theme",
 ]
 dev = ["lklcom[docs,tests]", "towncrier"]
