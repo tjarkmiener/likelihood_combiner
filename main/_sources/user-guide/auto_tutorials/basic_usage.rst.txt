@@ -31,7 +31,7 @@ Import libraries
 
 First, we need to import some libraries.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-27
+.. GENERATED FROM PYTHON SOURCE LINES 14-28
 
 .. code-block:: Python
 
@@ -46,6 +46,7 @@ First, we need to import some libraries.
     import numpy as np
 
     import lklcom
+    from lklcom.cli import track_simulations
     from lklcom.utils import get_sigmav_range
 
 
@@ -55,7 +56,7 @@ First, we need to import some libraries.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 28-41
+.. GENERATED FROM PYTHON SOURCE LINES 29-42
 
 Paths to input and output files
 -------------------------------
@@ -71,7 +72,7 @@ If this script runs inside a repository checkout, it reads
 in that directory. Set ``LKLCOM_TUTORIAL_SIMULATIONS`` (``1`` to ``30``) to
 limit the number of mock simulations for faster test runs.
 
-.. GENERATED FROM PYTHON SOURCE LINES 41-101
+.. GENERATED FROM PYTHON SOURCE LINES 42-102
 
 .. code-block:: Python
 
@@ -142,7 +143,7 @@ limit the number of mock simulations for faster test runs.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 102-111
+.. GENERATED FROM PYTHON SOURCE LINES 103-112
 
 J-Factor handling
 -----------------
@@ -154,7 +155,7 @@ et al. and Geringer-Sameth et al.). If you would like to use your own
 J-Factor set, you can hardcode the values in the ``Custom`` subclass or
 implement another subclass.
 
-.. GENERATED FROM PYTHON SOURCE LINES 111-159
+.. GENERATED FROM PYTHON SOURCE LINES 112-160
 
 .. code-block:: Python
 
@@ -214,23 +215,23 @@ implement another subclass.
 
  .. code-block:: none
 
-    <lklcom.jfactor.GeringerSameth object at 0x7f10ebdb7260>
+    <lklcom.jfactor.GeringerSameth object at 0x7f68771756d0>
     {'Segue1': {'MAGIC': np.float64(18.94), 'IACT': np.float64(19.02), 'HAWC': np.float64(19.36)}, 'Draco': {'HAWC': np.float64(19.05), 'MAGIC': np.float64(18.01), 'IACT': np.float64(18.12)}, 'UrsaMajorII': {'MAGIC': np.float64(18.68), 'IACT': np.float64(18.79), 'HAWC': np.float64(19.42)}}
     {'Segue1': {'MAGIC': np.float64(0.37), 'IACT': np.float64(0.35), 'HAWC': np.float64(0.35)}, 'Draco': {'HAWC': np.float64(0.21), 'MAGIC': np.float64(0.18), 'IACT': np.float64(0.15)}, 'UrsaMajorII': {'MAGIC': np.float64(0.48), 'IACT': np.float64(0.46), 'HAWC': np.float64(0.42)}}
-    <lklcom.jfactor.GeringerSameth object at 0x7f10d2ca1ac0>
+    <lklcom.jfactor.GeringerSameth object at 0x7f68777135c0>
     {'Segue1': {'IACT': np.float64(19.36)}}
     {'Segue1': {'IACT': np.float64(0.35)}}
-    <lklcom.jfactor.Bonnivard object at 0x7f10ebdb7260>
+    <lklcom.jfactor.Bonnivard object at 0x7f687633b2f0>
     {'UrsaMajorII': {'IACT': np.float64(18.9449)}}
     {'UrsaMajorII': {'IACT': np.float64(0.4038)}}
-    <lklcom.jfactor.Custom object at 0x7f10d3acff80>
+    <lklcom.jfactor.Custom object at 0x7f6877769550>
     {'Segue1': {'IACT': 19.25}}
     {'Segue1': {'IACT': 0.25}}
 
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 160-169
+.. GENERATED FROM PYTHON SOURCE LINES 161-170
 
 Likelihood reading
 ------------------
@@ -242,7 +243,7 @@ one directory. Those are the most efficient ones, because they only read
 the tables when they are needed and free the memory afterwards.
 ``LklCom_custom`` should only be used to hardcode values.
 
-.. GENERATED FROM PYTHON SOURCE LINES 169-192
+.. GENERATED FROM PYTHON SOURCE LINES 170-193
 
 .. code-block:: Python
 
@@ -278,8 +279,9 @@ the tables when they are needed and free the memory afterwards.
  .. code-block:: none
 
     {'Segue1': {'IACT': {'masses': array([   100.,    200.,    500.,   1000.,   2000.,   5000.,  10000.,
-            20000.,  50000., 100000.], dtype=float32), 'sigmav_range': array([1.0000013e-28, 1.0232914e-28, 1.0471315e-28, ..., 9.5499429e-19,
-           9.7723831e-19, 1.0000014e-18], shape=(1001,), dtype=float32), 'ts_values': array([[-3.83904e-06, -3.92846e-06, -4.01997e-06, ...,  3.56673e+04,
+            20000.,  50000., 100000.], dtype=float32), 'sigmav_range': array([1.00000145e-28, 1.02329148e-28, 1.04713160e-28, ...,
+           9.54994389e-19, 9.77238414e-19, 1.00000149e-18],
+          shape=(1001,), dtype=float32), 'ts_values': array([[-3.83904e-06, -3.92846e-06, -4.01997e-06, ...,  3.56673e+04,
              3.64986e+04,  3.73493e+04],
            [-2.62588e-05, -2.68704e-05, -2.74963e-05, ...,  2.47741e+05,
              2.53513e+05,  2.59418e+05],
@@ -308,8 +310,8 @@ the tables when they are needed and free the memory afterwards.
            [-1.01096e-07, -1.03451e-07, -1.05861e-07, ...,  3.79230e+03,
              3.88077e+03,  3.97131e+03]], shape=(10, 1001), dtype=float32)}}}
     {'Segue1': {'IACT': {'masses': array([   100.,    200.,    500.,   1000.,   2000.,   5000.,  10000.,
-            20000.,  50000., 100000.], dtype=float32), 'sigmav_range': array([1.2882513e-28, 1.3182548e-28, 1.3489666e-28, ..., 1.2302710e-18,
-           1.2589268e-18, 1.2882514e-18], shape=(1001,), dtype=float32), 'ts_values': array([[-3.82044e-06, -3.90943e-06, -4.00050e-06, ...,  9.28757e+05,
+            20000.,  50000., 100000.], dtype=float32), 'sigmav_range': array([1.2882514e-28, 1.3182549e-28, 1.3489667e-28, ..., 1.2302711e-18,
+           1.2589269e-18, 1.2882515e-18], shape=(1001,), dtype=float32), 'ts_values': array([[-3.82044e-06, -3.90943e-06, -4.00050e-06, ...,  9.28757e+05,
              9.50391e+05,  9.72529e+05],
            [-6.54992e-05, -6.70248e-05, -6.85860e-05, ...,  2.19421e+06,
              2.24532e+06,  2.29762e+06],
@@ -326,7 +328,7 @@ the tables when they are needed and free the memory afterwards.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 193-199
+.. GENERATED FROM PYTHON SOURCE LINES 194-200
 
 DM-related stacked analysis
 ---------------------------
@@ -335,7 +337,7 @@ Now, we can combine the data via the ``combiner`` function. It should be
 called with a ``sigmav`` range, an ``LklCom`` reader class, and an output
 directory.
 
-.. GENERATED FROM PYTHON SOURCE LINES 199-216
+.. GENERATED FROM PYTHON SOURCE LINES 200-216
 
 .. code-block:: Python
 
@@ -344,14 +346,13 @@ directory.
     # However, custom sigmav ranges can be selected.
     sigmav_range = get_sigmav_range()
     print(sigmav_range)
-    # Call the combiner function to calculate the UL for each simulation.
-    for simulation in np.arange(NUM_SIMULATIONS + 1):
-        lklcom.combiner(
-            sigmav_range=sigmav_range,
-            LklCom_reader_class=lklcom_reader_geringer,
-            output=output_dir,
-            simulations=[simulation],
-        )
+    # Call the combiner function to calculate the UL across simulations.
+    lklcom.combiner(
+        sigmav_range=sigmav_range,
+        LklCom_reader_class=lklcom_reader_geringer,
+        output=output_dir,
+        simulations=np.arange(NUM_SIMULATIONS + 1),
+    )
 
     # Merge the output files into one single hdf5 containing all ULs
     lklcom.io.merge_to_lklcom(output_dir, output_file)
@@ -366,6 +367,13 @@ directory.
 
     [1.0000000e-28 1.0230001e-28 1.0470000e-28 ... 9.5499997e-19 9.7720005e-19
      9.9999994e-19]
+    [12/03/26 19:17:43] INFO     Combining channel 'bb' across 31 simulations (j_nuisance=True)                             
+      Combining [bb]... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 31/31 sim: simu_30 0:01:48 < 0:00:00
+    [12/03/26 19:19:32] INFO     Combined 31 simulations for channel 'bb' in 109 s (0.286 sims/s) ->                        
+                                 /home/runner/.cache/lklcom/tutorial-output/basic_usage                                     
+      Merging [basic_usage_results.hdf5]... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 31/31 file: bb_simu9.h5 0:00:00 < 0:00:00
+                        INFO     Merged 31 files into /home/runner/.cache/lklcom/tutorial-output/basic_usage_results.hdf5 in
+                                 0.246 s                                                                                    
 
 
 
@@ -381,7 +389,7 @@ the cluster script on the command line:
     lklcom-run-cluster [config/example_config.yml] [--channel CHANNEL] \
         [--input INPUT_PATH] [--output OUTPUT_DIR] [--simulation SIMULATION]
 
-.. GENERATED FROM PYTHON SOURCE LINES 225-251
+.. GENERATED FROM PYTHON SOURCE LINES 225-253
 
 .. code-block:: Python
 
@@ -399,7 +407,9 @@ the cluster script on the command line:
         },
     }
     # Run the cluster function with the basic settings.
-    for simulation in np.arange(settings["Data"]["simulations"] + 1):
+    for simulation in track_simulations(
+        np.arange(settings["Data"]["simulations"] + 1), description="Cluster [WW]"
+    ):
         lklcom.cluster.run_cluster(
             settings=settings,
             channel="WW",
@@ -415,10 +425,19 @@ the cluster script on the command line:
 
 
 
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+      Cluster [WW] ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 31/31 sim: simu_30 0:03:42 < 0:00:00
+      Merging [basic_usage_results.hdf5]... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62/62 file: bb_simu9.h5 0:00:00 < 0:00:00
+    [12/03/26 19:23:15] INFO     Merged 62 files into /home/runner/.cache/lklcom/tutorial-output/basic_usage_results.hdf5 in
+                                 0.487 s                                                                                    
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 252-276
+
+.. GENERATED FROM PYTHON SOURCE LINES 254-278
 
 Parallel processing via the local script
 ----------------------------------------
@@ -445,7 +464,7 @@ Plot the ``sigmav`` upper limits
 The ``lklcom.plotter`` module provides functions to plot the results from
 the output HDF5 file.
 
-.. GENERATED FROM PYTHON SOURCE LINES 276-322
+.. GENERATED FROM PYTHON SOURCE LINES 278-324
 
 .. code-block:: Python
 
@@ -522,7 +541,7 @@ the output HDF5 file.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (3 minutes 53.473 seconds)
+   **Total running time of the script:** (5 minutes 33.803 seconds)
 
 
 .. _sphx_glr_download_user-guide_auto_tutorials_basic_usage.py:

@@ -73,5 +73,6 @@ Core Dependencies
 * ``numpy``
 * ``pandas``
 * ``pyyaml``
+* ``rich``
 * ``scipy``
 * ``tables``

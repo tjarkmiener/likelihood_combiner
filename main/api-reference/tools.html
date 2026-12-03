@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>CLI Tools, Plotting &amp; Utilities &#8212; lklcom 0.5.4.dev69+gac5fa547a documentation</title>
+    <title>CLI Tools, Plotting &amp; Utilities &#8212; lklcom 0.5.4.dev71+g8c4e8441f documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=52bdea89"></script>
+    <script src="../_static/documentation_options.js?v=a5f17d72"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.4.dev69+gac5fa547a" />
+  <meta name="docsearch:version" content="0.5.4.dev71+g8c4e8441f" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -136,8 +136,8 @@
     
     
     
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev69+gac5fa547a documentation - Home"/>
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev69+gac5fa547a documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev71+g8c4e8441f documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev71+g8c4e8441f documentation - Home"/>
   
   
 </a></div>
@@ -532,7 +532,7 @@
 </section>
 <dl class="py function">
 <dt class="sig sig-object py" id="lklcom.local.run_local">
-<span class="sig-prename descclassname"><span class="pre">lklcom.local.</span></span><span class="sig-name descname"><span class="pre">run_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.local.run_local" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lklcom.local.</span></span><span class="sig-name descname"><span class="pre">run_local</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.local.run_local" title="Link to this definition">#</a></dt>
 <dd><p>Run LklCom on a local linux machine. Support multiprocessing.
 This function only works for linux users, because MacOS or Windows don’t allow you to set up multiprocessing this way.
 See: <a class="reference external" href="https://www.pythonforthelab.com/blog/differences-between-multiprocessing-windows-and-linux/">https://www.pythonforthelab.com/blog/differences-between-multiprocessing-windows-and-linux/</a></p>
@@ -546,6 +546,8 @@ See: <a class="reference external" href="https://www.pythonforthelab.com/blog/di
 ‘Configuration’ : {‘channels’: <cite>numpy.ndarray of type string</cite>, ‘sources’: <cite>numpy.ndarray of type string</cite>, ‘collaborations’: <cite>dictionary</cite>}}</p></li>
 <li><p><strong>input</strong> (<em>str</em>) – path to the input file or directory</p></li>
 <li><p><strong>output</strong> (<em>str</em>) – path to the output hdf5 file</p></li>
+<li><p><strong>quiet</strong> (<em>bool</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Whether to hide progress bars. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code> (follows
+<a class="reference internal" href="#lklcom.cli.output.is_quiet" title="lklcom.cli.output.is_quiet"><code class="xref py py-func docutils literal notranslate"><span class="pre">lklcom.cli.output.is_quiet()</span></code></a>).</p></li>
 </ul>
 </dd>
 </dl>
@@ -557,7 +559,7 @@ See: <a class="reference external" href="https://www.pythonforthelab.com/blog/di
 </section>
 <dl class="py function">
 <dt class="sig sig-object py" id="lklcom.cluster.run_cluster">
-<span class="sig-prename descclassname"><span class="pre">lklcom.cluster.</span></span><span class="sig-name descname"><span class="pre">run_cluster</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simulation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.cluster.run_cluster" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">lklcom.cluster.</span></span><span class="sig-name descname"><span class="pre">run_cluster</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">simulation</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.cluster.run_cluster" title="Link to this definition">#</a></dt>
 <dd><p>Run LklCom on a cluster/computing farm.</p>
 <p>Also available as the <code class="docutils literal notranslate"><span class="pre">lklcom-run-cluster</span></code> command-line script.</p>
 <dl class="field-list simple">
@@ -570,6 +572,8 @@ See: <a class="reference external" href="https://www.pythonforthelab.com/blog/di
 <li><p><strong>input</strong> (<cite>string</cite>) – path to the input file or directory.</p></li>
 <li><p><strong>output</strong> (<cite>string</cite>) – path to the output directory.</p></li>
 <li><p><strong>simulation</strong> (<cite>int</cite>) – number of the simulation.</p></li>
+<li><p><strong>quiet</strong> (<em>bool</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – Whether to hide progress bars. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code> (follows
+<a class="reference internal" href="#lklcom.cli.output.is_quiet" title="lklcom.cli.output.is_quiet"><code class="xref py py-func docutils literal notranslate"><span class="pre">lklcom.cli.output.is_quiet()</span></code></a>).</p></li>
 </ul>
 </dd>
 </dl>
@@ -767,7 +771,7 @@ Phys.Rev. D86(2012) 023506, [arXiv:1204.3622].</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="lklcom.utils.progress_bar">
 <span class="sig-prename descclassname"><span class="pre">lklcom.utils.</span></span><span class="sig-name descname"><span class="pre">progress_bar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">current_value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">total</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.utils.progress_bar" title="Link to this definition">#</a></dt>
-<dd><p>Print progress bar in parallel processing mode.</p>
+<dd><p>Display or update a progress bar in parallel processing mode.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -794,6 +798,218 @@ Phys.Rev. D86(2012) 023506, [arXiv:1204.3622].</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><cite>numpy.ndarray of type numpy.float32</cite></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-lklcom.cli.output">
+<span id="logging-progress-bars"></span><h2>Logging &amp; Progress Bars<a class="headerlink" href="#module-lklcom.cli.output" title="Link to this heading">#</a></h2>
+<p>Terminal output of <code class="docutils literal notranslate"><span class="pre">lklcom</span></code>: its log messages and live progress bars, rendered
+with <a class="reference external" href="https://rich.readthedocs.io">Rich</a> on the same console so messages appear
+cleanly above active progress bars without breaking them. Rich adapts the output
+to the terminal: without one (a file, a pipe, a CI log) it neither animates nor
+colors, and it honors <code class="docutils literal notranslate"><span class="pre">NO_COLOR</span></code> and <code class="docutils literal notranslate"><span class="pre">TERM=dumb</span></code> as well as non-UTF-8
+encodings.</p>
+<section id="log-messages">
+<h3>Log messages<a class="headerlink" href="#log-messages" title="Link to this heading">#</a></h3>
+<p>Every module logs to a child of the <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> logger, which has its own Rich
+handler and does not pass messages on to the root logger. Its level, <code class="docutils literal notranslate"><span class="pre">INFO</span></code> by
+default, is configured with <a class="reference internal" href="#lklcom.cli.output.set_log_level" title="lklcom.cli.output.set_log_level"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_log_level()</span></code></a> or the environment variable
+<code class="docutils literal notranslate"><span class="pre">LKLCOM_LOG_LEVEL</span></code> (a level name, such as <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> or <code class="docutils literal notranslate"><span class="pre">WARNING</span></code>, or
+number), read when <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> is imported.</p>
+<p>To handle the messages with your own logging configuration instead, call
+<code class="docutils literal notranslate"><span class="pre">set_rich_logging(False)</span></code>.</p>
+</section>
+<section id="progress-bars">
+<h3>Progress bars<a class="headerlink" href="#progress-bars" title="Link to this heading">#</a></h3>
+<p>Progress bars can be suppressed, in order of precedence:</p>
+<ol class="arabic simple">
+<li><p>for a call, by passing <code class="docutils literal notranslate"><span class="pre">quiet=True</span></code>;</p></li>
+<li><p>for the whole process, with <a class="reference internal" href="#lklcom.cli.output.set_quiet" title="lklcom.cli.output.set_quiet"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_quiet()</span></code></a>;</p></li>
+<li><p>through the environment variable <code class="docutils literal notranslate"><span class="pre">LKLCOM_QUIET</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code>, <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">yes</span></code>,
+or <code class="docutils literal notranslate"><span class="pre">on</span></code> hide bars; <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code>, <code class="docutils literal notranslate"><span class="pre">no</span></code>, or <code class="docutils literal notranslate"><span class="pre">off</span></code> show them).</p></li>
+</ol>
+<p>By default, progress bars are shown in the main process and hidden in child
+worker processes of <code class="xref py py-mod docutils literal notranslate"><span class="pre">multiprocessing</span></code>.</p>
+</section>
+<dl class="py data">
+<dt class="sig sig-object py" id="lklcom.cli.output.DEFAULT_LOG_LEVEL">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.output.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_LOG_LEVEL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">20</span></span><a class="headerlink" href="#lklcom.cli.output.DEFAULT_LOG_LEVEL" title="Link to this definition">#</a></dt>
+<dd><p>Level of the log messages when <code class="docutils literal notranslate"><span class="pre">LKLCOM_LOG_LEVEL</span></code> is not set.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="lklcom.cli.output.LOGGER_NAME">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.output.</span></span><span class="sig-name descname"><span class="pre">LOGGER_NAME</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'lklcom'</span></span><a class="headerlink" href="#lklcom.cli.output.LOGGER_NAME" title="Link to this definition">#</a></dt>
+<dd><p>Name of the root <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> logger, parent of every module logger.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lklcom.cli.output.is_quiet">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.output.</span></span><span class="sig-name descname"><span class="pre">is_quiet</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#lklcom.cli.output.is_quiet" title="Link to this definition">#</a></dt>
+<dd><p>Return whether progress bars are currently suppressed for this process.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value set by <a class="reference internal" href="#lklcom.cli.output.set_quiet" title="lklcom.cli.output.set_quiet"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_quiet()</span></code></a>, else <code class="docutils literal notranslate"><span class="pre">LKLCOM_QUIET</span></code>, else
+whether the current process is a multiprocessing child process.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">LKLCOM_QUIET</span></code> is set to an unrecognized value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lklcom.cli.output.plural">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.output.</span></span><span class="sig-name descname"><span class="pre">plural</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noun</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plural_noun</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#lklcom.cli.output.plural" title="Link to this definition">#</a></dt>
+<dd><p>Format <code class="docutils literal notranslate"><span class="pre">count</span></code> followed by <code class="docutils literal notranslate"><span class="pre">noun</span></code> in singular or plural for log messages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>count</strong> (<em>int</em>) – Number of items.</p></li>
+<li><p><strong>noun</strong> (<em>str</em>) – Singular noun.</p></li>
+<li><p><strong>plural_noun</strong> (<em>str</em><em>, </em><em>optional</em>) – Plural noun. Default is <code class="docutils literal notranslate"><span class="pre">None</span></code>, meaning <code class="docutils literal notranslate"><span class="pre">noun</span></code> followed by <code class="docutils literal notranslate"><span class="pre">&quot;s&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>For instance <code class="docutils literal notranslate"><span class="pre">&quot;1</span> <span class="pre">simulation&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;3</span> <span class="pre">simulations&quot;</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lklcom.cli.output.set_log_level">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.output.</span></span><span class="sig-name descname"><span class="pre">set_log_level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#lklcom.cli.output.set_log_level" title="Link to this definition">#</a></dt>
+<dd><p>Set the log level for the <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> logger hierarchy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>level</strong> (<em>int</em><em> or </em><em>str</em>) – A <code class="xref py py-mod docutils literal notranslate"><span class="pre">logging</span></code> level number (<code class="docutils literal notranslate"><span class="pre">logging.DEBUG</span></code>) or name (<code class="docutils literal notranslate"><span class="pre">&quot;DEBUG&quot;</span></code>).</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">level</span></code> is not an <code class="docutils literal notranslate"><span class="pre">int</span></code> or <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p></li>
+<li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">level</span></code> is not a recognized logging level.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lklcom.cli.output.set_quiet">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.output.</span></span><span class="sig-name descname"><span class="pre">set_quiet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#lklcom.cli.output.set_quiet" title="Link to this definition">#</a></dt>
+<dd><p>Turn <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> progress bars off or on for the current process.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>quiet</strong> (<em>bool</em><em> or </em><em>None</em>) – <code class="docutils literal notranslate"><span class="pre">True</span></code> to hide bars, <code class="docutils literal notranslate"><span class="pre">False</span></code> to show them, or <code class="docutils literal notranslate"><span class="pre">None</span></code> to fall back
+to <code class="docutils literal notranslate"><span class="pre">LKLCOM_QUIET</span></code> or the default (shown only in the main process).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lklcom.cli.output.set_rich_logging">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.output.</span></span><span class="sig-name descname"><span class="pre">set_rich_logging</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enabled</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#lklcom.cli.output.set_rich_logging" title="Link to this definition">#</a></dt>
+<dd><p>Render <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> log messages with Rich, or propagate them to the root logger.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enabled</strong> (<em>bool</em>) – <code class="docutils literal notranslate"><span class="pre">True</span></code> (default when <code class="docutils literal notranslate"><span class="pre">lklcom</span></code> is imported) to emit via the shared
+<code class="docutils literal notranslate"><span class="pre">RichHandler</span></code> without propagating, or <code class="docutils literal notranslate"><span class="pre">False</span></code> to detach it and
+propagate records to the root logger.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-lklcom.cli.progress">Rich console and <code class="docutils literal notranslate"><span class="pre">saetass</span></code>-style progress bar utilities for <code class="docutils literal notranslate"><span class="pre">lklcom</span></code>.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="lklcom.cli.progress.NOTEBOOK_REFRESH_INTERVAL">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.progress.</span></span><span class="sig-name descname"><span class="pre">NOTEBOOK_REFRESH_INTERVAL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.1</span></span><a class="headerlink" href="#lklcom.cli.progress.NOTEBOOK_REFRESH_INTERVAL" title="Link to this definition">#</a></dt>
+<dd><p>Seconds between updates of the progress bar in notebooks.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lklcom.cli.progress.NotebookProgress">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lklcom.cli.progress.</span></span><span class="sig-name descname"><span class="pre">NotebookProgress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">columns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">ProgressColumn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">console</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Console</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto_refresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refresh_per_second</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speed_estimate_period</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transient</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redirect_stdout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redirect_stderr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_time</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">disable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expand</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.cli.progress.NotebookProgress" title="Link to this definition">#</a></dt>
+<dd><p>Progress bar for notebooks, drawn in an output that is updated in place.</p>
+<p>Rich draws its bar in a widget, which static pages (GitHub, the
+documentation) do not show and which is not refreshed when the bar stops.
+This output is saved with the notebook, in its final state.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="lklcom.cli.progress.NotebookProgress.refresh">
+<span class="sig-name descname"><span class="pre">refresh</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#lklcom.cli.progress.NotebookProgress.refresh" title="Link to this definition">#</a></dt>
+<dd><p>Redraw the bar, if it is displayed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lklcom.cli.progress.NotebookProgress.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#lklcom.cli.progress.NotebookProgress.start" title="Link to this definition">#</a></dt>
+<dd><p>Display the bar.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lklcom.cli.progress.NotebookProgress.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#lklcom.cli.progress.NotebookProgress.stop" title="Link to this definition">#</a></dt>
+<dd><p>Leave the bar in its final state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="lklcom.cli.progress.NotebookProgress.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#lklcom.cli.progress.NotebookProgress.update" title="Link to this definition">#</a></dt>
+<dd><p>Update a task, redrawing every <a class="reference internal" href="#lklcom.cli.progress.NOTEBOOK_REFRESH_INTERVAL" title="lklcom.cli.progress.NOTEBOOK_REFRESH_INTERVAL"><code class="xref py py-data docutils literal notranslate"><span class="pre">NOTEBOOK_REFRESH_INTERVAL</span></code></a> s.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="lklcom.cli.progress.ProgressBarSingleton">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">lklcom.cli.progress.</span></span><span class="sig-name descname"><span class="pre">ProgressBarSingleton</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.cli.progress.ProgressBarSingleton" title="Link to this definition">#</a></dt>
+<dd><p>Singleton wrapper around <code class="docutils literal notranslate"><span class="pre">rich.progress.Progress</span></code>
+(<a class="reference internal" href="#lklcom.cli.progress.NotebookProgress" title="lklcom.cli.progress.NotebookProgress"><code class="xref py py-class docutils literal notranslate"><span class="pre">NotebookProgress</span></code></a> in notebooks) ensuring only one live display
+is active. Reference counts via <code class="xref py py-meth docutils literal notranslate"><span class="pre">start()</span></code> and <code class="xref py py-meth docutils literal notranslate"><span class="pre">stop()</span></code> keep
+the lifecycle clean across nested usages.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lklcom.cli.progress.create_progress_bar">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.progress.</span></span><span class="sig-name descname"><span class="pre">create_progress_bar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#lklcom.cli.progress.ProgressBarSingleton" title="lklcom.cli.progress.ProgressBarSingleton"><span class="pre">ProgressBarSingleton</span></a></span></span><a class="headerlink" href="#lklcom.cli.progress.create_progress_bar" title="Link to this definition">#</a></dt>
+<dd><p>Return the singleton progress bar manager for <code class="docutils literal notranslate"><span class="pre">lklcom</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A singleton acting as a <code class="docutils literal notranslate"><span class="pre">rich.progress.Progress</span></code> proxy.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#lklcom.cli.progress.ProgressBarSingleton" title="lklcom.cli.progress.ProgressBarSingleton">ProgressBarSingleton</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lklcom.cli.progress.format_simulation_label">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.progress.</span></span><span class="sig-name descname"><span class="pre">format_simulation_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simulation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#lklcom.cli.progress.format_simulation_label" title="Link to this definition">#</a></dt>
+<dd><p>Return a human-readable simulation label (<code class="docutils literal notranslate"><span class="pre">data</span></code> or <code class="docutils literal notranslate"><span class="pre">simu_&lt;N&gt;</span></code>).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="lklcom.cli.progress.track_simulations">
+<span class="sig-prename descclassname"><span class="pre">lklcom.cli.progress.</span></span><span class="sig-name descname"><span class="pre">track_simulations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">simulations</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'Simulating'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quiet</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#lklcom.cli.progress.track_simulations" title="Link to this definition">#</a></dt>
+<dd><p>Iterate over <code class="docutils literal notranslate"><span class="pre">simulations</span></code> while displaying a <code class="docutils literal notranslate"><span class="pre">saetass</span></code>-style progress bar.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>simulations</strong> (<em>iterable</em><em> of </em><em>int</em><em> or </em><em>str</em>) – Simulation indices (or identifiers) to iterate through.</p></li>
+<li><p><strong>description</strong> (<em>str</em><em>, </em><em>optional</em>) – Task label shown on the left of the progress bar.</p></li>
+<li><p><strong>quiet</strong> (<em>bool</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code>, suppress the progress bar; if <code class="docutils literal notranslate"><span class="pre">None</span></code>, follow
+<a class="reference internal" href="#lklcom.cli.output.is_quiet" title="lklcom.cli.output.is_quiet"><code class="xref py py-func docutils literal notranslate"><span class="pre">is_quiet()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>int or str</em> – Elements from <code class="docutils literal notranslate"><span class="pre">simulations</span></code> in order.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -873,6 +1089,30 @@ Phys.Rev. D86(2012) 023506, [arXiv:1204.3622].</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.utils.round_sigmav_range"><code class="docutils literal notranslate"><span class="pre">round_sigmav_range()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-lklcom.cli.output">Logging &amp; Progress Bars</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#log-messages">Log messages</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#progress-bars">Progress bars</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.output.DEFAULT_LOG_LEVEL"><code class="docutils literal notranslate"><span class="pre">DEFAULT_LOG_LEVEL</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.output.LOGGER_NAME"><code class="docutils literal notranslate"><span class="pre">LOGGER_NAME</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.output.is_quiet"><code class="docutils literal notranslate"><span class="pre">is_quiet()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.output.plural"><code class="docutils literal notranslate"><span class="pre">plural()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.output.set_log_level"><code class="docutils literal notranslate"><span class="pre">set_log_level()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.output.set_quiet"><code class="docutils literal notranslate"><span class="pre">set_quiet()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.output.set_rich_logging"><code class="docutils literal notranslate"><span class="pre">set_rich_logging()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.NOTEBOOK_REFRESH_INTERVAL"><code class="docutils literal notranslate"><span class="pre">NOTEBOOK_REFRESH_INTERVAL</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.NotebookProgress"><code class="docutils literal notranslate"><span class="pre">NotebookProgress</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.NotebookProgress.refresh"><code class="docutils literal notranslate"><span class="pre">NotebookProgress.refresh()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.NotebookProgress.start"><code class="docutils literal notranslate"><span class="pre">NotebookProgress.start()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.NotebookProgress.stop"><code class="docutils literal notranslate"><span class="pre">NotebookProgress.stop()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.NotebookProgress.update"><code class="docutils literal notranslate"><span class="pre">NotebookProgress.update()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.ProgressBarSingleton"><code class="docutils literal notranslate"><span class="pre">ProgressBarSingleton</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.create_progress_bar"><code class="docutils literal notranslate"><span class="pre">create_progress_bar()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.format_simulation_label"><code class="docutils literal notranslate"><span class="pre">format_simulation_label()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom.cli.progress.track_simulations"><code class="docutils literal notranslate"><span class="pre">track_simulations()</span></code></a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
@@ -910,7 +1150,7 @@ Phys.Rev. D86(2012) 023506, [arXiv:1204.3622].</p>
 
   <p class="copyright">
     
-      © Copyright Tjark Miener.  Last updated 03 Dec 2026 18:51.
+      © Copyright Tjark Miener.  Last updated 03 Dec 2026 19:17.
       <br/>
     
   </p>

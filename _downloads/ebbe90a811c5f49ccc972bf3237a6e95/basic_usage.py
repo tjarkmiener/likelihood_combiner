@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 import lklcom
+from lklcom.cli import track_simulations
 from lklcom.utils import get_sigmav_range
 
 ######################################################################
@@ -201,14 +202,13 @@ print(data)
 # However, custom sigmav ranges can be selected.
 sigmav_range = get_sigmav_range()
 print(sigmav_range)
-# Call the combiner function to calculate the UL for each simulation.
-for simulation in np.arange(NUM_SIMULATIONS + 1):
-    lklcom.combiner(
-        sigmav_range=sigmav_range,
-        LklCom_reader_class=lklcom_reader_geringer,
-        output=output_dir,
-        simulations=[simulation],
-    )
+# Call the combiner function to calculate the UL across simulations.
+lklcom.combiner(
+    sigmav_range=sigmav_range,
+    LklCom_reader_class=lklcom_reader_geringer,
+    output=output_dir,
+    simulations=np.arange(NUM_SIMULATIONS + 1),
+)
 
 # Merge the output files into one single hdf5 containing all ULs
 lklcom.io.merge_to_lklcom(output_dir, output_file)
@@ -236,7 +236,9 @@ settings = {
     },
 }
 # Run the cluster function with the basic settings.
-for simulation in np.arange(settings["Data"]["simulations"] + 1):
+for simulation in track_simulations(
+    np.arange(settings["Data"]["simulations"] + 1), description="Cluster [WW]"
+):
     lklcom.cluster.run_cluster(
         settings=settings,
         channel="WW",
