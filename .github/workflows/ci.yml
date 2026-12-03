@@ -86,6 +86,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+    outputs:
+      artifact_name: ${{ steps.build.outputs.artifact_name }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -103,41 +105,43 @@ jobs:
           sudo apt-get install -y pandoc
           python -m pip install ".[docs]"
       - name: Build documentation
-        run: sphinx-build -b html --keep-going docs docs/_build/html
+        id: build
+        run: |
+          echo "artifact_name=docs-${{ github.event_name }}-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+          sphinx-build -b html --keep-going docs docs/_build/html
       - name: Upload rendered documentation for review
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: docs-${{ github.event_name }}-${{ github.run_id }}
+          name: ${{ steps.build.outputs.artifact_name }}
           path: docs/_build/html
           retention-days: 14
           if-no-files-found: warn
           overwrite: true
 
-  deploy-docs:
+  prepare-pages:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upload)
     needs: docs
     runs-on: ubuntu-24.04
     permissions:
       contents: write
       pages: write
-      id-token: write
     concurrency:
-      group: github-pages
+      group: github-pages-prepare
       cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact_name: ${{ steps.merge.outputs.artifact_name }}
     steps:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - uses: actions/checkout@v6
       - name: Download rendered documentation
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
-          name: docs-${{ github.event_name }}-${{ github.run_id }}
+          name: ${{ needs.docs.outputs.artifact_name }}
           path: docs/_build/html
       - name: Merge version into Pages site
+        id: merge
         env:
           VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
@@ -167,10 +171,29 @@ jobs:
 
           mkdir -p "$RUNNER_TEMP/pages-artifact"
           rsync -a --exclude='.git' "$site_dir/" "$RUNNER_TEMP/pages-artifact/"
+          echo "artifact_name=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.merge.outputs.artifact_name }}
           path: ${{ runner.temp }}/pages-artifact
+
+  deploy-docs:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upload)
+    needs: prepare-pages
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.prepare-pages.outputs.artifact_name }}
