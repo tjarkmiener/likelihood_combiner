@@ -1,32 +1,23 @@
-Installation
-============
+.. _dev-guide:
 
-User Installation
------------------
+***************
+Developer Guide
+***************
 
-.. tab-set::
+.. currentmodule:: likelihood_combiner
 
-    .. tab-item:: With Pixi
+Getting Started for Developers
+==============================
 
-        Inside an existing `Pixi <https://pixi.sh/>`__ project, add the released ``lklcom`` package:
+.. warning::
 
-        .. code-block:: shell
-
-            $ pixi add --pypi lklcom
-
-    .. tab-item:: With Pip
-
-        Create and activate a fresh conda environment (or ``python -m venv``) and install ``lklcom`` from PyPI:
-
-        .. code-block:: shell
-
-            $ conda create -n lklcom -c conda-forge python=3.12 pip
-            $ conda activate lklcom
-            $ pip install lklcom
+   The following guide is used only if you want to *develop* the
+   ``lklcom`` package; if you just want to use it as a dependency or CLI tool,
+   you can install ``lklcom`` from PyPI. See :ref:`user-guide`.
 
 
-Developer Setup
----------------
+Installation for Developers
+---------------------------
 
 As a developer, clone the repository and install ``lklcom`` in development mode.
 We support two methods: `Pixi <https://pixi.sh/>`__ and *pip* (with ``conda`` or ``venv``).
@@ -73,9 +64,10 @@ Pixi provides the same project-managed environments used by CI.
         Alternatively, create a virtual environment with ``python -m venv .venv`` and
         ``source .venv/bin/activate`` instead of ``conda``.
 
+.. include:: ../../CONTRIBUTING.rst
 
 Core Dependencies
------------------
+=================
 
 * ``python>=3.12``
 * ``matplotlib``
@@ -84,19 +76,3 @@ Core Dependencies
 * ``pyyaml``
 * ``scipy``
 * ``tables``
-
-
-Uninstall
----------
-
-To remove Pixi environments from a source checkout:
-
-.. code-block:: shell
-
-    $ pixi clean
-
-To remove a conda environment in which ``lklcom`` is installed:
-
-.. code-block:: shell
-
-    $ conda remove --name lklcom --all
