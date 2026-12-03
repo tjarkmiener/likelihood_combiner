@@ -1,0 +1,55 @@
+[workspace]
+name = "lklcom"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+# Keep the Python minimum aligned with pyproject.toml and install lklcom from
+# the current checkout.
+[dependencies]
+python = ">=3.12"
+
+[pypi-dependencies]
+lklcom = { path = ".", editable = true }
+
+[feature.test.dependencies]
+pytest = ">=9.0"
+
+[feature.test.tasks]
+test = "pytest"
+
+[feature.dev.dependencies]
+ipywidgets = "*"
+jupyter = "*"
+make = "*"
+nbsphinx = "*"
+pandoc = "*"
+sphinx = "*"
+sphinx-design = "*"
+sphinx-rtd-theme = "*"
+towncrier = "*"
+
+[feature.dev.pypi-dependencies]
+sphinx-changelog = "*"
+
+[feature.py312.dependencies]
+python = "3.12.*"
+
+[feature.py313.dependencies]
+python = "3.13.*"
+
+[feature.py314.dependencies]
+python = "3.14.*"
+
+[feature.py315]
+platforms = ["linux-64"]
+
+[feature.py315.dependencies]
+python = "3.15.*"
+
+[environments]
+default = { features = ["py312"], solve-group = "py312" }
+dev = { features = ["py312", "test", "dev"], solve-group = "py312" }
+test-py312 = { features = ["py312", "test"], solve-group = "py312" }
+test-py313 = { features = ["py313", "test"], solve-group = "py313" }
+test-py314 = { features = ["py314", "test"], solve-group = "py314" }
+test-py315 = { features = ["py315", "test"], solve-group = "py315" }
