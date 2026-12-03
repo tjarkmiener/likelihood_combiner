@@ -13,6 +13,7 @@
 # import os
 # import sys
 # sys.path.insert(0, os.path.abspath('.'))
+from importlib.metadata import version as get_version
 
 
 # -- Project information -----------------------------------------------------
@@ -21,8 +22,10 @@ project = 'lklcom'
 copyright = '2021, Tjark Miener'
 author = 'Tjark Miener'
 
+# The short X.Y version
+version = get_version('lklcom')
 # The full version, including alpha/beta/rc tags
-release = 'v0.5.0'
+release = version
 
 
 # -- General configuration ---------------------------------------------------
@@ -35,7 +38,7 @@ extensions = [
     'sphinx.ext.autodoc',
     'sphinx.ext.doctest',
     'sphinx.ext.coverage',
-    'sphinx.ext.imgmath',
+    'sphinx.ext.mathjax',
     'sphinx.ext.githubpages',
     'sphinx.ext.napoleon',
     'sphinx_changelog',

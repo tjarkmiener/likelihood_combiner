@@ -1,0 +1,1 @@
+Build and deploy documentation to GitHub Pages on ``main`` and release tags via GitHub Actions, replacing Read the Docs.

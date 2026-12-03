@@ -45,7 +45,7 @@ dev = ["lklcom[docs,tests]", "towncrier"]
 
 [project.urls]
 repository = "https://github.com/tjarkmiener/lklcom"
-documentation = "https://lklcom.readthedocs.io/en/latest/"
+documentation = "https://tjarkmiener.github.io/lklcom/"
 
 [project.scripts]
 lklcom-local = "likelihood_combiner.local:main"

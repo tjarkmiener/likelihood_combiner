@@ -11,10 +11,6 @@ LlkCom: Combining likelihoods from different experiments.
    :target: https://github.com/tjarkmiener/lklcom/actions/workflows/ci.yml
    :alt: Continuous Integration
 
-.. image:: https://readthedocs.org/projects/lklcom/badge/?version=latest
-    :target: https://lklcom.readthedocs.io/en/latest/?badge=latest
-    :alt: Documentation Status
-
 .. image:: https://anaconda.org/tmiener/likelihood_combiner/badges/installer/conda.svg
    :target: https://anaconda.org/tmiener/likelihood_combiner
    :alt: Anaconda-Server Badge
@@ -37,7 +33,7 @@ LlkCom: Combining likelihoods from different experiments.
 
 
 * Code : https://github.com/tjarkmiener/lklcom
-* Documentation : https://lklcom.readthedocs.io/en/latest/ 
+* Documentation : https://tjarkmiener.github.io/lklcom/
 * Author contact: Tjark Miener - tmiener@ucm.es
 * License: GPL-3.0
 
@@ -46,7 +42,7 @@ LlkCom: Combining likelihoods from different experiments.
 Installation
 ------------
 
-See the `installation documentation <https://lklcom.readthedocs.io/en/latest/installation.html>`_ for full details.
+See the `installation documentation <https://tjarkmiener.github.io/lklcom/installation.html>`_ for full details.
 
 **User Installation**
 
