@@ -19,6 +19,8 @@ Getting Started for Users
 Installation for Users
 ======================
 
+Anaconda packaging is not supported anymore; please install ``lklcom`` from `PyPI <https://pypi.org/project/lklcom/>`__ using `Pixi <https://pixi.sh/>`__ or ``pip``.
+
 .. tab-set::
 
     .. tab-item:: With Pixi
