@@ -164,6 +164,9 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || '' }}
       - name: Download rendered documentation
         uses: actions/download-artifact@v8
         with:
@@ -173,6 +176,7 @@ jobs:
         id: merge
         env:
           VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          REF: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
         run: |
           site_dir="$RUNNER_TEMP/gh-pages"
           if git ls-remote --exit-code origin refs/heads/gh-pages >/dev/null 2>&1; then
@@ -182,14 +186,47 @@ jobs:
             git worktree add --orphan -b gh-pages "$site_dir"
           fi
 
-          version_path="${VERSION//\//--}"
+          if [[ "$REF" == "refs/heads/main" ]]; then
+            version_path="main"
+          else
+            version_path="${VERSION//\//--}"
+          fi
+
           mkdir -p "$site_dir/$version_path"
           rsync -a --delete docs/_build/html/ "$site_dir/$version_path/"
+
+          update_main=false
           if [[ "$version_path" == "main" ]]; then
-            rsync -a docs/_build/html/ "$site_dir/"
-          else
-            mkdir -p "$site_dir/_static"
-            cp docs/_build/html/_static/switcher.json "$site_dir/_static/switcher.json"
+            update_main=true
+          elif [[ "$REF" == refs/tags/v* ]]; then
+            git fetch origin main
+            if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+              update_main=true
+              mkdir -p "$site_dir/main"
+              rsync -a --delete docs/_build/html/ "$site_dir/main/"
+              python3 - "$site_dir/main" "$VERSION" <<'PY'
+          import sys
+          from pathlib import Path
+
+          main_dir = Path(sys.argv[1])
+          version = sys.argv[2]
+          old = f"DOCUMENTATION_OPTIONS.theme_switcher_version_match = '{version}';"
+          new = "DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';"
+          for html_file in main_dir.rglob("*.html"):
+              text = html_file.read_text(encoding="utf-8")
+              if old in text:
+                  html_file.write_text(text.replace(old, new), encoding="utf-8")
+          PY
+            fi
+          fi
+
+          if [[ "$update_main" == "true" ]]; then
+            rsync -a --delete \
+              --exclude='/.git' \
+              --exclude='/.nojekyll' \
+              --exclude='/main' \
+              --exclude='/v[0-9]*' \
+              "$site_dir/main/" "$site_dir/"
           fi
           touch "$site_dir/.nojekyll"
 
