@@ -55,12 +55,12 @@ With `Pixi <https://pixi.sh/>`__:
 
    pixi add --pypi lklcom
 
-With ``pip`` (e.g. in a Python virtual environment):
+With ``pip`` (e.g. in a ``conda`` environment or ``venv``):
 
 .. code-block:: bash
 
-   python -m venv .venv
-   source .venv/bin/activate
+   conda create -n lklcom -c conda-forge python=3.12 pip
+   conda activate lklcom
    pip install lklcom
 
 **Developer Setup**
@@ -80,11 +80,11 @@ With ``pip``:
 
    git clone https://github.com/tjarkmiener/lklcom.git
    cd lklcom
-   python -m venv .venv
-   source .venv/bin/activate
-   python -m pip install -e ".[dev]"
+   conda create -n lklcom-dev -c conda-forge python=3.12 pip
+   conda activate lklcom-dev
+   pip install -e ".[dev]"
 
-To clean up, run ``pixi clean`` or deactivate and remove ``.venv``.
+To clean up, run ``pixi clean`` or ``conda remove --name lklcom --all``.
 
 Run the Combiner
 ----------------

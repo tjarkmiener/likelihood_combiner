@@ -20,7 +20,7 @@ Installation for Developers
 ---------------------------
 
 As a developer, clone the repository and install ``lklcom`` in development mode.
-We support two methods: `Pixi <https://pixi.sh/>`__ and *pip* (with ``venv``).
+We support two methods: `Pixi <https://pixi.sh/>`__ and *pip* (with ``conda`` or ``venv``).
 Pixi provides the same project-managed environments used by CI.
 
 .. tab-set::
@@ -56,9 +56,12 @@ Pixi provides the same project-managed environments used by CI.
 
             $ git clone https://github.com/tjarkmiener/lklcom.git
             $ cd lklcom
-            $ python -m venv .venv
-            $ source .venv/bin/activate
+            $ conda create -n lklcom-dev -c conda-forge python=3.12 pip
+            $ conda activate lklcom-dev
             $ python -m pip install -e ".[dev]"
+
+        Alternatively, create a virtual environment with ``python -m venv .venv`` and
+        ``source .venv/bin/activate`` instead of ``conda``.
 
 .. include:: ../../CONTRIBUTING.rst
 

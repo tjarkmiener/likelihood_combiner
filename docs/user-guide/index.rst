@@ -33,15 +33,19 @@ Anaconda packaging is not supported anymore; please install ``lklcom`` from `PyP
 
     .. tab-item:: With Pip
 
-        Create and activate a fresh Python virtual environment and install ``lklcom`` from PyPI:
+        Create and activate a fresh conda environment (or ``python -m venv``) and install ``lklcom`` from PyPI:
 
         .. code-block:: shell
 
-            $ python -m venv .venv
-            $ source .venv/bin/activate
+            $ conda create -n lklcom -c conda-forge python=3.12 pip
+            $ conda activate lklcom
             $ pip install lklcom
 
-To remove the virtual environment in which ``lklcom`` is installed, run ``deactivate`` and delete the ``.venv`` directory.
+To remove a conda environment in which ``lklcom`` is installed:
+
+.. code-block:: shell
+
+    $ conda remove --name lklcom --all
 
 
 Basic Package Usage
