@@ -11,6 +11,7 @@
 !images/*.png
 *.csv
 *.txt
+!src/lklcom/resources/GeringerSameth/*.txt
 *.h5
 .DS_Store
 
@@ -21,7 +22,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-likelihood_combiner/_version.py
+src/lklcom/_version.py
 pixi.lock
 .pixi/
 docs/_build/

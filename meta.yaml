@@ -1,5 +1,5 @@
 package:
-  name: likelihood_combiner
+  name: lklcom
   version: "0.5.3"
 
 source:
@@ -27,7 +27,7 @@ requirements:
 
 test:
   imports:
-    - likelihood_combiner
+    - lklcom
 
 about:
   home: https://github.com/tjarkmiener/lklcom

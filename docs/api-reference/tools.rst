@@ -5,20 +5,20 @@ CLI Tools, Plotting & Utilities
 Command-Line Runners
 ====================
 
-.. automodule:: likelihood_combiner.local
+.. automodule:: lklcom.local
    :members:
 
-.. automodule:: likelihood_combiner.cluster
+.. automodule:: lklcom.cluster
    :members:
 
 Plotting
 ========
 
-.. automodule:: likelihood_combiner.plotter
+.. automodule:: lklcom.plotter
    :members:
 
 Utilities
 =========
 
-.. automodule:: likelihood_combiner.utils
+.. automodule:: lklcom.utils
    :members:

@@ -58,7 +58,7 @@ jobs:
       - name: Run tests
         run: |
           pixi run -e "${{ matrix.pixi-environment }}" python --version | grep -F "Python ${{ matrix.python-version }}."
-          (cd /tmp && pixi run --manifest-path "${GITHUB_WORKSPACE}/pixi.toml" -e "${{ matrix.pixi-environment }}" python -c "import likelihood_combiner; print(likelihood_combiner.__version__)")
+          (cd /tmp && pixi run --manifest-path "${GITHUB_WORKSPACE}/pixi.toml" -e "${{ matrix.pixi-environment }}" python -c "import lklcom; print(lklcom.__version__)")
           pixi run -e "${{ matrix.pixi-environment }}" test
 
   pip:
@@ -87,7 +87,7 @@ jobs:
         run: python -m pip install ".[tests]"
       - name: Run tests
         run: |
-          (cd /tmp && python -c "import likelihood_combiner; print(likelihood_combiner.__version__)" && pytest "${GITHUB_WORKSPACE}/tests")
+          (cd /tmp && python -c "import lklcom; print(lklcom.__version__)" && pytest "${GITHUB_WORKSPACE}/tests")
 
   docs:
     runs-on: ubuntu-24.04

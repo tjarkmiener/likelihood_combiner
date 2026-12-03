@@ -9,8 +9,8 @@ import pandas as pd
 from scipy.interpolate import interp1d
 import os
 
-import likelihood_combiner as lklcom
-from likelihood_combiner.utils import *
+import lklcom
+from lklcom.utils import *
 
 __all__ = [
     'combiner'
@@ -32,7 +32,7 @@ def combiner(sigmav_range,
     ----------
     sigmav_range: `numpy.ndarray of type numpy.float32`
         sigmav range (ascending).
-    LklCom_reader_class: `likelihood_combiner.reader.LklCom`
+    LklCom_reader_class: `lklcom.reader.LklCom`
         class of the lklcom to handle the reading of the likelihood or ts tables.        
     output: path
         path to the lklcom results directory or hdf5 file.

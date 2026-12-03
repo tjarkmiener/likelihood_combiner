@@ -4,7 +4,7 @@
 User Guide
 **********
 
-.. currentmodule:: likelihood_combiner
+.. currentmodule:: lklcom
 
 
 Getting Started for Users
@@ -54,10 +54,21 @@ Run ``lklcom`` from the command line using either the local multiprocessing scri
 .. code-block:: shell
 
     # Launch the local script on a Linux machine
-    $ lklcom-local example_config.yml --input your_input --output your_output
+    $ lklcom-run-local example_config.yml --input your_input --output your_output
 
     # Or run the cluster script for a specific channel and simulation
-    $ lklcom-cluster your_config.yml --input your_input --output your_output --channel your_channel --simulation your_number_of_simulation
+    $ lklcom-run-cluster your_config.yml --input your_input --output your_output --channel your_channel --simulation your_number_of_simulation
+
+Data Conversion & Merging Tools
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Additional command-line utilities are provided for merging cluster outputs and converting between ``ROOT`` (``gLike``) text files and ``lklcom`` HDF5 format (pass ``--help`` to any command for options):
+
+* ``lklcom-merge-cluster-results``: merge single-simulation HDF5 outputs from cluster runs.
+* ``lklcom-convert-root-to-hdf5``: convert ``ROOT`` (``gLike``) text files into an ``lklcom`` HDF5 file.
+* ``lklcom-convert-hdf5-to-root``: export an ``lklcom`` HDF5 file to ``ROOT`` (``gLike``) text files.
+* ``lklcom-convert-root-limits-to-hdf5``: convert ``ROOT`` (``gLike``) upper-limit text files into an ``lklcom`` results HDF5 file.
+* ``lklcom-reduce-gloryduck-files``: reduce and/or shift GloryDuck text files.
 
 Mock Data
 ^^^^^^^^^

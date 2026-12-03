@@ -44,4 +44,4 @@
       :link: api-reference/index
       :link-type: doc
 
-      Browse the ``likelihood_combiner`` Python package and its modules.
+      Browse the ``lklcom`` Python package and its modules.
