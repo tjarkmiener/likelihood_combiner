@@ -15,17 +15,13 @@ LlkCom: Combining likelihoods from different experiments.
    :target: https://github.com/tjarkmiener/lklcom/actions/workflows/ci.yml
    :alt: Continuous Integration
 
-.. image:: https://anaconda.org/tmiener/likelihood_combiner/badges/installer/conda.svg
-   :target: https://anaconda.org/tmiener/likelihood_combiner
-   :alt: Anaconda-Server Badge
-
 .. image:: https://img.shields.io/pypi/v/lklcom
-    :target: https://pypi.org/project/lklcom/
-    :alt: Latest Release
+   :target: https://pypi.org/project/lklcom/
+   :alt: Latest Release
 
-.. image:: https://anaconda.org/tmiener/likelihood_combiner/badges/license.svg
-   :target: https://anaconda.org/tmiener/likelihood_combiner
-   :alt: Anaconda-Server Badge
+.. image:: https://img.shields.io/github/license/tjarkmiener/lklcom
+   :target: https://github.com/tjarkmiener/lklcom/blob/main/LICENSE
+   :alt: License
 
 .. figure:: https://github.com/tjarkmiener/lklcom/raw/main/images/Gloryduck_logo_transparent.svg
    :alt: Gloryduck logo
@@ -51,18 +47,20 @@ See the `installation documentation <https://tjarkmiener.github.io/lklcom/user-g
 
 **User Installation**
 
+Anaconda packaging is not supported anymore; please install ``lklcom`` from `PyPI <https://pypi.org/project/lklcom/>`__ using `Pixi <https://pixi.sh/>`__ or ``pip``.
+
 With `Pixi <https://pixi.sh/>`__:
 
 .. code-block:: bash
 
    pixi add --pypi lklcom
 
-With ``pip`` (e.g. in a ``conda`` environment or ``venv``):
+With ``pip`` (e.g. in a Python virtual environment):
 
 .. code-block:: bash
 
-   conda create -n lklcom -c conda-forge python=3.12 pip
-   conda activate lklcom
+   python -m venv .venv
+   source .venv/bin/activate
    pip install lklcom
 
 **Developer Setup**
@@ -82,11 +80,11 @@ With ``pip``:
 
    git clone https://github.com/tjarkmiener/lklcom.git
    cd lklcom
-   conda create -n lklcom-dev -c conda-forge python=3.12 pip
-   conda activate lklcom-dev
-   pip install -e ".[dev]"
+   python -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -e ".[dev]"
 
-To clean up, run ``pixi clean`` or ``conda remove --name lklcom --all``.
+To clean up, run ``pixi clean`` or deactivate and remove ``.venv``.
 
 Run the Combiner
 ----------------

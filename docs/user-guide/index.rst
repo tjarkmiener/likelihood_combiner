@@ -19,6 +19,8 @@ Getting Started for Users
 Installation for Users
 ======================
 
+Anaconda packaging is not supported anymore; please install ``lklcom`` from `PyPI <https://pypi.org/project/lklcom/>`__ using `Pixi <https://pixi.sh/>`__ or ``pip``.
+
 .. tab-set::
 
     .. tab-item:: With Pixi
@@ -31,19 +33,15 @@ Installation for Users
 
     .. tab-item:: With Pip
 
-        Create and activate a fresh conda environment (or ``python -m venv``) and install ``lklcom`` from PyPI:
+        Create and activate a fresh Python virtual environment and install ``lklcom`` from PyPI:
 
         .. code-block:: shell
 
-            $ conda create -n lklcom -c conda-forge python=3.12 pip
-            $ conda activate lklcom
+            $ python -m venv .venv
+            $ source .venv/bin/activate
             $ pip install lklcom
 
-To remove a conda environment in which ``lklcom`` is installed:
-
-.. code-block:: shell
-
-    $ conda remove --name lklcom --all
+To remove the virtual environment in which ``lklcom`` is installed, run ``deactivate`` and delete the ``.venv`` directory.
 
 
 Basic Package Usage
