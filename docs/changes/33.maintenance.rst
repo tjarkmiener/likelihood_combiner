@@ -1,0 +1,1 @@
+Add the Publication & Citation documentation section, ``CITATION.cff``, downloadable Gloryduck JCAP BibTeX (``IOPEXPORT_BIB_GLORYDUCK.bib``), and author/maintainer profile.
