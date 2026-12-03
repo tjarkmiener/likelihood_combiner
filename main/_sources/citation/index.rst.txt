@@ -30,18 +30,12 @@ If you use ``lklcom`` or results from the Gloryduck project in your research, **
 Citing the Software
 -------------------
 
-If ``lklcom`` is used in your studies, please also cite the **software archive on Zenodo** using the concept DOI `10.5281/zenodo.3666281 <https://doi.org/10.5281/zenodo.3666281>`__ (which always resolves to the latest release), or cite the version-specific DOI from `all Zenodo versions <https://zenodo.org/search?q=parent.id:3666281&sort=version&f=allversions:true>`__ for exact reproducibility:
+If ``lklcom`` is used in your studies, please also cite the **software archive on Zenodo** using the concept DOI `10.5281/zenodo.3666281 <https://doi.org/10.5281/zenodo.3666281>`__ (which always resolves to the latest release, or select the version-specific DOI from `all Zenodo versions <https://zenodo.org/search?q=parent.id:3666281&sort=version&f=allversions:true>`__ for exact reproducibility). You can download the Zenodo BibTeX file directly: :download:`ZENODOEXPORT_BIB_LKLCOM.bib <../../ZENODOEXPORT_BIB_LKLCOM.bib>`
 
-.. code-block:: bibtex
+.. dropdown:: Show full BibTeX entry (``lklcom_software``)
 
-   @software{lklcom_software,
-     author    = {Miener, Tjark and Nieto, Daniel},
-     title     = {{LklCom: Combining likelihoods from different experiments.}},
-     year      = {2021},
-     publisher = {Zenodo},
-     doi       = {10.5281/zenodo.3666281},
-     url       = {https://doi.org/10.5281/zenodo.3666281},
-   }
+   .. literalinclude:: ../../ZENODOEXPORT_BIB_LKLCOM.bib
+      :language: bibtex
 
 
 .. _authors-and-maintainers:
