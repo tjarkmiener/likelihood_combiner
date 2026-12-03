@@ -43,13 +43,12 @@ Pixi provides the same project-managed environments used by CI.
             $ pixi run -e dev test            # run the test suite
             $ pixi run -e test-py313 test     # run tests with Python 3.13
             $ pixi run -e test-py314 test     # run tests with Python 3.14
-            $ pixi run -e test-py315 test     # run tests with Python 3.15 (Linux)
+            $ pixi run -e test-py315 test     # run tests with Python 3.15
             $ pixi run -e dev make -C docs html
             $ pixi shell -e dev               # open a shell in the dev environment
             $ pixi clean                      # remove Pixi environments
 
-        Pixi targets Linux ``x86_64`` and Apple Silicon macOS. The Python 3.15 test
-        environment is configured for Linux.
+        Pixi targets Linux ``x86_64`` and Apple Silicon macOS.
 
     .. tab-item:: With Pip
 
