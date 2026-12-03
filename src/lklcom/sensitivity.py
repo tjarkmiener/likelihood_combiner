@@ -4,10 +4,14 @@ sensitivity.py
 Function to extract the upper limits and sensitivity.
 """
 
+import logging
+
 import numpy as np
 from scipy.interpolate import interp1d
 
 __all__ = ["compute_sensitivity"]
+
+logger = logging.getLogger(__name__)
 
 
 def compute_sensitivity(sigmav_range, ts_dict, confidence_level=2.71):
@@ -81,4 +85,5 @@ def compute_sensitivity(sigmav_range, ts_dict, confidence_level=2.71):
                     sensitivity = np.nan
             limits[key] = limit
             sensitivities[key] = sensitivity
+    logger.debug("Computed limits and sensitivities for %d mass point(s)", len(limits))
     return limits, sensitivities

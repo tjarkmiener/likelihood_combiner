@@ -22,3 +22,12 @@ Utilities
 
 .. automodule:: lklcom.utils
    :members:
+
+Logging & Progress Bars
+=======================
+
+.. automodule:: lklcom.cli.output
+   :members:
+
+.. automodule:: lklcom.cli.progress
+   :members:

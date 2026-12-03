@@ -4,14 +4,21 @@ combiner.py
 Function to combine data read by a LklCom reader class
 """
 
+import logging
+import time
+
 import numpy as np
 import pandas as pd
 from scipy.interpolate import interp1d
 
 import lklcom
+from lklcom.cli.output import plural
+from lklcom.cli.progress import format_simulation_label, track_simulations
 from lklcom.utils import *
 
 __all__ = ["combiner"]
+
+logger = logging.getLogger(__name__)
 
 
 def combiner(
@@ -23,6 +30,8 @@ def combiner(
     simulation_counter=None,
     total_number_of_simulation=None,
     simulations=None,
+    quiet=None,
+    progress_queue=None,
 ):
     """
     Combine data read by one of the LklCom reader class for a given sigmav range.
@@ -45,10 +54,17 @@ def combiner(
         total number of the simulation considered (needed for the progress bar with multiprocessing).
     simulations: `list of type int`
         list of the numbers of the simulations.
+    quiet: bool or None, optional
+        Whether to hide the progress bar. Default is ``None`` (follows
+        :py:func:`lklcom.cli.output.is_quiet`).
+    progress_queue: `multiprocessing.Queue` or None, optional
+        Optional queue notified with each completed simulation index in
+        multiprocessing mode.
     """
 
     if simulations is None:
         simulations = [0]
+    sim_list = list(simulations)
 
     channel = LklCom_reader_class.get_channel()
     LklCom_jfactor_class = LklCom_reader_class.get_LklCom_jfactor_class()
@@ -59,7 +75,25 @@ def combiner(
         else LklCom_jfactor_class.get_logJ()
     )
 
-    for simulation in simulations:
+    standalone = sigmavULs is None and sigmavULs_Jnuisance is None
+    if standalone and len(sim_list) > 1:
+        logger.info(
+            "Combining channel '%s' across %s (j_nuisance=%s)",
+            channel,
+            plural(len(sim_list), "simulation"),
+            jnuisance,
+        )
+        sim_iter = track_simulations(
+            sim_list,
+            description=f"Combining [{channel}]...",
+            quiet=quiet,
+        )
+    else:
+        sim_iter = sim_list
+
+    start = time.perf_counter()
+    out_file = None
+    for simulation in sim_iter:
         tstables = LklCom_reader_class(simulation)
 
         combined_ts, combined_ts_Jnuisance = {}, {}
@@ -153,17 +187,18 @@ def combiner(
             else:
                 svUL_Jnuisance.append(np.nan)
 
-        if sigmavULs is None and sigmavULs_Jnuisance is None:
-            if simulation > 0:
-                output += f"/{channel}_simu{simulation}.h5"
-            else:
-                output += f"/{channel}_data.h5"
+        if standalone:
+            out_file = (
+                f"{output}/{channel}_simu{simulation}.h5"
+                if simulation > 0
+                else f"{output}/{channel}_data.h5"
+            )
             # Dumping the upper limits in the h5 file
-            pd.DataFrame(data=total_masses).to_hdf(output, key="/masses", mode="w")
-            pd.DataFrame(data=svUL).to_hdf(output, key="/sigmavULs", mode="a")
+            pd.DataFrame(data=total_masses).to_hdf(out_file, key="/masses", mode="w")
+            pd.DataFrame(data=svUL).to_hdf(out_file, key="/sigmavULs", mode="a")
             if jnuisance:
                 pd.DataFrame(data=svUL_Jnuisance).to_hdf(
-                    output, key="/sigmavULs_Jnuisance", mode="a"
+                    out_file, key="/sigmavULs_Jnuisance", mode="a"
                 )
 
         else:
@@ -177,5 +212,31 @@ def combiner(
             sigmavULs[h5_key] = svUL
             sigmavULs_Jnuisance[h5_key] = svUL_Jnuisance
 
-            simulation_counter.value += 1
-            progress_bar(simulation_counter.value, int(total_number_of_simulation))
+            if progress_queue is not None:
+                progress_queue.put(int(simulation))
+            elif (
+                simulation_counter is not None
+                and total_number_of_simulation is not None
+            ):
+                simulation_counter.value += 1
+                progress_bar(simulation_counter.value, int(total_number_of_simulation))
+
+    elapsed = time.perf_counter() - start
+    if standalone and sim_list:
+        if len(sim_list) > 1:
+            logger.info(
+                "Combined %s for channel '%s' in %.3g s (%.3g sims/s) -> %s",
+                plural(len(sim_list), "simulation"),
+                channel,
+                elapsed,
+                len(sim_list) / elapsed if elapsed > 0.0 else float("inf"),
+                output,
+            )
+        else:
+            logger.debug(
+                "Combined simulation %s for channel '%s' in %.3g s -> %s",
+                format_simulation_label(sim_list[0]),
+                channel,
+                elapsed,
+                out_file,
+            )

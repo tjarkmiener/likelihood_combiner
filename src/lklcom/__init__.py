@@ -3,6 +3,7 @@ try:
 except ImportError:
     __version__ = "0.0.0+unknown"
 
+from . import cli as cli
 from .cluster import *
 from .combiner import *
 from .io import *

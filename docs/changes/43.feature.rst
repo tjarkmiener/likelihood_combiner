@@ -1,0 +1,1 @@
+Add structured ``Rich`` logging and ``saetass``-style simulation and I/O progress bars via ``lklcom.cli`` (configurable through ``LKLCOM_LOG_LEVEL``, ``LKLCOM_QUIET``, ``set_log_level``, ``set_quiet``, ``set_rich_logging``, and ``track_simulations``).

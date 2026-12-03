@@ -5,7 +5,9 @@ Helper function to run LklCom on a cluster/computing farm
 """
 
 import argparse
+import logging
 import os
+import time
 
 import yaml
 
@@ -15,8 +17,10 @@ from lklcom.utils import *
 
 __all__ = ["run_cluster"]
 
+logger = logging.getLogger(__name__)
 
-def run_cluster(settings, channel, input=None, output=None, simulation=0):
+
+def run_cluster(settings, channel, input=None, output=None, simulation=0, quiet=None):
     """
     Run LklCom on a cluster/computing farm.
 
@@ -36,6 +40,9 @@ def run_cluster(settings, channel, input=None, output=None, simulation=0):
         path to the output directory.
     simulation: `int`
         number of the simulation.
+    quiet: bool or None, optional
+        Whether to hide progress bars. Default is ``None`` (follows
+        :py:func:`lklcom.cli.output.is_quiet`).
     """
 
     if input is None:
@@ -103,11 +110,18 @@ def run_cluster(settings, channel, input=None, output=None, simulation=0):
             3,
         )
 
+    logger.debug(
+        "Running cluster combination for channel '%s', simulation=%s -> %s",
+        channel,
+        simulation,
+        output,
+    )
     combiner(
         sigmav_range=sigmav_range,
         LklCom_reader_class=LklCom_reader_class,
         output=output,
         simulations=[simulation],
+        quiet=quiet,
     )
 
 
@@ -136,12 +150,24 @@ def main():
     with open(args.config_file, "r") as config_file:
         config = yaml.safe_load(config_file)
 
+    logger.info(
+        "Running cluster combination for channel '%s' (simulation=%s)",
+        args.channel,
+        args.simulation,
+    )
+    start = time.perf_counter()
     run_cluster(
         settings=config,
         channel=args.channel,
         input=args.input,
         output=args.output,
         simulation=args.simulation,
+    )
+    logger.info(
+        "Finished cluster combination for channel '%s' (simulation=%s) in %.3g s",
+        args.channel,
+        args.simulation,
+        time.perf_counter() - start,
     )
 
 

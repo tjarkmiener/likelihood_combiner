@@ -5,22 +5,30 @@ Function to automatically set up multiprocessing (only Linux supported)
 """
 
 import argparse
+import logging
 import os
+import queue
 import sys
+import time
 from multiprocessing import Manager, Process
 
 import numpy as np
 import pandas as pd
 import yaml
+from rich.markup import escape
 
 import lklcom
+from lklcom.cli.output import is_quiet, plural
+from lklcom.cli.progress import create_progress_bar, format_simulation_label
 from lklcom.combiner import combiner
 from lklcom.utils import *
 
 __all__ = ["run_local"]
 
+logger = logging.getLogger(__name__)
 
-def run_local(settings, input, output):
+
+def run_local(settings, input, output, quiet=None):
     """
     Run LklCom on a local linux machine. Support multiprocessing.
     This function only works for linux users, because MacOS or Windows don't allow you to set up multiprocessing this way.
@@ -39,6 +47,9 @@ def run_local(settings, input, output):
         path to the input file or directory
     output: str
         path to the output hdf5 file
+    quiet: bool or None, optional
+        Whether to hide progress bars. Default is ``None`` (follows
+        :py:func:`lklcom.cli.output.is_quiet`).
     """
 
     # Constructing in the the sigmav range and spacing
@@ -56,9 +67,9 @@ def run_local(settings, input, output):
             3,
         )
 
-    for channel in settings["Configuration"]["channels"]:
-        print(f"\nChannel '{channel}'")
+    show_progress = not (is_quiet() if quiet is None else bool(quiet))
 
+    for channel in settings["Configuration"]["channels"]:
         # Initializing of the LklCom jfactor class
         if "buildin_j_factors" not in settings["Data"]:
             settings["Data"]["buildin_j_factors"] = "GeringerSameth"
@@ -88,7 +99,11 @@ def run_local(settings, input, output):
             )
 
         if not LklCom_jfactor_class.combination_info:
-            sys.exit("The selected configuration do not match the data!")
+            logger.error(
+                "The selected configuration do not match the data for channel '%s'.",
+                channel,
+            )
+            sys.exit(1)
         # Initializing of the LklCom reader class
         if input.endswith((".h5", ".hdf5")):
             LklCom_reader_class = lklcom.reader.LklCom_hdf5(
@@ -117,50 +132,104 @@ def run_local(settings, input, output):
             simulations = 1
         cpu_counts = min(cpu_counts, simulations)
 
+        logger.info(
+            "Running local combination for channel '%s': %s on %s (j_nuisance=%s)",
+            channel,
+            plural(simulations, "simulation"),
+            plural(cpu_counts, "worker process", "worker processes"),
+            settings["Data"]["j_nuisance"],
+        )
+
         # Set up all processes
         # Create a multiprocessing.Manager dict to share memory between the parallel processes
-        manager = Manager()
-        sigmavULs = manager.dict()
-        sigmavULs_Jnuisance = manager.dict()
+        channel_start = time.perf_counter()
+        with Manager() as manager:
+            sigmavULs = manager.dict()
+            sigmavULs_Jnuisance = manager.dict()
+            progress_queue = manager.Queue()
 
-        simulation_counter = manager.Value("i", 0)
-        progress_bar(simulation_counter.value, simulations)
-        parallel_simulations = np.array_split(np.arange(0, simulations), cpu_counts)
-        jobs = []
-        for parallel_simulation in parallel_simulations:
-            process = Process(
-                target=combiner,
-                args=(
-                    sigmav_range,
-                    LklCom_reader_class,
-                    output,
-                    sigmavULs,
-                    sigmavULs_Jnuisance,
-                    simulation_counter,
-                    simulations,
-                    parallel_simulation,
-                ),
-            )
-            jobs.append(process)
-        try:
-            # Start all parallel processes
-            for j in jobs:
-                j.start()
-            # Wait for all processes to complete
-            for j in jobs:
-                j.join()
+            parallel_simulations = np.array_split(np.arange(0, simulations), cpu_counts)
+            jobs = []
+            for parallel_simulation in parallel_simulations:
+                process = Process(
+                    target=combiner,
+                    args=(
+                        sigmav_range,
+                        LklCom_reader_class,
+                        output,
+                        sigmavULs,
+                        sigmavULs_Jnuisance,
+                        None,
+                        None,
+                        parallel_simulation,
+                        True,
+                        progress_queue,
+                    ),
+                )
+                jobs.append(process)
 
-        except KeyboardInterrupt:
-            print("Caught keyboard interrupt, killing all processes...")
-            for j in jobs:
-                j.terminate()
+            progress = None
+            task_id = None
+            completed_count = 0
+            try:
+                # Start all worker processes before starting Rich's Live refresh thread
+                # to avoid fork()-with-threads deadlocks on Linux.
+                for j in jobs:
+                    j.start()
 
-        # Convert multiprocessing.managers.DictProxy to python 'dict'
-        sigmavULs = dict(sigmavULs)
-        sigmavULs_Jnuisance = dict(sigmavULs_Jnuisance)
+                if show_progress:
+                    progress = create_progress_bar()
+                    progress.start()
+                    task_id = progress.add_task(
+                        f"[bold cyan]{escape(f'Combining [{channel}]...')}",
+                        total=simulations,
+                        completed=0,
+                        metrics="[dim]sim:[/] starting",
+                    )
+
+                while completed_count < simulations and (
+                    any(j.is_alive() for j in jobs) or not progress_queue.empty()
+                ):
+                    try:
+                        sim_id = progress_queue.get(timeout=0.05)
+                    except queue.Empty:
+                        continue
+                    completed_count += 1
+                    if progress is not None:
+                        progress.update(
+                            task_id,
+                            completed=completed_count,
+                            metrics=f"[dim]sim:[/] {format_simulation_label(sim_id)}",
+                        )
+
+                for j in jobs:
+                    j.join()
+            except KeyboardInterrupt:
+                logger.warning(
+                    "Caught keyboard interrupt, terminating worker processes..."
+                )
+                for j in jobs:
+                    j.terminate()
+                for j in jobs:
+                    j.join()
+                raise
+            finally:
+                if progress is not None:
+                    progress.stop()
+
+            failed = [j.exitcode for j in jobs if j.exitcode not in (0, None)]
+            if failed:
+                raise RuntimeError(
+                    f"Worker process(es) failed for channel '{channel}' "
+                    f"with exit code(s) {failed}"
+                )
+
+            # Convert multiprocessing.managers.DictProxy to python 'dict'
+            sigmavULs = dict(sigmavULs)
+            sigmavULs_Jnuisance = dict(sigmavULs_Jnuisance)
 
         svUL = {"masses": sigmavULs[f"{channel}_masses"]}
-        for key, value in dict(sigmavULs).items():
+        for key, value in sigmavULs.items():
             if channel in key:
                 svUL[key.replace(f"{channel}_", "")] = value
         svUL = pd.DataFrame(data=svUL)
@@ -168,7 +237,7 @@ def run_local(settings, input, output):
         svUL.to_hdf(output, key=f"{channel}/sigmavULs", mode="a")
         if settings["Data"]["j_nuisance"]:
             svUL_Jnuisance = {"masses": sigmavULs_Jnuisance[f"{channel}_masses"]}
-            for key, value in dict(sigmavULs_Jnuisance).items():
+            for key, value in sigmavULs_Jnuisance.items():
                 if channel in key:
                     svUL_Jnuisance[key.replace(f"{channel}_", "")] = value
             svUL_Jnuisance = pd.DataFrame(data=svUL_Jnuisance)
@@ -176,6 +245,16 @@ def run_local(settings, input, output):
             svUL_Jnuisance.to_hdf(
                 output, key=f"{channel}/sigmavULs_Jnuisance", mode="a"
             )
+
+        elapsed = time.perf_counter() - channel_start
+        logger.info(
+            "Finished channel '%s' (%s) in %.3g s (%.3g sims/s) -> %s",
+            channel,
+            plural(simulations, "simulation"),
+            elapsed,
+            simulations / elapsed if elapsed > 0.0 else float("inf"),
+            output,
+        )
 
 
 def main():
