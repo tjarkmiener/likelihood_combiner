@@ -6,6 +6,11 @@
 Welcome to lklcom's documentation!
 ==================================
 
+.. image:: ../images/Gloryduck_logo_transparent.png
+   :alt: Gloryduck logo
+   :align: center
+   :width: 80%
+
 .. toctree::
    :maxdepth: 2
 
