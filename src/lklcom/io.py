@@ -1,7 +1,7 @@
 """
 io.py
 =====
-Functions to translate between data formats
+Functions to translate between gLike text (.txt) and lklcom HDF5 data formats.
 """
 
 import argparse
@@ -124,7 +124,9 @@ def write_to_lklcom(
 
 def gLike_to_lklcom(input_dir, output_file, mode="w"):
     """
-    Translate gLike txt files into lklcom hdf5 file.
+    Translate gLike txt files into an lklcom hdf5 file.
+
+    Also available as the ``lklcom-convert-txt-to-hdf5`` command-line script.
 
     Parameters
     ----------
@@ -190,11 +192,11 @@ def gLike_to_lklcom(input_dir, output_file, mode="w"):
 
 def _gLike_to_lklcom():
     """
-    Interface with gLike_to_lklcom() from the command line.
+    Command-line interface (``lklcom-convert-txt-to-hdf5``) for ``gLike_to_lklcom()``.
     """
 
     parser = argparse.ArgumentParser(
-        description=("Translate gLike txt files into lklcom hdf5 file.")
+        description=("Translate gLike txt files into an lklcom hdf5 file.")
     )
     parser.add_argument("--input", "-i", help="path to input directory")
     parser.add_argument("--output", "-o", help="path to output file")
@@ -209,7 +211,9 @@ def _gLike_to_lklcom():
 
 def lklcom_to_gLike(input_file, output_dir, reduce=True):
     """
-    Translate the lklcom hdf5 file into gLike txt files.
+    Translate an lklcom hdf5 file into gLike txt files.
+
+    Also available as the ``lklcom-convert-hdf5-to-txt`` command-line script.
 
     Parameters
     ----------
@@ -308,11 +312,11 @@ def lklcom_to_gLike(input_file, output_dir, reduce=True):
 
 def _lklcom_to_gLike():
     """
-    Interface with lklcom_to_gLike() from the command line.
+    Command-line interface (``lklcom-convert-hdf5-to-txt``) for ``lklcom_to_gLike()``.
     """
 
     parser = argparse.ArgumentParser(
-        description=("Translate the lklcom hdf5 file into gLike txt files.")
+        description=("Translate an lklcom hdf5 file into gLike txt files.")
     )
     parser.add_argument("--input", "-i", help="path to input file")
     parser.add_argument("--output", "-o", help="path to output directory")
@@ -331,7 +335,9 @@ def _lklcom_to_gLike():
 
 def gLikeLimits_to_lklcomLimits(input_dir, output_file):
     """
-    Translate gLike limits in txt files into lklcom results hdf5 file.
+    Translate gLike upper-limit txt files into an lklcom results hdf5 file.
+
+    Also available as the ``lklcom-convert-txt-limits-to-hdf5`` command-line script.
 
     Parameters
     ----------
@@ -379,16 +385,16 @@ def gLikeLimits_to_lklcomLimits(input_dir, output_file):
 
 def _gLikeLimits_to_lklcomLimits():
     """
-    Interface with gLikeLimits_to_lklcomLimits() from the command line.
+    Command-line interface (``lklcom-convert-txt-limits-to-hdf5``) for ``gLikeLimits_to_lklcomLimits()``.
     """
 
     parser = argparse.ArgumentParser(
         description=(
-            "Translate gLike limits in txt files into lklcom results hdf5 file."
+            "Translate gLike upper-limit txt files into an lklcom results hdf5 file."
         )
     )
     parser.add_argument("--input", "-i", help="path to input directory")
-    parser.add_argument("--output", "-o", help="path to output directory")
+    parser.add_argument("--output", "-o", help="path to output file")
 
     args = parser.parse_args()
 
@@ -397,12 +403,14 @@ def _gLikeLimits_to_lklcomLimits():
 
 def merge_to_lklcom(input_dir, output_file):
     """
-    Merge single lklcom hdf5 file produced by the cluster to the lklcom results hdf5 file.
+    Merge single-simulation lklcom hdf5 files produced on a cluster into an lklcom results hdf5 file.
+
+    Also available as the ``lklcom-merge-cluster-results`` command-line script.
 
     Parameters
     ----------
     input_dir: path
-        path to the input directory, which holds txt files of the results of gLike or any other framework.
+        path to the input directory holding single-simulation lklcom hdf5 files.
     output_file: path
         path to the lklcom results hdf5 file.
     """
@@ -446,16 +454,16 @@ def merge_to_lklcom(input_dir, output_file):
 
 def _merge_to_lklcom():
     """
-    Interface with merge_to_lklcom() from the command line.
+    Command-line interface (``lklcom-merge-cluster-results``) for ``merge_to_lklcom()``.
     """
 
     parser = argparse.ArgumentParser(
         description=(
-            "Merge single lklcom hdf5 file produced by the cluster to the lklcom results hdf5 file."
+            "Merge single-simulation lklcom hdf5 files produced on a cluster into an lklcom results hdf5 file."
         )
     )
-    parser.add_argument("--input", "-i", help="path to input file or directory")
-    parser.add_argument("--output", "-o", help="path to output directory")
+    parser.add_argument("--input", "-i", help="path to input directory")
+    parser.add_argument("--output", "-o", help="path to output file")
 
     args = parser.parse_args()
 
@@ -466,6 +474,8 @@ def gloryduck_reducer(input_dir, reduce=True, shift=True):
     """
     Reduce and/or shift the GloryDuck txt files.
     Important note: The channel have to be in the filename!
+
+    Also available as the ``lklcom-reduce-gloryduck-files`` command-line script.
 
     Parameters
     ----------
@@ -595,7 +605,7 @@ def gloryduck_reducer(input_dir, reduce=True, shift=True):
 
 def _gloryduck_reducer():
     """
-    Interface with gloryduck_reducer() from the command line.
+    Command-line interface (``lklcom-reduce-gloryduck-files``) for ``gloryduck_reducer()``.
     """
 
     parser = argparse.ArgumentParser(description=("Reduce the GloryDuck txt files."))

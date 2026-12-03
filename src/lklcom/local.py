@@ -26,6 +26,8 @@ def run_local(settings, input, output):
     This function only works for linux users, because MacOS or Windows don't allow you to set up multiprocessing this way.
     See: https://www.pythonforthelab.com/blog/differences-between-multiprocessing-windows-and-linux/
 
+    Also available as the ``lklcom-run-local`` command-line script.
+
     Parameters
     ----------
     settings: dict
@@ -177,6 +179,9 @@ def run_local(settings, input, output):
 
 
 def main():
+    """
+    Command-line interface (``lklcom-run-local``) for ``run_local()``.
+    """
 
     parser = argparse.ArgumentParser(
         description=("Combining likelihoods from different experiments.")

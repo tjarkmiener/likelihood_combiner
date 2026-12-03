@@ -1,7 +1,7 @@
 """
 cluster.py
 ==========
-Helper function to run LklCom on a cluster/coomputing farm
+Helper function to run LklCom on a cluster/computing farm
 """
 
 import argparse
@@ -19,6 +19,8 @@ __all__ = ["run_cluster"]
 def run_cluster(settings, channel, input=None, output=None, simulation=0):
     """
     Run LklCom on a cluster/computing farm.
+
+    Also available as the ``lklcom-run-cluster`` command-line script.
 
     Parameters
     ----------
@@ -110,6 +112,9 @@ def run_cluster(settings, channel, input=None, output=None, simulation=0):
 
 
 def main():
+    """
+    Command-line interface (``lklcom-run-cluster``) for ``run_cluster()``.
+    """
 
     parser = argparse.ArgumentParser(
         description=("Combining likelihoods from different experiments.")
