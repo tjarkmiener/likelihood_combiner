@@ -1,0 +1,1 @@
+Configure ``pre-commit`` hooks with ``codespell`` and ``ruff``, add them to the ``dev`` dependencies, and gate the CI ``docs``, ``pip``, and ``pixi`` jobs on a ``lint`` job.

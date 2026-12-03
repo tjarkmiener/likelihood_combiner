@@ -41,7 +41,13 @@ docs = [
     "sphinx-design",
     "pydata-sphinx-theme",
 ]
-dev = ["lklcom[docs,tests]", "towncrier"]
+dev = [
+    "lklcom[docs,tests]",
+    "codespell",
+    "pre-commit",
+    "ruff",
+    "towncrier",
+]
 
 [project.urls]
 repository = "https://github.com/tjarkmiener/lklcom"
@@ -66,6 +72,29 @@ lklcom = ["resources/Bonnivard/*.output", "resources/GeringerSameth/*.txt"]
 
 [tool.setuptools_scm]
 version_file = "src/lklcom/_version.py"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+extend-select = ["I"]
+ignore = []
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint.isort]
+known-first-party = ["lklcom"]
+
+[tool.codespell]
+ignore-words = ".codespell-ignores"
+skip = "*.svg,*.egg-info/*,*.output,src/lklcom/resources/*"
 
 [tool.towncrier]
 package = "lklcom"

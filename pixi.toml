@@ -18,14 +18,17 @@ pytest = ">=9.0"
 test = "pytest"
 
 [feature.dev.dependencies]
+codespell = "*"
 ipywidgets = "*"
 jupyter = "*"
 make = "*"
 nbsphinx = "*"
 pandoc = "*"
+pre-commit = "*"
+pydata-sphinx-theme = "*"
+ruff = "*"
 sphinx = "*"
 sphinx-design = "*"
-pydata-sphinx-theme = "*"
 towncrier = "*"
 
 [feature.dev.pypi-dependencies]
