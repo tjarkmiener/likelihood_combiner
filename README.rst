@@ -42,7 +42,7 @@ LlkCom: Combining likelihoods from different experiments.
 Installation
 ------------
 
-See the `installation documentation <https://tjarkmiener.github.io/lklcom/installation.html>`_ for full details.
+See the `installation documentation <https://tjarkmiener.github.io/lklcom/user-guide/index.html#installation-for-users>`_ for full details.
 
 **User Installation**
 
