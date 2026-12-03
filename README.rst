@@ -37,8 +37,8 @@ LlkCom: Combining likelihoods from different experiments.
 
 
 * Code : https://github.com/tjarkmiener/lklcom
-* Documentation : https://tjarkmiener.github.io/lklcom/
-* Paper : https://doi.org/10.1088/1475-7516/2026/03/035
+* Documentation : https://tjarkmiener.github.io/lklcom
+* Paper : S. Abdollahi et al. `JCAP03(2026)035 <https://doi.org/10.1088/1475-7516/2026/03/035>`__
 * Author contact: Tjark Miener - tmiener@iaa.csic.es
 * License: GPL-3.0
 
@@ -97,7 +97,7 @@ Run LikelihoodCombiner from the command line:
 
    # You can launch the lklcom-run-local script, if you are running on a Linux machine
    lklcom-run-local example_config.yml --input your_input --output your_output
-   # or you can run the cluster script with a specific channel and simulation 
+   # or you can run the cluster script with a specific channel and simulation
    lklcom-run-cluster your_config.yml --input your_input --output your_output --channel your_channel --simulation your_number_of_simulation
 
 Mock data

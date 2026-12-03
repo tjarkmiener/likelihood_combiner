@@ -8,7 +8,7 @@
 .. image:: ../images/Gloryduck_logo_transparent.png
    :alt: Gloryduck logo
    :align: center
-   :width: 80%
+   :width: 70%
    :class: dark-light
 
 
