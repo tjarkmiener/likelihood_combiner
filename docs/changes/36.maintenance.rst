@@ -1,0 +1,1 @@
+Format codebase and resolve ``pre-commit``, ``codespell``, and ``ruff`` lint findings across ``lklcom`` and documentation.

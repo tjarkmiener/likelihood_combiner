@@ -7,11 +7,10 @@ Function to extract the upper limits and sensitivity.
 import numpy as np
 from scipy.interpolate import interp1d
 
-__all__ = [
-    'compute_sensitivity'
-]
+__all__ = ["compute_sensitivity"]
 
-def compute_sensitivity(sigmav_range, ts_dict, confidence_level = 2.71):
+
+def compute_sensitivity(sigmav_range, ts_dict, confidence_level=2.71):
     """
     Extract the upper limits and sensitivity.
 
@@ -33,9 +32,9 @@ def compute_sensitivity(sigmav_range, ts_dict, confidence_level = 2.71):
     """
 
     limits = {}
-    sensitivities  = {}
+    sensitivities = {}
     for key, tstable in ts_dict.items():
-        if np.all(tstable==0) or tstable[-1] < confidence_level:
+        if np.all(tstable == 0) or tstable[-1] < confidence_level:
             limits[key] = np.nan
             sensitivities[key] = np.nan
         else:
@@ -47,30 +46,39 @@ def compute_sensitivity(sigmav_range, ts_dict, confidence_level = 2.71):
                 ts = tstable + np.abs(min_val)
             else:
                 ts = tstable
-            cub_interpolation = interp1d(sigmav_range, ts, kind='cubic')
+            cub_interpolation = interp1d(sigmav_range, ts, kind="cubic")
             if min_ind == 0:
                 min_sigmav = sigmav_range[min_ind]
-            elif min_ind == sigmav_range.shape[0]-1:
+            elif min_ind == sigmav_range.shape[0] - 1:
                 limits[key] = np.nan
                 sensitivities[key] = np.nan
                 continue
             else:
-                x = np.linspace(sigmav_range[min_ind-1], sigmav_range[min_ind+1], num=25, endpoint=True)
+                x = np.linspace(
+                    sigmav_range[min_ind - 1],
+                    sigmav_range[min_ind + 1],
+                    num=25,
+                    endpoint=True,
+                )
                 y = cub_interpolation(x)
                 min_sigmav = x[list(y).index(np.min(y))]
-            for ind in np.arange(min_ind,sigmav_range.shape[0]):
+            for ind in np.arange(min_ind, sigmav_range.shape[0]):
                 if ts[ind] > confidence_level:
-                    x = np.linspace(sigmav_range[ind-1], sigmav_range[ind], num=25, endpoint=True)
+                    x = np.linspace(
+                        sigmav_range[ind - 1], sigmav_range[ind], num=25, endpoint=True
+                    )
                     y = cub_interpolation(x)
-                    for i,y_val in enumerate(y):
+                    for i, y_val in enumerate(y):
                         if y_val > confidence_level:
-                            limit = (confidence_level - y[i]) * (x[i-1] - x[i]) / (y[i-1] - y[i]) + x[i]
-                            sensitivty = limit - min_sigmav
+                            limit = (confidence_level - y_val) * (x[i - 1] - x[i]) / (
+                                y[i - 1] - y_val
+                            ) + x[i]
+                            sensitivity = limit - min_sigmav
                             break
                     break
                 else:
                     limit = np.nan
-                    sensitivty = np.nan
+                    sensitivity = np.nan
             limits[key] = limit
-            sensitivities[key] = sensitivty
+            sensitivities[key] = sensitivity
     return limits, sensitivities
