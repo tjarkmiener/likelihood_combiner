@@ -1,1 +1,0 @@
-Convert the basic usage tutorial notebook into an executable Sphinx-Gallery Python example under ``examples/tutorials/`` that runs during documentation builds, replacing ``nbsphinx``.

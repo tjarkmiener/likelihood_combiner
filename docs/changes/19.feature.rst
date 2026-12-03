@@ -1,1 +1,0 @@
-Adds the changelog system to the LklCom repository following CTLearn and ctapipe. The changelog is generated from the ``docs/changes`` directory, which contains ``{PR_number}.{type}.rst`` files that describe new features, bug fixes, and other changes in a structured format.

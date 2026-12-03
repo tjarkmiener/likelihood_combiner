@@ -1,1 +1,0 @@
-Remove legacy Anaconda packaging configuration and references, and note in the user installation instructions that Anaconda packaging is not supported anymore.

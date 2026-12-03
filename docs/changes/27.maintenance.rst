@@ -1,1 +1,0 @@
-Switch documentation to the PyData Sphinx Theme structured into User Guide, Developer Guide, and API Docs, and add the ``documentation-only`` pull request CI label.

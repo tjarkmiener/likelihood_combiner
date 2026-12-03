@@ -1,1 +1,0 @@
-Added Pixi-based installation and development environment setup, updated user and developer installation instructions for Pixi and pip, and added Pixi environments to CI.
