@@ -1,0 +1,17 @@
+[
+  {
+    "name": "dev",
+    "version": "main",
+    "url": "https://tjarkmiener.github.io/lklcom/main/"
+  },
+  {
+    "name": "stable",
+    "version": "stable",
+    "url": "https://lklcom.readthedocs.io/en/stable/"
+  },
+  {
+    "name": "legacy (readthedocs)",
+    "version": "legacy",
+    "url": "https://lklcom.readthedocs.io/en/stable/"
+  }
+]

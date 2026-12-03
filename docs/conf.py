@@ -59,10 +59,17 @@ html_favicon = "../images/Gloryduck_favicon.ico"
 html_logo = "../images/Gloryduck_logo_transparent.png"
 html_theme = "pydata_sphinx_theme"
 
+version_match = os.getenv("LKLCOM_DOCS_VERSION", "main")
+version_switcher_url = "https://tjarkmiener.github.io/lklcom/_static/switcher.json"
+
 html_theme_options = {
-    "navbar_start": ["navbar-logo"],
+    "navbar_start": ["navbar-logo", "version-switcher"],
     "navbar_center": ["navbar-nav"],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],
+    "switcher": {
+        "json_url": version_switcher_url,
+        "version_match": version_match,
+    },
     "icon_links_label": "Quick Links",
     "icon_links": [
         {

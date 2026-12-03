@@ -183,9 +183,63 @@ jobs:
           version_path="${VERSION//\//--}"
           mkdir -p "$site_dir/$version_path"
           rsync -a --delete docs/_build/html/ "$site_dir/$version_path/"
-          if [[ "$version_path" == "main" ]]; then
+          if [[ "$version_path" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            mkdir -p "$site_dir/stable"
+            rsync -a --delete docs/_build/html/ "$site_dir/stable/"
+            rsync -a docs/_build/html/ "$site_dir/"
+          elif [[ "$version_path" == "main" ]] && ! compgen -G "$site_dir/v[0-9]*.[0-9]*.[0-9]*" >/dev/null; then
             rsync -a docs/_build/html/ "$site_dir/"
           fi
+
+          python3 - "$site_dir" <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          site_dir = Path(sys.argv[1])
+          base_url = "https://tjarkmiener.github.io/lklcom"
+          rtd_url = "https://lklcom.readthedocs.io/en/stable/"
+
+          tags = sorted(
+              (
+                  p.name
+                  for p in site_dir.iterdir()
+                  if p.is_dir() and re.fullmatch(r"v\d+\.\d+\.\d+", p.name)
+              ),
+              key=lambda t: tuple(int(x) for x in t[1:].split(".")),
+              reverse=True,
+          )
+
+          entries = [{"name": "dev", "version": "main", "url": f"{base_url}/main/"}]
+          if tags:
+              latest = tags[0]
+              entries.append(
+                  {
+                      "name": "stable",
+                      "version": latest,
+                      "preferred": True,
+                      "url": f"{base_url}/{latest}/",
+                  }
+              )
+              for tag in tags:
+                  entries.append(
+                      {"name": tag, "version": tag, "url": f"{base_url}/{tag}/"}
+                  )
+          else:
+              entries.append({"name": "stable", "version": "stable", "url": rtd_url})
+
+          entries.append(
+              {"name": "legacy (readthedocs)", "version": "legacy", "url": rtd_url}
+          )
+
+          switcher_path = site_dir / "_static" / "switcher.json"
+          switcher_path.parent.mkdir(parents=True, exist_ok=True)
+          switcher_path.write_text(
+              json.dumps(entries, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+
           touch "$site_dir/.nojekyll"
 
           git -C "$site_dir" add -A
