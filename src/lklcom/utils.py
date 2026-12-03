@@ -86,7 +86,7 @@ def progress_bar(current_value, total):
 
     increments = 50
     percentual = (current_value / total) * 100
-    i = np.int(percentual // (100 / increments))
-    percentual = np.int(percentual)
+    i = int(percentual // (100 / increments))
+    percentual = int(percentual)
     text = "\r[{0: <{1}}] {2}%".format("=" * i, increments, percentual)
     print(text, end="\n" if percentual == 100 else "")

@@ -516,7 +516,7 @@ def gloryduck_reducer(input_dir, reduce=True, shift=True):
             filename = f"{input_dir}/{f}"
             with open(filename, "r") as file:
                 values = np.array([[i for i in line.split()] for line in file]).astype(
-                    np.float
+                    float
                 )
             masses = np.squeeze(values[:1])
 

@@ -1,0 +1,1 @@
+Move the test suite into ``src/lklcom/tests`` removing the placeholder test, add unit tests covering basic package usage, and replace removed NumPy ``np.int``/``np.float`` aliases.
