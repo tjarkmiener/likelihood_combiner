@@ -244,17 +244,20 @@ If you use ``lklcom`` or results from the Gloryduck project in your research, **
        journal = {Journal of Cosmology and Astroparticle Physics}
    }
 
-If ``lklcom`` is used in your studies, please also cite the **Zenodo software archive** (`10.5281/zenodo.3666281 <https://doi.org/10.5281/zenodo.3666281>`__):
+If ``lklcom`` is used in your studies, please also cite the **Zenodo software archive** (`10.5281/zenodo.3666281 <https://doi.org/10.5281/zenodo.3666281>`__). You can download the Zenodo BibTeX entry directly (`ZENODOEXPORT_BIB_LKLCOM.bib <https://raw.githubusercontent.com/tjarkmiener/lklcom/main/ZENODOEXPORT_BIB_LKLCOM.bib>`__):
+
+|download-lklcom-bib|
 
 .. code-block:: bibtex
 
    @software{lklcom_software,
-     author    = {Miener, Tjark and Nieto, Daniel},
-     title     = {{LklCom: Combining likelihoods from different experiments.}},
-     year      = {2021},
-     publisher = {Zenodo},
-     doi       = {10.5281/zenodo.3666281},
-     url       = {https://doi.org/10.5281/zenodo.3666281},
+       author = {Miener, Tjark and Nieto, Daniel},
+       title = {{LklCom: Combining likelihoods from different experiments.}},
+       month = {mar},
+       year = {2021},
+       publisher = {Zenodo},
+       doi = {10.5281/zenodo.3666281},
+       url = {https://doi.org/10.5281/zenodo.3666281}
    }
 
 Authors and Maintainers
@@ -284,3 +287,7 @@ Authors and Maintainers
 .. |download-bib| image:: https://img.shields.io/badge/Download_BibTeX-IOPEXPORT__BIB__GLORYDUCK.bib-007EC6?style=flat-square&logo=latex&logoColor=white
    :target: https://raw.githubusercontent.com/tjarkmiener/lklcom/main/IOPEXPORT_BIB_GLORYDUCK.bib
    :alt: Download Gloryduck JCAP BibTeX
+
+.. |download-lklcom-bib| image:: https://img.shields.io/badge/Download_BibTeX-ZENODOEXPORT__BIB__LKLCOM.bib-007EC6?style=flat-square&logo=latex&logoColor=white
+   :target: https://raw.githubusercontent.com/tjarkmiener/lklcom/main/ZENODOEXPORT_BIB_LKLCOM.bib
+   :alt: Download LklCom Zenodo BibTeX
