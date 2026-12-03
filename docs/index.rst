@@ -23,9 +23,10 @@
    user-guide/index
    developer-guide/index
    api-reference/index
+   citation/index
    changelog
 
-.. grid:: 1 1 3 3
+.. grid:: 1 2 2 2
    :gutter: 4
 
    .. grid-item-card:: User Guide
@@ -45,3 +46,9 @@
       :link-type: doc
 
       Browse the ``lklcom`` Python package and its modules.
+
+   .. grid-item-card:: Publication & Citation
+      :link: citation/index
+      :link-type: doc
+
+      Read about the Gloryduck JCAP paper, how to cite ``lklcom``, and the author and maintainer.

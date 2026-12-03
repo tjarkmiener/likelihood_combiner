@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "lklcom"
 description = "LikelihoodCombiner combines DM-related likelihoods from different experiments."
 readme = "README.rst"
-authors = [{name = "Tjark Miener", email = "tmiener@ucm.es"}]
+authors = [{name = "Tjark Miener", email = "tmiener@iaa.csic.es"}]
 license = "GPL-3.0-only"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
@@ -46,6 +46,7 @@ dev = ["lklcom[docs,tests]", "towncrier"]
 [project.urls]
 repository = "https://github.com/tjarkmiener/lklcom"
 documentation = "https://tjarkmiener.github.io/lklcom/"
+paper = "https://doi.org/10.1088/1475-7516/2026/03/035"
 
 [project.scripts]
 lklcom-run-local = "lklcom.local:main"
