@@ -25,4 +25,5 @@ dist/
 src/lklcom/_version.py
 pixi.lock
 .pixi/
+.ruff_cache/
 docs/_build/

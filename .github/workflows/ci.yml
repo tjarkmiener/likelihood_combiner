@@ -22,7 +22,23 @@ env:
   MPLBACKEND: Agg
 
 jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || '' }}
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: pre-commit/action@v3.0.1
+        with:
+          extra_args: --files $(git diff --diff-filter=d origin/main --name-only)
+
   pixi:
+    needs: lint
     if: >-
       github.event_name != 'pull_request' ||
       !contains(github.event.pull_request.labels.*.name, 'documentation-only')
@@ -62,6 +78,7 @@ jobs:
           pixi run -e "${{ matrix.pixi-environment }}" test
 
   pip:
+    needs: lint
     if: >-
       github.event_name != 'pull_request' ||
       !contains(github.event.pull_request.labels.*.name, 'documentation-only')
@@ -90,6 +107,7 @@ jobs:
           (cd /tmp && python -c "import lklcom; print(lklcom.__version__)" && pytest "${GITHUB_WORKSPACE}/tests")
 
   docs:
+    needs: lint
     runs-on: ubuntu-24.04
     permissions:
       contents: read
