@@ -40,9 +40,6 @@ python = "3.13.*"
 [feature.py314.dependencies]
 python = "3.14.*"
 
-[feature.py315]
-platforms = ["linux-64"]
-
 [feature.py315.dependencies]
 python = "3.15.*"
 
