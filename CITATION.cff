@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the Gloryduck JCAP paper and the software archive as below."
+authors:
+  - family-names: "Miener"
+    given-names: "Tjark"
+    email: "tmiener@iaa.csic.es"
+    orcid: "https://orcid.org/0000-0003-1821-7964"
+    affiliation: "Instituto de Astrofísica de Andalucía (IAA-CSIC)"
+  - family-names: "Nieto"
+    given-names: "Daniel"
+    orcid: "https://orcid.org/0000-0003-3343-0755"
+    affiliation: "Universidad Complutense de Madrid (UCM)"
+title: "LklCom: Combining likelihoods from different experiments."
+doi: 10.5281/zenodo.3666281
+url: "https://tjarkmiener.github.io/lklcom/"
+repository-code: "https://github.com/tjarkmiener/lklcom"
+keywords:
+  - dark-matter
+  - gamma-ray-astronomy
+  - astroparticle-physics
+  - likelihood-combination
+  - dwarf-spheroidal-galaxies
+license: "GPL-3.0-only"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Abdollahi"
+      given-names: "S."
+    - name: "Fermi-LAT, HAWC, H.E.S.S., MAGIC, and VERITAS Collaborations"
+  title: "Combined dark matter search towards dwarf spheroidal galaxies with Fermi-LAT, HAWC, H.E.S.S., MAGIC, and VERITAS"
+  journal: "Journal of Cosmology and Astroparticle Physics"
+  year: 2026
+  month: 3
+  volume: 2026
+  issue: "03"
+  start: 35
+  doi: "10.1088/1475-7516/2026/03/035"
+  url: "https://doi.org/10.1088/1475-7516/2026/03/035"

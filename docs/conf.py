@@ -94,5 +94,6 @@ html_css_files = ["lklcom.css", "zenodo-icon.css"]
 html_context = {"default_mode": "dark"}
 html_sidebars = {
     "changelog": [],
+    "citation/*": [],
     "developer-guide/*": [],
 }
