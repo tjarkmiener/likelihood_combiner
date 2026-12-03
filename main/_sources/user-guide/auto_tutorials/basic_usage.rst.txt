@@ -214,16 +214,16 @@ implement another subclass.
 
  .. code-block:: none
 
-    <lklcom.jfactor.GeringerSameth object at 0x7f793c1af5f0>
+    <lklcom.jfactor.GeringerSameth object at 0x7f10ebdb7260>
     {'Segue1': {'MAGIC': np.float64(18.94), 'IACT': np.float64(19.02), 'HAWC': np.float64(19.36)}, 'Draco': {'HAWC': np.float64(19.05), 'MAGIC': np.float64(18.01), 'IACT': np.float64(18.12)}, 'UrsaMajorII': {'MAGIC': np.float64(18.68), 'IACT': np.float64(18.79), 'HAWC': np.float64(19.42)}}
     {'Segue1': {'MAGIC': np.float64(0.37), 'IACT': np.float64(0.35), 'HAWC': np.float64(0.35)}, 'Draco': {'HAWC': np.float64(0.21), 'MAGIC': np.float64(0.18), 'IACT': np.float64(0.15)}, 'UrsaMajorII': {'MAGIC': np.float64(0.48), 'IACT': np.float64(0.46), 'HAWC': np.float64(0.42)}}
-    <lklcom.jfactor.GeringerSameth object at 0x7f793e368860>
+    <lklcom.jfactor.GeringerSameth object at 0x7f10d2ca1ac0>
     {'Segue1': {'IACT': np.float64(19.36)}}
     {'Segue1': {'IACT': np.float64(0.35)}}
-    <lklcom.jfactor.Bonnivard object at 0x7f7949dbac00>
+    <lklcom.jfactor.Bonnivard object at 0x7f10ebdb7260>
     {'UrsaMajorII': {'IACT': np.float64(18.9449)}}
     {'UrsaMajorII': {'IACT': np.float64(0.4038)}}
-    <lklcom.jfactor.Custom object at 0x7f793cdc2660>
+    <lklcom.jfactor.Custom object at 0x7f10d3acff80>
     {'Segue1': {'IACT': 19.25}}
     {'Segue1': {'IACT': 0.25}}
 
@@ -522,7 +522,7 @@ the output HDF5 file.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (3 minutes 36.590 seconds)
+   **Total running time of the script:** (3 minutes 53.473 seconds)
 
 
 .. _sphx_glr_download_user-guide_auto_tutorials_basic_usage.py:
