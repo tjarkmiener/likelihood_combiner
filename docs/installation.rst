@@ -41,8 +41,8 @@ Pixi provides the same project-managed environments used by CI.
 
         .. code-block:: shell
 
-            $ git clone https://github.com/TjarkMiener/likelihood_combiner.git
-            $ cd likelihood_combiner
+            $ git clone https://github.com/tjarkmiener/lklcom.git
+            $ cd lklcom
             $ pixi install -e dev
 
         Useful commands from the repository directory:
@@ -64,8 +64,8 @@ Pixi provides the same project-managed environments used by CI.
 
         .. code-block:: shell
 
-            $ git clone https://github.com/TjarkMiener/likelihood_combiner.git
-            $ cd likelihood_combiner
+            $ git clone https://github.com/tjarkmiener/lklcom.git
+            $ cd lklcom
             $ conda create -n lklcom-dev -c conda-forge python=3.12 pip
             $ conda activate lklcom-dev
             $ python -m pip install -e ".[dev]"

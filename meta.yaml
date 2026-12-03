@@ -30,7 +30,7 @@ test:
     - likelihood_combiner
 
 about:
-  home: https://github.com/TjarkMiener/likelihood_combiner
+  home: https://github.com/tjarkmiener/lklcom
   license: GPL-3.0-only
   license_file: LICENSE
   summary: LikelihoodCombiner combines likelihoods from different experiments.

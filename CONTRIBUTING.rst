@@ -27,7 +27,7 @@ the ``no-changelog-needed`` pull request label.
 Issues
 ------
 
-Feel free to submit issues and enhancement requests through our `issues page on GitHub <https://github.com/TjarkMiener/likelihood_combiner/issues>`_.
+Feel free to submit issues and enhancement requests through our `issues page on GitHub <https://github.com/tjarkmiener/lklcom/issues>`_.
 
 Copyright and License
 ---------------------
