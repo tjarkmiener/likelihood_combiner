@@ -48,26 +48,27 @@ repository = "https://github.com/tjarkmiener/lklcom"
 documentation = "https://tjarkmiener.github.io/lklcom/"
 
 [project.scripts]
-lklcom-local = "likelihood_combiner.local:main"
-lklcom-cluster = "likelihood_combiner.cluster:main"
-gLike_to_lklcom = "likelihood_combiner.io:_gLike_to_lklcom"
-lklcom_to_gLike = "likelihood_combiner.io:_lklcom_to_gLike"
-gLikeLimits_to_lklcomLimits = "likelihood_combiner.io:_gLikeLimits_to_lklcomLimits"
-merge_to_lklcom = "likelihood_combiner.io:_merge_to_lklcom"
-gloryduck_reducer = "likelihood_combiner.io:_gloryduck_reducer"
+lklcom-local = "lklcom.local:main"
+lklcom-cluster = "lklcom.cluster:main"
+gLike_to_lklcom = "lklcom.io:_gLike_to_lklcom"
+lklcom_to_gLike = "lklcom.io:_lklcom_to_gLike"
+gLikeLimits_to_lklcomLimits = "lklcom.io:_gLikeLimits_to_lklcomLimits"
+merge_to_lklcom = "lklcom.io:_merge_to_lklcom"
+gloryduck_reducer = "lklcom.io:_gloryduck_reducer"
 
-[tool.setuptools]
-packages = ["likelihood_combiner"]
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
 
 [tool.setuptools.package-data]
-likelihood_combiner = ["resources/Bonnivard/*.output", "resources/GeringerSameth/*.txt"]
+lklcom = ["resources/Bonnivard/*.output", "resources/GeringerSameth/*.txt"]
 
 [tool.setuptools_scm]
-version_file = "likelihood_combiner/_version.py"
+version_file = "src/lklcom/_version.py"
 
 [tool.towncrier]
-package = "likelihood_combiner"
-name = "lklcom"
+package = "lklcom"
+package_dir = "src"
 directory = "docs/changes"
 filename = "CHANGES.rst"
 template = "docs/changes/template.rst"

@@ -30,7 +30,7 @@ class LklCom:
         """
         Parameters
         ----------
-        LklCom_jfactor_class : `likelihood_combiner.jfactor.JFactor`
+        LklCom_jfactor_class : `lklcom.jfactor.JFactor`
             class of the lklcom to handle the J-Factor.
         channel: str
             name of the channel.
@@ -97,7 +97,7 @@ class LklCom_hdf5(LklCom):
         """
         Parameters
         ----------
-        LklCom_jfactor_class : `likelihood_combiner.jfactor.JFactor`
+        LklCom_jfactor_class : `lklcom.jfactor.JFactor`
             class of the lklcom to handle the J-Factor.
         channel: str
             name of the channel.
@@ -187,7 +187,7 @@ class LklCom_txtdir(LklCom):
         """
         Parameters
         ----------
-        LklCom_jfactor_class : `likelihood_combiner.jfactor.JFactor`
+        LklCom_jfactor_class : `lklcom.jfactor.JFactor`
             class of the lklcom to handle the J-Factor.
         channel: str
             name of the channel.
@@ -276,7 +276,7 @@ class LklCom_custom(LklCom):
         """
         Parameters
         ----------
-        LklCom_jfactor_class : `likelihood_combiner.jfactor.JFactor`
+        LklCom_jfactor_class : `lklcom.jfactor.JFactor`
             class of the lklcom to handle the J-Factor.
         channel: str
             name of the channel.

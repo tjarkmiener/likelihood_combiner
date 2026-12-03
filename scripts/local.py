@@ -5,9 +5,9 @@ import pandas as pd
 import os
 import yaml
 
-import likelihood_combiner as lklcom
-from likelihood_combiner.combiner import combiner
-from likelihood_combiner.utils import *
+import lklcom
+from lklcom.combiner import combiner
+from lklcom.utils import *
 
 if __name__ == "__main__":
 

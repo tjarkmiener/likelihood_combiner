@@ -5,18 +5,18 @@ Core Combiner & J-Factors
 Likelihood Combiner
 ===================
 
-.. automodule:: likelihood_combiner.combiner
+.. automodule:: lklcom.combiner
    :members:
 
 J-Factors
 =========
 
-.. automodule:: likelihood_combiner.jfactor
+.. automodule:: lklcom.jfactor
    :members:
    :show-inheritance:
 
 Sensitivity
 ===========
 
-.. automodule:: likelihood_combiner.sensitivity
+.. automodule:: lklcom.sensitivity
    :members:

@@ -4,7 +4,7 @@
 User Guide
 **********
 
-.. currentmodule:: likelihood_combiner
+.. currentmodule:: lklcom
 
 
 Getting Started for Users

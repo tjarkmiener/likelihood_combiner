@@ -8,9 +8,9 @@ import argparse
 import yaml
 import os
 
-import likelihood_combiner as lklcom
-from likelihood_combiner.combiner import combiner
-from likelihood_combiner.utils import *
+import lklcom
+from lklcom.combiner import combiner
+from lklcom.utils import *
 
 __all__ = [
     'run_cluster'

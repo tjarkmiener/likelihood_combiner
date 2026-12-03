@@ -5,12 +5,12 @@ Readers & Data I/O
 Likelihood Readers
 ==================
 
-.. automodule:: likelihood_combiner.reader
+.. automodule:: lklcom.reader
    :members:
    :show-inheritance:
 
 Format Converters
 =================
 
-.. automodule:: likelihood_combiner.io
+.. automodule:: lklcom.io
    :members:

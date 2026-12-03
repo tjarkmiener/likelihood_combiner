@@ -1,0 +1,1 @@
+Move the Python package to ``src/lklcom`` and rename the import namespace from ``likelihood_combiner`` to ``lklcom`` (use ``import lklcom`` instead of ``import likelihood_combiner as lklcom``).
