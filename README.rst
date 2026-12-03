@@ -15,17 +15,13 @@ LlkCom: Combining likelihoods from different experiments.
    :target: https://github.com/tjarkmiener/lklcom/actions/workflows/ci.yml
    :alt: Continuous Integration
 
-.. image:: https://anaconda.org/tmiener/likelihood_combiner/badges/installer/conda.svg
-   :target: https://anaconda.org/tmiener/likelihood_combiner
-   :alt: Anaconda-Server Badge
-
 .. image:: https://img.shields.io/pypi/v/lklcom
-    :target: https://pypi.org/project/lklcom/
-    :alt: Latest Release
+   :target: https://pypi.org/project/lklcom/
+   :alt: Latest Release
 
-.. image:: https://anaconda.org/tmiener/likelihood_combiner/badges/license.svg
-   :target: https://anaconda.org/tmiener/likelihood_combiner
-   :alt: Anaconda-Server Badge
+.. image:: https://img.shields.io/github/license/tjarkmiener/lklcom
+   :target: https://github.com/tjarkmiener/lklcom/blob/main/LICENSE
+   :alt: License
 
 .. figure:: https://github.com/tjarkmiener/lklcom/raw/main/images/Gloryduck_logo_transparent.svg
    :alt: Gloryduck logo
@@ -50,6 +46,8 @@ Installation
 See the `installation documentation <https://tjarkmiener.github.io/lklcom/user-guide/index.html#installation-for-users>`_ for full details.
 
 **User Installation**
+
+Anaconda packaging is not supported anymore; please install ``lklcom`` from `PyPI <https://pypi.org/project/lklcom/>`__ using `Pixi <https://pixi.sh/>`__ or ``pip``.
 
 With `Pixi <https://pixi.sh/>`__:
 
