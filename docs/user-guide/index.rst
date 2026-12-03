@@ -62,12 +62,12 @@ Run ``lklcom`` from the command line using either the local multiprocessing scri
 Data Conversion & Merging Tools
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Additional command-line utilities are provided for merging cluster outputs and converting between ``gLike`` text files and ``lklcom`` HDF5 format (pass ``--help`` to any command for options):
+Additional command-line utilities are provided for merging cluster outputs and converting between ``ROOT`` (``gLike``) text files and ``lklcom`` HDF5 format (pass ``--help`` to any command for options):
 
 * ``lklcom-merge-cluster-results``: merge single-simulation HDF5 outputs from cluster runs.
-* ``lklcom-convert-glike-to-hdf5``: convert ``gLike`` text files into an ``lklcom`` HDF5 file.
-* ``lklcom-convert-hdf5-to-glike``: export an ``lklcom`` HDF5 file to ``gLike`` text files.
-* ``lklcom-convert-glike-limits-to-hdf5``: convert ``gLike`` upper-limit text files into an ``lklcom`` results HDF5 file.
+* ``lklcom-convert-root-to-hdf5``: convert ``ROOT`` (``gLike``) text files into an ``lklcom`` HDF5 file.
+* ``lklcom-convert-hdf5-to-root``: export an ``lklcom`` HDF5 file to ``ROOT`` (``gLike``) text files.
+* ``lklcom-convert-root-limits-to-hdf5``: convert ``ROOT`` (``gLike``) upper-limit text files into an ``lklcom`` results HDF5 file.
 * ``lklcom-reduce-gloryduck-files``: reduce and/or shift GloryDuck text files.
 
 Mock Data
