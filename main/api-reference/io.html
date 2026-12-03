@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Readers &amp; Data I/O &#8212; lklcom 0.5.4.dev54+g6cd5c2ec4 documentation</title>
+    <title>Readers &amp; Data I/O &#8212; lklcom 0.5.4.dev56+g87d1c31d9 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=28c63ab9"></script>
+    <script src="../_static/documentation_options.js?v=967fb243"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.4.dev54+g6cd5c2ec4" />
+  <meta name="docsearch:version" content="0.5.4.dev56+g87d1c31d9" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -125,8 +125,8 @@
     
     
     
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev54+g6cd5c2ec4 documentation - Home"/>
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev54+g6cd5c2ec4 documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev56+g87d1c31d9 documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev56+g87d1c31d9 documentation - Home"/>
   
   
 </a></div>
@@ -574,12 +574,13 @@
 <span id="format-converters"></span><h2>Format Converters<a class="headerlink" href="#module-lklcom.io" title="Link to this heading">#</a></h2>
 <section id="io-py">
 <h3>io.py<a class="headerlink" href="#io-py" title="Link to this heading">#</a></h3>
-<p>Functions to translate between data formats</p>
+<p>Functions to translate between gLike text (.txt) and lklcom HDF5 data formats.</p>
 </section>
 <dl class="py function">
 <dt class="sig sig-object py" id="lklcom.io.gLikeLimits_to_lklcomLimits">
 <span class="sig-prename descclassname"><span class="pre">lklcom.io.</span></span><span class="sig-name descname"><span class="pre">gLikeLimits_to_lklcomLimits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.io.gLikeLimits_to_lklcomLimits" title="Link to this definition">#</a></dt>
-<dd><p>Translate gLike limits in txt files into lklcom results hdf5 file.</p>
+<dd><p>Translate gLike upper-limit txt files into an lklcom results hdf5 file.</p>
+<p>Also available as the <code class="docutils literal notranslate"><span class="pre">lklcom-convert-txt-limits-to-hdf5</span></code> command-line script.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -593,7 +594,8 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="lklcom.io.gLike_to_lklcom">
 <span class="sig-prename descclassname"><span class="pre">lklcom.io.</span></span><span class="sig-name descname"><span class="pre">gLike_to_lklcom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'w'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.io.gLike_to_lklcom" title="Link to this definition">#</a></dt>
-<dd><p>Translate gLike txt files into lklcom hdf5 file.</p>
+<dd><p>Translate gLike txt files into an lklcom hdf5 file.</p>
+<p>Also available as the <code class="docutils literal notranslate"><span class="pre">lklcom-convert-txt-to-hdf5</span></code> command-line script.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -610,6 +612,7 @@
 <span class="sig-prename descclassname"><span class="pre">lklcom.io.</span></span><span class="sig-name descname"><span class="pre">gloryduck_reducer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reduce</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shift</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.io.gloryduck_reducer" title="Link to this definition">#</a></dt>
 <dd><p>Reduce and/or shift the GloryDuck txt files.
 Important note: The channel have to be in the filename!</p>
+<p>Also available as the <code class="docutils literal notranslate"><span class="pre">lklcom-reduce-gloryduck-files</span></code> command-line script.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -624,7 +627,8 @@ Important note: The channel have to be in the filename!</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="lklcom.io.lklcom_to_gLike">
 <span class="sig-prename descclassname"><span class="pre">lklcom.io.</span></span><span class="sig-name descname"><span class="pre">lklcom_to_gLike</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reduce</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.io.lklcom_to_gLike" title="Link to this definition">#</a></dt>
-<dd><p>Translate the lklcom hdf5 file into gLike txt files.</p>
+<dd><p>Translate an lklcom hdf5 file into gLike txt files.</p>
+<p>Also available as the <code class="docutils literal notranslate"><span class="pre">lklcom-convert-hdf5-to-txt</span></code> command-line script.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -639,11 +643,12 @@ Important note: The channel have to be in the filename!</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="lklcom.io.merge_to_lklcom">
 <span class="sig-prename descclassname"><span class="pre">lklcom.io.</span></span><span class="sig-name descname"><span class="pre">merge_to_lklcom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#lklcom.io.merge_to_lklcom" title="Link to this definition">#</a></dt>
-<dd><p>Merge single lklcom hdf5 file produced by the cluster to the lklcom results hdf5 file.</p>
+<dd><p>Merge single-simulation lklcom hdf5 files produced on a cluster into an lklcom results hdf5 file.</p>
+<p>Also available as the <code class="docutils literal notranslate"><span class="pre">lklcom-merge-cluster-results</span></code> command-line script.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>input_dir</strong> (<em>path</em>) – path to the input directory, which holds txt files of the results of gLike or any other framework.</p></li>
+<li><p><strong>input_dir</strong> (<em>path</em>) – path to the input directory holding single-simulation lklcom hdf5 files.</p></li>
 <li><p><strong>output_file</strong> (<em>path</em>) – path to the lklcom results hdf5 file.</p></li>
 </ul>
 </dd>
@@ -778,7 +783,7 @@ with the DM mass as keys (<cite>str</cite>) and likelihood or ts values (ascendi
 
   <p class="copyright">
     
-      © Copyright Tjark Miener.  Last updated 03 Dec 2026 13:31.
+      © Copyright Tjark Miener.  Last updated 03 Dec 2026 14:11.
       <br/>
     
   </p>
