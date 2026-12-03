@@ -7,8 +7,8 @@ LlkCom: Combining likelihoods from different experiments.
    :target: https://doi.org/10.5281/zenodo.3666281
    :alt: DOI
 
-.. image:: https://github.com/TjarkMiener/likelihood_combiner/actions/workflows/ci.yml/badge.svg
-   :target: https://github.com/TjarkMiener/likelihood_combiner/actions/workflows/ci.yml
+.. image:: https://github.com/tjarkmiener/lklcom/actions/workflows/ci.yml/badge.svg
+   :target: https://github.com/tjarkmiener/lklcom/actions/workflows/ci.yml
    :alt: Continuous Integration
 
 .. image:: https://readthedocs.org/projects/lklcom/badge/?version=latest
@@ -27,7 +27,7 @@ LlkCom: Combining likelihoods from different experiments.
    :target: https://anaconda.org/tmiener/likelihood_combiner
    :alt: Anaconda-Server Badge
 
-.. figure:: https://github.com/TjarkMiener/likelihood_combiner/raw/main/images/Gloryduck_logo_transparent.png
+.. figure:: https://github.com/tjarkmiener/lklcom/raw/main/images/Gloryduck_logo_transparent.png
    :alt: Gloryduck logo
 
 
@@ -36,7 +36,7 @@ LlkCom: Combining likelihoods from different experiments.
 ----
 
 
-* Code : https://github.com/TjarkMiener/likelihood_combiner
+* Code : https://github.com/tjarkmiener/lklcom
 * Documentation : https://lklcom.readthedocs.io/en/latest/ 
 * Author contact: Tjark Miener - tmiener@ucm.es
 * License: GPL-3.0
@@ -70,8 +70,8 @@ With Pixi:
 
 .. code-block:: bash
 
-   git clone https://github.com/TjarkMiener/likelihood_combiner.git
-   cd likelihood_combiner
+   git clone https://github.com/tjarkmiener/lklcom.git
+   cd lklcom
    pixi install -e dev
    pixi run -e dev test
 
@@ -79,8 +79,8 @@ With ``pip``:
 
 .. code-block:: bash
 
-   git clone https://github.com/TjarkMiener/likelihood_combiner.git
-   cd likelihood_combiner
+   git clone https://github.com/tjarkmiener/lklcom.git
+   cd lklcom
    conda create -n lklcom-dev -c conda-forge python=3.12 pip
    conda activate lklcom-dev
    pip install -e ".[dev]"

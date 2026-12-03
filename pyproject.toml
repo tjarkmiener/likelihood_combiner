@@ -44,7 +44,7 @@ docs = [
 dev = ["lklcom[docs,tests]", "towncrier"]
 
 [project.urls]
-repository = "https://github.com/TjarkMiener/likelihood_combiner"
+repository = "https://github.com/tjarkmiener/lklcom"
 documentation = "https://lklcom.readthedocs.io/en/latest/"
 
 [project.scripts]
@@ -71,7 +71,7 @@ name = "lklcom"
 directory = "docs/changes"
 filename = "CHANGES.rst"
 template = "docs/changes/template.rst"
-issue_format = "`#{issue} <https://github.com/TjarkMiener/likelihood_combiner/pull/{issue}>`__"
+issue_format = "`#{issue} <https://github.com/tjarkmiener/lklcom/pull/{issue}>`__"
 
     [tool.towncrier.fragment.feature]
     name = "New Features"
