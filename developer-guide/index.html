@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Developer Guide &#8212; lklcom 0.5.4.dev50+gaf416358c documentation</title>
+    <title>Developer Guide &#8212; lklcom 0.5.4.dev52+g3c63b6e55 documentation</title>
   
   
   
@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=61be53c2"></script>
+    <script src="../_static/documentation_options.js?v=94428472"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -55,7 +55,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.4.dev50+gaf416358c" />
+  <meta name="docsearch:version" content="0.5.4.dev52+g3c63b6e55" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -125,8 +125,8 @@
     
     
     
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev50+gaf416358c documentation - Home"/>
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev50+gaf416358c documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev52+g3c63b6e55 documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev52+g3c63b6e55 documentation - Home"/>
   
   
 </a></div>
@@ -534,6 +534,21 @@ $<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span
 <li><p>Submit a Pull Request so the core developer team can review your changes</p></li>
 </ul>
 </section>
+<section id="code-quality">
+<h3>Code quality<a class="headerlink" href="#code-quality" title="Link to this heading">#</a></h3>
+<p>LklCom uses <code class="docutils literal notranslate"><span class="pre">pre-commit</span></code> hooks for whitespace and file checks, spelling
+(<code class="docutils literal notranslate"><span class="pre">codespell</span></code>), and <code class="docutils literal notranslate"><span class="pre">ruff</span></code> linting and formatting. Install the development
+dependencies and set up the hooks in your checkout with:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">pip install -e ".[dev]"</span>
+<span class="go">pre-commit install</span>
+</pre></div>
+</div>
+<p>(or <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">-e</span> <span class="pre">dev</span> <span class="pre">pre-commit</span> <span class="pre">install</span></code> when using Pixi). The hooks will run
+automatically before each commit. To run them manually on all files, use:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">pre-commit run --all-files</span>
+</pre></div>
+</div>
+</section>
 <section id="changelog-entries">
 <h3>Changelog entries<a class="headerlink" href="#changelog-entries" title="Link to this heading">#</a></h3>
 <p>Every pull request should include a Towncrier fragment describing its user-facing
@@ -618,6 +633,7 @@ the <code class="docutils literal notranslate"><span class="pre">no-changelog-ne
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contributing-to-lklcom">Contributing to LklCom</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contributing-guidelines">Contributing guidelines</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#code-quality">Code quality</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog-entries">Changelog entries</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#issues">Issues</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#copyright-and-license">Copyright and License</a></li>
@@ -661,7 +677,7 @@ the <code class="docutils literal notranslate"><span class="pre">no-changelog-ne
 
   <p class="copyright">
     
-      © Copyright Tjark Miener.  Last updated 03 Dec 2026 12:54.
+      © Copyright Tjark Miener.  Last updated 03 Dec 2026 13:06.
       <br/>
     
   </p>
