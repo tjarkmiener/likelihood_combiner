@@ -81,6 +81,11 @@ html_theme_options = {
             "icon": "_static/zenodo-icon-grey.ico",
             "type": "local",
         },
+        {
+            "name": "Paper",
+            "url": "https://doi.org/10.1088/1475-7516/2026/03/035",
+            "icon": "fas fa-file-lines",
+        },
     ],
 }
 
