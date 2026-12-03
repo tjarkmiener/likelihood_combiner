@@ -178,4 +178,4 @@ def combiner(
             sigmavULs_Jnuisance[h5_key] = svUL_Jnuisance
 
             simulation_counter.value += 1
-            progress_bar(simulation_counter.value, np.int(total_number_of_simulation))
+            progress_bar(simulation_counter.value, int(total_number_of_simulation))

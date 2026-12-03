@@ -112,7 +112,7 @@ def run_local(settings, input, output):
         except KeyError:
             cpu_counts = 1
         if "simulations" in settings["Data"]:
-            simulations = np.int(settings["Data"]["simulations"] + 1)
+            simulations = int(settings["Data"]["simulations"] + 1)
         else:
             simulations = 1
         cpu_counts = min(cpu_counts, simulations)

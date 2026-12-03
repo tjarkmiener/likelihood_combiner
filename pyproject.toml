@@ -73,6 +73,19 @@ lklcom = ["resources/Bonnivard/*.output", "resources/GeringerSameth/*.txt"]
 [tool.setuptools_scm]
 version_file = "src/lklcom/_version.py"
 
+[tool.pytest.ini_options]
+testpaths = ["src/lklcom"]
+norecursedirs = [
+    ".git",
+    "build",
+    "config",
+    "docs",
+    "images",
+    "input",
+    "output",
+    "scripts",
+]
+
 [tool.ruff]
 target-version = "py312"
 line-length = 88

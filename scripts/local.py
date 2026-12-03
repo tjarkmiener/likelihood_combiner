@@ -91,7 +91,7 @@ if __name__ == "__main__":
         except KeyError:
             cpu_counts = 1
         if "simulations" in config["Data"]:
-            simulations = np.int(config["Data"]["simulations"] + 1)
+            simulations = int(config["Data"]["simulations"] + 1)
         else:
             simulations = 1
         cpu_counts = min(cpu_counts, simulations)
