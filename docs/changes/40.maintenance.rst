@@ -1,0 +1,1 @@
+Add a documentation version switcher supporting ``dev``, ``stable``, release tags, and ``legacy (readthedocs)`` with theme-matched badge colors.

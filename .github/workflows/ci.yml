@@ -185,6 +185,9 @@ jobs:
           rsync -a --delete docs/_build/html/ "$site_dir/$version_path/"
           if [[ "$version_path" == "main" ]]; then
             rsync -a docs/_build/html/ "$site_dir/"
+          else
+            mkdir -p "$site_dir/_static"
+            cp docs/_build/html/_static/switcher.json "$site_dir/_static/switcher.json"
           fi
           touch "$site_dir/.nojekyll"
 
