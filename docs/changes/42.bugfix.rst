@@ -1,0 +1,1 @@
+Read PyTables columns directly via ``table.col(...)`` instead of iterating through ``table.cols._f_col(...)`` (preventing multi-GiB buffer allocations under NumPy 2 / PyTables 3.11 that could trigger ``MemoryError`` during documentation builds), and close HDF5 files with context managers.

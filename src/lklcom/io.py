@@ -61,65 +61,62 @@ def write_to_lklcom(
     """
 
     # Opening the hdf5 file.
-    h5 = tables.open_file(output_file, mode=mode, title="LklCom database")
-    # Creating a new node in the hdf5 file, if it isn't already existing.
-    if f"/{collaboration}" not in h5:
-        h5.create_group(
-            h5.root,
-            collaboration,
-            f"Further information about the collaboration {collaboration}",
-        )
-    if f"/{collaboration}/{source}" not in h5:
-        h5.create_group(
-            eval(f"h5.root.{collaboration}"),
-            source,
-            f"Further information about the source {source}",
-        )
-    if f"/{collaboration}/{source}/{channel}" not in h5:
-        h5.create_group(
-            eval(f"h5.root.{collaboration}.{source}"),
-            channel,
-            f"Further information about the annihilation channel {channel}",
+    with tables.open_file(output_file, mode=mode, title="LklCom database") as h5:
+        # Creating a new node in the hdf5 file, if it isn't already existing.
+        if f"/{collaboration}" not in h5:
+            h5.create_group(
+                h5.root,
+                collaboration,
+                f"Further information about the collaboration {collaboration}",
+            )
+        if f"/{collaboration}/{source}" not in h5:
+            h5.create_group(
+                eval(f"h5.root.{collaboration}"),
+                source,
+                f"Further information about the source {source}",
+            )
+        if f"/{collaboration}/{source}/{channel}" not in h5:
+            h5.create_group(
+                eval(f"h5.root.{collaboration}.{source}"),
+                channel,
+                f"Further information about the annihilation channel {channel}",
+            )
+
+        # Creating the table structure for the hdf5 file.
+        sigmav_shape = (sigmav_range.shape[0],)
+        columns_dict = {
+            "masses": tables.Float32Col(),
+            "ts_values": tables.Float32Col(shape=sigmav_shape),
+        }
+        description = type("description", (tables.IsDescription,), columns_dict)
+
+        # Creating the table mass vs sigmav for each source and for each channel.
+        table_name = "data"
+        if simulation != -1:
+            table_name = f"simu_{simulation}"
+        table = h5.create_table(
+            eval(f"h5.root.{collaboration}.{source}.{channel}"),
+            table_name,
+            description,
+            f"Table of the {collaboration} collaboration for the source {source} with the annihilation channel {channel}.",
         )
 
-    # Creating the table structure for the hdf5 file.
-    sigmav_shape = (sigmav_range.shape[0],)
-    columns_dict = {
-        "masses": tables.Float32Col(),
-        "ts_values": tables.Float32Col(shape=sigmav_shape),
-    }
-    description = type("description", (tables.IsDescription,), columns_dict)
-
-    # Creating the table mass vs sigmav for each source and for each channel.
-    table_name = "data"
-    if simulation != -1:
-        table_name = f"simu_{simulation}"
-    table = h5.create_table(
-        eval(f"h5.root.{collaboration}.{source}.{channel}"),
-        table_name,
-        description,
-        f"Table of the {collaboration} collaboration for the source {source} with the annihilation channel {channel}.",
-    )
-
-    # Filling the data into the table of the hdf5 file.
-    # First row (row 0) contains the log J-Factor and the sigmav range (ascending).
-    table = eval(f"h5.root.{collaboration}.{source}.{channel}.{table_name}")
-    row = table.row
-    row["masses"] = np.float32(logJ)
-    row["ts_values"] = np.array(sigmav_range, dtype=np.float32)
-    row.append()
-    table.flush()
-    # Other row (row >0) contains the mass and the likelihood or ts values (ascending).
-    for mass in lkl_dict:
+        # Filling the data into the table of the hdf5 file.
+        # First row (row 0) contains the log J-Factor and the sigmav range (ascending).
         table = eval(f"h5.root.{collaboration}.{source}.{channel}.{table_name}")
         row = table.row
-        row["masses"] = np.float32(mass)
-        row["ts_values"] = np.array(lkl_dict[mass], dtype=np.float32)
+        row["masses"] = np.float32(logJ)
+        row["ts_values"] = np.array(sigmav_range, dtype=np.float32)
         row.append()
         table.flush()
-
-    # Closing hdf5 file.
-    h5.close()
+        # Other row (row >0) contains the mass and the likelihood or ts values (ascending).
+        for mass in lkl_dict:
+            table = eval(f"h5.root.{collaboration}.{source}.{channel}.{table_name}")
+            row = table.row
+            row["masses"] = np.float32(mass)
+            row["ts_values"] = np.array(lkl_dict[mass], dtype=np.float32)
+            row.append()
+            table.flush()
 
 
 def gLike_to_lklcom(input_dir, output_file, mode="w"):
@@ -226,88 +223,84 @@ def lklcom_to_gLike(input_file, output_dir, reduce=True):
     """
 
     # Opening the hdf5 file.
-    h5 = tables.open_file(input_file, "r")
+    with tables.open_file(input_file, "r") as h5:
+        # Looping over the likelihood or ts tables and store them into the gLike txt files.
+        for h5_groups in h5.walk_groups("/"):
+            for table in h5.list_nodes(h5_groups, classname="Table"):
+                # Constructing the filename from the lklcom hdf5 file.
+                table_info = table._v_pathname.split("/")
+                filename = f"{table_info[3]}_{table_info[2]}_{table_info[1]}"
+                filename += (
+                    ".txt"
+                    if table_info[4] == "data"
+                    else "_{}.txt".format(table_info[4].split("_")[-1])
+                )
+                # Opening the gLike txt file to dump the likelihood or ts table.
+                with open(f"{output_dir}/{filename}", "w+") as gLike_file:
+                    # Writing the first line, which contains the J-Factor and the different masses
+                    # Detecting the kinematic limit to skip the masses below that limit
+                    kinematic_limit = 0
+                    masses = table.col("masses")
+                    ts_values = table.col("ts_values").T
 
-    # Looping over the likelihood or ts tables and store them into the gLike txt files.
-    for h5_groups in h5.walk_groups("/"):
-        for table in h5.list_nodes(h5_groups, classname="Table"):
-            # Constructing the filename from the lklcom hdf5 file.
-            table_info = table._v_pathname.split("/")
-            filename = f"{table_info[3]}_{table_info[2]}_{table_info[1]}"
-            filename += (
-                ".txt"
-                if table_info[4] == "data"
-                else "_{}.txt".format(table_info[4].split("_")[-1])
-            )
-            # Opening the gLike txt file to dump the likelihood or ts table.
-            with open(f"{output_dir}/{filename}", "w+") as gLike_file:
-                # Writing the first line, which contains the J-Factor and the different masses
-                # Detecting the kinematic limit to skip the masses below that limit
-                kinematic_limit = 0
-                masses = np.array(table.cols._f_col("masses"))
-                ts_values = np.array(table.cols._f_col("ts_values")).T
-
-                for i, mass in enumerate(masses):
-                    if reduce:
-                        if i == 0:
-                            # log J-Factor
-                            gLike_file.write(f"{mass:.2f} ")
-                        else:
-                            # Detecting which channel correspond to which file
-                            # Channel have to be in the filename!
-                            if "WW" == table_info[3] and mass < 80.39:
-                                kinematic_limit = i
-                                continue
-                            if "ZZ" == table_info[3] and mass < 91.19:
-                                kinematic_limit = i
-                                continue
-                            if "tt" == table_info[3] and mass < 173.1:
-                                kinematic_limit = i
-                                continue
-                            # the bb limit, because Cirelli et al. doesn't provide 5 GeV
-                            if "bb" == table_info[3] and mass < 5.5:
-                                kinematic_limit = i
-                                continue
-                            gLike_file.write(f"{mass:.0f} ")
-                    else:
-                        gLike_file.write(f"{mass} ")
-                gLike_file.write("\n")
-
-                # Reducing the TS values (as agreed within the GloryDuck project).
-                for line in ts_values[::-1]:
-                    for i, value in enumerate(line):
+                    for i, mass in enumerate(masses):
                         if reduce:
-                            # Fist element of each line is the <sigma v> value
                             if i == 0:
-                                gLike_file.write(f"{value:.3e} ")
+                                # log J-Factor
+                                gLike_file.write(f"{mass:.2f} ")
                             else:
-                                # Skipping the masses below the kinematic limit
-                                if i <= kinematic_limit:
+                                # Detecting which channel correspond to which file
+                                # Channel have to be in the filename!
+                                if "WW" == table_info[3] and mass < 80.39:
+                                    kinematic_limit = i
                                     continue
-                                # Different strength of reducing depending on ROI
-                                if value > 100:
-                                    gLike_file.write(f"{value:.0f} ")
-                                elif value > 1:
-                                    gLike_file.write(f"{value:.3f} ")
-                                elif value > 0.01:
-                                    gLike_file.write(f"{value:.3e} ")
-                                elif value > 1e-5:
-                                    gLike_file.write(f"{value:.2e} ")
-                                elif value < -1:
-                                    gLike_file.write(f"{value:.3f} ")
-                                elif value < -0.01:
-                                    gLike_file.write(f"{value:.3e} ")
-                                elif value < -1e-5:
-                                    gLike_file.write(f"{value:.2e} ")
-                                else:
-                                    gLike_file.write("0 ")
+                                if "ZZ" == table_info[3] and mass < 91.19:
+                                    kinematic_limit = i
+                                    continue
+                                if "tt" == table_info[3] and mass < 173.1:
+                                    kinematic_limit = i
+                                    continue
+                                # the bb limit, because Cirelli et al. doesn't provide 5 GeV
+                                if "bb" == table_info[3] and mass < 5.5:
+                                    kinematic_limit = i
+                                    continue
+                                gLike_file.write(f"{mass:.0f} ")
                         else:
-                            gLike_file.write(f"{value} ")
-
+                            gLike_file.write(f"{mass} ")
                     gLike_file.write("\n")
 
-    # Closing hdf5 file.
-    h5.close()
+                    # Reducing the TS values (as agreed within the GloryDuck project).
+                    for line in ts_values[::-1]:
+                        for i, value in enumerate(line):
+                            if reduce:
+                                # Fist element of each line is the <sigma v> value
+                                if i == 0:
+                                    gLike_file.write(f"{value:.3e} ")
+                                else:
+                                    # Skipping the masses below the kinematic limit
+                                    if i <= kinematic_limit:
+                                        continue
+                                    # Different strength of reducing depending on ROI
+                                    if value > 100:
+                                        gLike_file.write(f"{value:.0f} ")
+                                    elif value > 1:
+                                        gLike_file.write(f"{value:.3f} ")
+                                    elif value > 0.01:
+                                        gLike_file.write(f"{value:.3e} ")
+                                    elif value > 1e-5:
+                                        gLike_file.write(f"{value:.2e} ")
+                                    elif value < -1:
+                                        gLike_file.write(f"{value:.3f} ")
+                                    elif value < -0.01:
+                                        gLike_file.write(f"{value:.3e} ")
+                                    elif value < -1e-5:
+                                        gLike_file.write(f"{value:.2e} ")
+                                    else:
+                                        gLike_file.write("0 ")
+                            else:
+                                gLike_file.write(f"{value} ")
+
+                        gLike_file.write("\n")
 
 
 def _lklcom_to_gLike():
@@ -429,17 +422,18 @@ def merge_to_lklcom(input_dir, output_file):
         file_info = file.replace(".hdf5", "").replace(".h5", "").split("_")
 
         # Opening the hdf5 file and reading the data
-        data = pd.HDFStore(f"{input_dir}/{file}", "r")
-
-        if "/masses" in data:
-            svUL[file_info[0]]["masses"] = svUL_Jnuisance[file_info[0]]["masses"] = (
-                data["masses"][0]
-            )
-        if "/sigmavULs" in data:
-            svUL[file_info[0]][file_info[1]] = data["sigmavULs"][0]
-        if "/sigmavULs_Jnuisance" in data:
-            j_nuisance = True
-            svUL_Jnuisance[file_info[0]][file_info[1]] = data["sigmavULs_Jnuisance"][0]
+        with pd.HDFStore(f"{input_dir}/{file}", "r") as data:
+            if "/masses" in data:
+                svUL[file_info[0]]["masses"] = svUL_Jnuisance[file_info[0]][
+                    "masses"
+                ] = data["masses"][0]
+            if "/sigmavULs" in data:
+                svUL[file_info[0]][file_info[1]] = data["sigmavULs"][0]
+            if "/sigmavULs_Jnuisance" in data:
+                j_nuisance = True
+                svUL_Jnuisance[file_info[0]][file_info[1]] = data[
+                    "sigmavULs_Jnuisance"
+                ][0]
 
     # Write the panda DataFrames into the hdf5 file
     for channel in channels:

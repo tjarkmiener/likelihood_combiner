@@ -1,7 +1,10 @@
 """Basic unit tests for ``lklcom.jfactor`` and ``lklcom.reader``."""
 
+import tracemalloc
+
 import numpy as np
 import pytest
+import tables
 
 import lklcom
 
@@ -44,8 +47,15 @@ def test_readers_hdf5_txtdir_and_custom(tmp_path, mock_lklcom_h5):
         combination_data=mock_lklcom_h5,
     )
     hdf5_reader = lklcom.reader.LklCom_hdf5(LklCom_jfactor_class=jfactor_h5)
-    data = hdf5_reader(simulation=0)
+    tracemalloc.start()
+    try:
+        data = hdf5_reader(simulation=0)
+        _, reader_peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert reader_peak < 128 * 1024 * 1024
     simu1 = hdf5_reader(simulation=1)
+    assert len(tables.file._open_files) == 0
 
     for source in ("Segue1", "UrsaMajorII"):
         assert data[source]["IACT"]["masses"].shape == (2,)
@@ -55,7 +65,14 @@ def test_readers_hdf5_txtdir_and_custom(tmp_path, mock_lklcom_h5):
 
     txt_dir = tmp_path / "glike_txt"
     txt_dir.mkdir()
-    lklcom.io.lklcom_to_gLike(mock_lklcom_h5, str(txt_dir), reduce=False)
+    tracemalloc.start()
+    try:
+        lklcom.io.lklcom_to_gLike(mock_lklcom_h5, str(txt_dir), reduce=False)
+        _, export_peak = tracemalloc.get_traced_memory()
+    finally:
+        tracemalloc.stop()
+    assert export_peak < 128 * 1024 * 1024
+    assert len(tables.file._open_files) == 0
 
     jfactor_txt = lklcom.jfactor.GeringerSameth(
         channel="bb",

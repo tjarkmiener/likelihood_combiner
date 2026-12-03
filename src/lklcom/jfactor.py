@@ -216,18 +216,18 @@ class JFactor:
             ):
                 # Writing only valid combinations from the lklcom hdf5 file.
                 # Opening the hdf5 file.
-                h5 = tables.open_file(self.combination_data, "r")
-                # Looping over the likelihood or ts tables and append valid combinations.
-                for h5_groups in h5.walk_groups("/"):
-                    for table in h5.list_nodes(h5_groups, classname="Table"):
-                        table_info = table._v_pathname.split("/")
-                        if (
-                            (table_info[2], table_info[1]) not in combination_info
-                            and table_info[2] in self.sources
-                            and table_info[1] in self.collaborations
-                            and table_info[3] == self.channel
-                        ):
-                            combination_info.append((table_info[2], table_info[1]))
+                with tables.open_file(self.combination_data, "r") as h5:
+                    # Looping over the likelihood or ts tables and append valid combinations.
+                    for h5_groups in h5.walk_groups("/"):
+                        for table in h5.list_nodes(h5_groups, classname="Table"):
+                            table_info = table._v_pathname.split("/")
+                            if (
+                                (table_info[2], table_info[1]) not in combination_info
+                                and table_info[2] in self.sources
+                                and table_info[1] in self.collaborations
+                                and table_info[3] == self.channel
+                            ):
+                                combination_info.append((table_info[2], table_info[1]))
 
             if os.path.isdir(self.combination_data):
                 # Writing only valid combinations from the lklcom hdf5 file.
