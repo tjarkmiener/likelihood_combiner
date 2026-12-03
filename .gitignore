@@ -27,3 +27,5 @@ pixi.lock
 .pixi/
 .ruff_cache/
 docs/_build/
+docs/user-guide/auto_tutorials/
+docs/sg_execution_times.rst

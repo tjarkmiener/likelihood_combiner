@@ -19,11 +19,7 @@ test = "pytest"
 
 [feature.dev.dependencies]
 codespell = "*"
-ipywidgets = "*"
-jupyter = "*"
 make = "*"
-nbsphinx = "*"
-pandoc = "*"
 pre-commit = "*"
 pydata-sphinx-theme = "*"
 ruff = "*"
@@ -33,6 +29,7 @@ towncrier = "*"
 
 [feature.dev.pypi-dependencies]
 sphinx-changelog = "*"
+sphinx-gallery = ">=0.16.0"
 
 [feature.py312.dependencies]
 python = "3.12.*"

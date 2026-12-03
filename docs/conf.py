@@ -3,9 +3,14 @@
 import datetime
 import os
 import subprocess
+import sys
 import tomllib
 from importlib.metadata import version as get_version
 from pathlib import Path
+
+from sphinx_gallery.sorting import ExplicitOrder
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 # -- Project information -----------------------------------------------------
 
@@ -40,7 +45,6 @@ today = _release_date() if os.getenv("LKLCOM_DOCS_VERSION", "main") != "main" el
 # -- General configuration ---------------------------------------------------
 
 extensions = [
-    "nbsphinx",
     "sphinx.ext.autodoc",
     "sphinx.ext.coverage",
     "sphinx.ext.mathjax",
@@ -48,10 +52,36 @@ extensions = [
     "sphinx.ext.napoleon",
     "sphinx_changelog",
     "sphinx_design",
+    "sphinx_gallery.gen_gallery",
 ]
 
+sphinx_gallery_conf = {
+    "examples_dirs": "../examples/tutorials",
+    "gallery_dirs": "user-guide/auto_tutorials",
+    "filename_pattern": r"basic_usage\.py$",
+    "within_subsection_order": ExplicitOrder(
+        [
+            "basic_usage.py",
+            "*",
+        ]
+    ),
+    "plot_gallery": True,
+    "default_thumb_file": str(
+        Path(__file__).resolve().parents[1]
+        / "images"
+        / "Gloryduck_logo_transparent.png"
+    ),
+    "abort_on_example_error": True,
+}
+
 autoclass_content = "both"
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "changes"]
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    "changes",
+    "user-guide/tutorials.rst",
+]
 
 # -- Options for HTML output -------------------------------------------------
 
