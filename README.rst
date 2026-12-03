@@ -100,6 +100,17 @@ Run LikelihoodCombiner from the command line:
    # or you can run the cluster script with a specific channel and simulation
    lklcom-run-cluster your_config.yml --input your_input --output your_output --channel your_channel --simulation your_number_of_simulation
 
+Data conversion & merging tools
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Additional command-line utilities are provided for merging cluster outputs and converting between ``gLike`` text (``.txt``) files and ``lklcom`` HDF5 format (pass ``--help`` to any command for options):
+
+* ``lklcom-merge-cluster-results``: merge single-simulation HDF5 outputs from cluster runs.
+* ``lklcom-convert-txt-to-hdf5``: convert ``gLike`` text (``.txt``) files into an ``lklcom`` HDF5 file.
+* ``lklcom-convert-hdf5-to-txt``: export an ``lklcom`` HDF5 file to ``gLike`` text (``.txt``) files.
+* ``lklcom-convert-txt-limits-to-hdf5``: convert ``gLike`` upper-limit text (``.txt``) files into an ``lklcom`` results HDF5 file.
+* ``lklcom-reduce-gloryduck-files``: reduce and/or shift GloryDuck text (``.txt``) files.
+
 Mock data
 ^^^^^^^^^
 

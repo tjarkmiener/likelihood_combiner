@@ -58,9 +58,9 @@ paper = "https://doi.org/10.1088/1475-7516/2026/03/035"
 lklcom-run-local = "lklcom.local:main"
 lklcom-run-cluster = "lklcom.cluster:main"
 lklcom-merge-cluster-results = "lklcom.io:_merge_to_lklcom"
-lklcom-convert-root-to-hdf5 = "lklcom.io:_gLike_to_lklcom"
-lklcom-convert-hdf5-to-root = "lklcom.io:_lklcom_to_gLike"
-lklcom-convert-root-limits-to-hdf5 = "lklcom.io:_gLikeLimits_to_lklcomLimits"
+lklcom-convert-txt-to-hdf5 = "lklcom.io:_gLike_to_lklcom"
+lklcom-convert-hdf5-to-txt = "lklcom.io:_lklcom_to_gLike"
+lklcom-convert-txt-limits-to-hdf5 = "lklcom.io:_gLikeLimits_to_lklcomLimits"
 lklcom-reduce-gloryduck-files = "lklcom.io:_gloryduck_reducer"
 
 [tool.setuptools.packages.find]
