@@ -90,10 +90,10 @@ Run LikelihoodCombiner from the command line:
 
 .. code-block:: bash
 
-   # You can launch the lklcom-local script, if you are running on a Linux machine
-   lklcom-local example_config.yml --input your_input --output your_output
+   # You can launch the lklcom-run-local script, if you are running on a Linux machine
+   lklcom-run-local example_config.yml --input your_input --output your_output
    # or you can run the cluster script with a specific channel and simulation 
-   lklcom-cluster your_config.yml --input your_input --output your_output --channel your_channel --simulation your_number_of_simulation
+   lklcom-run-cluster your_config.yml --input your_input --output your_output --channel your_channel --simulation your_number_of_simulation
 
 Mock data
 ^^^^^^^^^

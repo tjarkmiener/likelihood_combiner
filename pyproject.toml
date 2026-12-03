@@ -48,13 +48,13 @@ repository = "https://github.com/tjarkmiener/lklcom"
 documentation = "https://tjarkmiener.github.io/lklcom/"
 
 [project.scripts]
-lklcom-local = "lklcom.local:main"
-lklcom-cluster = "lklcom.cluster:main"
-gLike_to_lklcom = "lklcom.io:_gLike_to_lklcom"
-lklcom_to_gLike = "lklcom.io:_lklcom_to_gLike"
-gLikeLimits_to_lklcomLimits = "lklcom.io:_gLikeLimits_to_lklcomLimits"
-merge_to_lklcom = "lklcom.io:_merge_to_lklcom"
-gloryduck_reducer = "lklcom.io:_gloryduck_reducer"
+lklcom-run-local = "lklcom.local:main"
+lklcom-run-cluster = "lklcom.cluster:main"
+lklcom-merge-cluster-results = "lklcom.io:_merge_to_lklcom"
+lklcom-convert-glike-to-hdf5 = "lklcom.io:_gLike_to_lklcom"
+lklcom-convert-hdf5-to-glike = "lklcom.io:_lklcom_to_gLike"
+lklcom-convert-glike-limits-to-hdf5 = "lklcom.io:_gLikeLimits_to_lklcomLimits"
+lklcom-reduce-gloryduck-files = "lklcom.io:_gloryduck_reducer"
 
 [tool.setuptools.packages.find]
 where = ["src"]
