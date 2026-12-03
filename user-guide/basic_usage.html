@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Basic usage of lklcom &#8212; lklcom 0.5.4.dev52+g3c63b6e55 documentation</title>
+    <title>Basic usage of lklcom &#8212; lklcom 0.5.4.dev54+g6cd5c2ec4 documentation</title>
   
   
   
@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=94428472"></script>
+    <script src="../_static/documentation_options.js?v=28c63ab9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
@@ -58,7 +58,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.5.4.dev52+g3c63b6e55" />
+  <meta name="docsearch:version" content="0.5.4.dev54+g6cd5c2ec4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -128,8 +128,8 @@
     
     
     
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev52+g3c63b6e55 documentation - Home"/>
-    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev52+g3c63b6e55 documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 0.5.4.dev54+g6cd5c2ec4 documentation - Home"/>
+    <img src="../_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 0.5.4.dev54+g6cd5c2ec4 documentation - Home"/>
   
   
 </a></div>
@@ -502,14 +502,14 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Plotting libraries</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">lklcom</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">lklcom.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_sigmav_range</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+
 <span class="o">%</span><span class="k">matplotlib</span> inline
 <span class="c1"># Reading the HDF5 file with pandas</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 </pre></div>
 </div>
 </div>
@@ -531,7 +531,7 @@
 </section>
 <section id="J-Factor-handling">
 <h2>J-Factor handling<a class="headerlink" href="#J-Factor-handling" title="Link to this heading">#</a></h2>
-<p>The J-Factor is handled via an abstract class, which holds the common functions. Three differnt subclasses are currently implemented. Two subclasses handle the retrieving of the J-Factors with a built-in sets (Bonnivard et al. and Geringer-Sameth et al.). If you would like to use your own J-Factor set, you can hardcode the values in the Custom subclass or implement antoher subclass.</p>
+<p>The J-Factor is handled via an abstract class, which holds the common functions. Three different subclasses are currently implemented. Two subclasses handle the retrieving of the J-Factors with a built-in sets (Bonnivard et al. and Geringer-Sameth et al.). If you would like to use your own J-Factor set, you can hardcode the values in the Custom subclass or implement another subclass.</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
@@ -539,30 +539,36 @@
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># You can init with an array of sources and a dictionary of collaborations/instruments.</span>
 <span class="c1"># The values of this dictionary should hold the angular cut, the instrument</span>
 <span class="c1"># is applying while data reduction.</span>
-<span class="n">geringer_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">GeringerSameth</span><span class="p">(</span><span class="n">channel</span><span class="o">=</span><span class="s2">"tautau"</span><span class="p">,</span>
-                                        <span class="n">sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"Segue1"</span><span class="p">,</span> <span class="s2">"Draco"</span><span class="p">,</span> <span class="s2">"UrsaMajorII"</span><span class="p">],</span>
-                                        <span class="n">collaborations</span><span class="o">=</span><span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">0.12</span><span class="p">,</span> <span class="s2">"MAGIC"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"HAWC"</span><span class="p">:</span><span class="mf">2.6</span><span class="p">})</span>
+<span class="n">geringer_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">GeringerSameth</span><span class="p">(</span>
+    <span class="n">channel</span><span class="o">=</span><span class="s2">"tautau"</span><span class="p">,</span>
+    <span class="n">sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"Segue1"</span><span class="p">,</span> <span class="s2">"Draco"</span><span class="p">,</span> <span class="s2">"UrsaMajorII"</span><span class="p">],</span>
+    <span class="n">collaborations</span><span class="o">=</span><span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">0.12</span><span class="p">,</span> <span class="s2">"MAGIC"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"HAWC"</span><span class="p">:</span> <span class="mf">2.6</span><span class="p">},</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="o">.</span><span class="n">get_logJ</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="o">.</span><span class="n">get_DlogJ</span><span class="p">())</span>
 
 <span class="c1"># An optional argument is the "combination_data". Here you can pass in the data input.</span>
 <span class="c1"># It will parse through your input file (or input dir for gLike files) and select only valid J-Factors.</span>
-<span class="n">geringer_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">GeringerSameth</span><span class="p">(</span><span class="n">channel</span><span class="o">=</span><span class="s2">"bb"</span><span class="p">,</span>
-                                        <span class="n">sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"Segue1"</span><span class="p">,</span> <span class="s2">"Draco"</span><span class="p">],</span>
-                                        <span class="n">collaborations</span><span class="o">=</span><span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">2.6</span><span class="p">},</span>
-                                        <span class="n">combination_data</span><span class="o">=</span><span class="n">mock_file</span><span class="p">)</span>
+<span class="n">geringer_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">GeringerSameth</span><span class="p">(</span>
+    <span class="n">channel</span><span class="o">=</span><span class="s2">"bb"</span><span class="p">,</span>
+    <span class="n">sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"Segue1"</span><span class="p">,</span> <span class="s2">"Draco"</span><span class="p">],</span>
+    <span class="n">collaborations</span><span class="o">=</span><span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">2.6</span><span class="p">},</span>
+    <span class="n">combination_data</span><span class="o">=</span><span class="n">mock_file</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="o">.</span><span class="n">get_logJ</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">geringer_jfactor</span><span class="o">.</span><span class="n">get_DlogJ</span><span class="p">())</span>
 
 
 <span class="c1"># The Bonnivard subclass works the same.</span>
-<span class="n">bonnivard_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">Bonnivard</span><span class="p">(</span><span class="n">channel</span><span class="o">=</span><span class="s2">"mumu"</span><span class="p">,</span>
-                                        <span class="n">sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"UrsaMajorII"</span><span class="p">],</span>
-                                        <span class="n">collaborations</span><span class="o">=</span><span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">},</span>
-                                        <span class="n">combination_data</span><span class="o">=</span><span class="n">mock_file</span><span class="p">,</span>
-                                        <span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">bonnivard_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">Bonnivard</span><span class="p">(</span>
+    <span class="n">channel</span><span class="o">=</span><span class="s2">"mumu"</span><span class="p">,</span>
+    <span class="n">sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"UrsaMajorII"</span><span class="p">],</span>
+    <span class="n">collaborations</span><span class="o">=</span><span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">},</span>
+    <span class="n">combination_data</span><span class="o">=</span><span class="n">mock_file</span><span class="p">,</span>
+    <span class="n">precision</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">bonnivard_jfactor</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">bonnivard_jfactor</span><span class="o">.</span><span class="n">get_logJ</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">bonnivard_jfactor</span><span class="o">.</span><span class="n">get_DlogJ</span><span class="p">())</span>
@@ -571,13 +577,13 @@
 <span class="c1"># To hardcode the values, you can call the Custom subclass.</span>
 <span class="n">custom_logJ</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Segue1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">19.25</span><span class="p">}}</span>
 <span class="n">custom_DlogJ</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Segue1"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">}}</span>
-<span class="n">custom_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">Custom</span><span class="p">(</span><span class="n">logJ</span><span class="o">=</span><span class="n">custom_logJ</span><span class="p">,</span>
-                                       <span class="n">DlogJ</span><span class="o">=</span><span class="n">custom_DlogJ</span><span class="p">,</span>
-                                       <span class="n">channel</span><span class="o">=</span><span class="s2">"mumu"</span><span class="p">)</span>
+<span class="n">custom_jfactor</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">jfactor</span><span class="o">.</span><span class="n">Custom</span><span class="p">(</span>
+    <span class="n">logJ</span><span class="o">=</span><span class="n">custom_logJ</span><span class="p">,</span> <span class="n">DlogJ</span><span class="o">=</span><span class="n">custom_DlogJ</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s2">"mumu"</span>
+<span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">custom_jfactor</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">custom_jfactor</span><span class="o">.</span><span class="n">get_logJ</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">custom_jfactor</span><span class="o">.</span><span class="n">get_DlogJ</span><span class="p">())</span>
-<br/></pre></div>
+</pre></div>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -608,25 +614,29 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># In this walk-through we only demonstrate thee usage with the lklcom hdf5 file.</span>
-<span class="n">lklcom_reader_geringer</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">LklCom_hdf5</span><span class="p">(</span><span class="n">LklCom_jfactor_class</span><span class="o">=</span><span class="n">geringer_jfactor</span><span class="p">)</span>
+<span class="n">lklcom_reader_geringer</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">LklCom_hdf5</span><span class="p">(</span>
+    <span class="n">LklCom_jfactor_class</span><span class="o">=</span><span class="n">geringer_jfactor</span>
+<span class="p">)</span>
 <span class="c1"># This is reading the data table.</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">lklcom_reader_geringer</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 
 
-<span class="n">lklcom_reader_bonnivard</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">LklCom_hdf5</span><span class="p">(</span><span class="n">LklCom_jfactor_class</span><span class="o">=</span><span class="n">bonnivard_jfactor</span><span class="p">)</span>
+<span class="n">lklcom_reader_bonnivard</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">LklCom_hdf5</span><span class="p">(</span>
+    <span class="n">LklCom_jfactor_class</span><span class="o">=</span><span class="n">bonnivard_jfactor</span>
+<span class="p">)</span>
 <span class="c1"># This is reading the table for simulation nr. 15</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">lklcom_reader_bonnivard</span><span class="p">(</span><span class="n">simulation</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 
 
-
-<span class="n">lklcom_reader_custom</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">LklCom_hdf5</span><span class="p">(</span><span class="n">LklCom_jfactor_class</span><span class="o">=</span><span class="n">custom_jfactor</span><span class="p">,</span>
-                                        <span class="n">combination_data</span><span class="o">=</span><span class="n">mock_file</span><span class="p">)</span>
+<span class="n">lklcom_reader_custom</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">reader</span><span class="o">.</span><span class="n">LklCom_hdf5</span><span class="p">(</span>
+    <span class="n">LklCom_jfactor_class</span><span class="o">=</span><span class="n">custom_jfactor</span><span class="p">,</span> <span class="n">combination_data</span><span class="o">=</span><span class="n">mock_file</span>
+<span class="p">)</span>
 <span class="c1"># This is reading the table for simulation nr. 25</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">lklcom_reader_custom</span><span class="p">(</span><span class="n">simulation</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-<br/></pre></div>
+</pre></div>
 </div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -693,12 +703,14 @@
 <span class="c1"># However, custom sigmav ranges can be selected.</span>
 <span class="n">sigmav_range</span> <span class="o">=</span> <span class="n">get_sigmav_range</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sigmav_range</span><span class="p">)</span>
-<span class="c1"># Call the combiner function to caluclate the UL for each simulation.</span>
+<span class="c1"># Call the combiner function to calculate the UL for each simulation.</span>
 <span class="k">for</span> <span class="n">simulation</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">31</span><span class="p">):</span>
-    <span class="n">lklcom</span><span class="o">.</span><span class="n">combiner</span><span class="p">(</span><span class="n">sigmav_range</span><span class="o">=</span><span class="n">sigmav_range</span><span class="p">,</span>
-                    <span class="n">LklCom_reader_class</span><span class="o">=</span><span class="n">lklcom_reader_geringer</span><span class="p">,</span>
-                    <span class="n">output</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
-                    <span class="n">simulations</span><span class="o">=</span><span class="p">[</span><span class="n">simulation</span><span class="p">])</span>
+    <span class="n">lklcom</span><span class="o">.</span><span class="n">combiner</span><span class="p">(</span>
+        <span class="n">sigmav_range</span><span class="o">=</span><span class="n">sigmav_range</span><span class="p">,</span>
+        <span class="n">LklCom_reader_class</span><span class="o">=</span><span class="n">lklcom_reader_geringer</span><span class="p">,</span>
+        <span class="n">output</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
+        <span class="n">simulations</span><span class="o">=</span><span class="p">[</span><span class="n">simulation</span><span class="p">],</span>
+    <span class="p">)</span>
 
 <span class="c1"># Merge the output files into one single hdf5 containing all ULs</span>
 <span class="n">lklcom</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">merge_to_lklcom</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
@@ -721,16 +733,25 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Minimum settings for the combination.</span>
 <span class="n">settings</span> <span class="o">=</span> <span class="p">{</span>
-                <span class="s1">'Data'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'buildin_j_factors'</span><span class="p">:</span> <span class="s1">'GeringerSameth'</span><span class="p">,</span> <span class="s1">'j_nuisance'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s1">'simulations'</span><span class="p">:</span> <span class="mi">30</span><span class="p">},</span>
-                <span class="s1">'Configuration'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'sources'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'Segue1'</span><span class="p">,</span> <span class="s1">'UrsaMajorII'</span><span class="p">],</span> <span class="s1">'collaborations'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'IACT'</span><span class="p">:</span> <span class="mf">2.6</span><span class="p">}}</span>
-           <span class="p">}</span>
+    <span class="s2">"Data"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"buildin_j_factors"</span><span class="p">:</span> <span class="s2">"GeringerSameth"</span><span class="p">,</span>
+        <span class="s2">"j_nuisance"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s2">"simulations"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"Configuration"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"sources"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Segue1"</span><span class="p">,</span> <span class="s2">"UrsaMajorII"</span><span class="p">],</span>
+        <span class="s2">"collaborations"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"IACT"</span><span class="p">:</span> <span class="mf">2.6</span><span class="p">},</span>
+    <span class="p">},</span>
+<span class="p">}</span>
 <span class="c1"># Run the cluster function with the basic settings.</span>
-<span class="k">for</span> <span class="n">simulation</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s1">'Data'</span><span class="p">][</span><span class="s1">'simulations'</span><span class="p">]</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
-    <span class="n">lklcom</span><span class="o">.</span><span class="n">cluster</span><span class="o">.</span><span class="n">run_cluster</span><span class="p">(</span><span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
-                               <span class="n">channel</span><span class="o">=</span><span class="s2">"WW"</span><span class="p">,</span>
-                               <span class="nb">input</span><span class="o">=</span><span class="n">mock_file</span><span class="p">,</span>
-                               <span class="n">output</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
-                               <span class="n">simulation</span><span class="o">=</span><span class="n">simulation</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">simulation</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">settings</span><span class="p">[</span><span class="s2">"Data"</span><span class="p">][</span><span class="s2">"simulations"</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">lklcom</span><span class="o">.</span><span class="n">cluster</span><span class="o">.</span><span class="n">run_cluster</span><span class="p">(</span>
+        <span class="n">settings</span><span class="o">=</span><span class="n">settings</span><span class="p">,</span>
+        <span class="n">channel</span><span class="o">=</span><span class="s2">"WW"</span><span class="p">,</span>
+        <span class="nb">input</span><span class="o">=</span><span class="n">mock_file</span><span class="p">,</span>
+        <span class="n">output</span><span class="o">=</span><span class="n">output_dir</span><span class="p">,</span>
+        <span class="n">simulation</span><span class="o">=</span><span class="n">simulation</span><span class="p">,</span>
+    <span class="p">)</span>
 
 <span class="c1"># Merge the output files into one single hdf5 containing all ULs</span>
 <span class="n">lklcom</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">merge_to_lklcom</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">output_file</span><span class="p">)</span>
@@ -752,16 +773,16 @@
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">channels_LaTex</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">"bb"</span><span class="p">:</span><span class="s2">"b</span><span class="se">\\</span><span class="s2">bar</span><span class="si">{b}</span><span class="s2">"</span><span class="p">,</span>
-        <span class="s2">"tautau"</span><span class="p">:</span><span class="s2">"</span><span class="se">\\</span><span class="s2">tau^{+}</span><span class="se">\\</span><span class="s2">tau^{-}"</span><span class="p">,</span>
-        <span class="s2">"mumu"</span><span class="p">:</span><span class="s2">"\mu^{+}\mu^{-}"</span><span class="p">,</span>
-        <span class="s2">"tt"</span><span class="p">:</span><span class="s2">"t</span><span class="se">\\</span><span class="s2">bar</span><span class="si">{t}</span><span class="s2">"</span><span class="p">,</span>
-        <span class="s2">"WW"</span><span class="p">:</span><span class="s2">"W^{+}W^{-}"</span><span class="p">,</span>
-        <span class="s2">"gammagamma"</span><span class="p">:</span><span class="s2">"\gamma\gamma"</span><span class="p">,</span>
-        <span class="s2">"hh"</span><span class="p">:</span><span class="s2">"hh"</span><span class="p">,</span>
-        <span class="s2">"ZZ"</span><span class="p">:</span><span class="s2">"ZZ"</span><span class="p">,</span>
-        <span class="s2">"ee"</span><span class="p">:</span><span class="s2">"e^{+}e^{-}"</span>
-    <span class="p">}</span>
+    <span class="s2">"bb"</span><span class="p">:</span> <span class="s2">"b</span><span class="se">\\</span><span class="s2">bar</span><span class="si">{b}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="s2">"tautau"</span><span class="p">:</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">tau^{+}</span><span class="se">\\</span><span class="s2">tau^{-}"</span><span class="p">,</span>
+    <span class="s2">"mumu"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"\mu^{+}\mu^{-}"</span><span class="p">,</span>
+    <span class="s2">"tt"</span><span class="p">:</span> <span class="s2">"t</span><span class="se">\\</span><span class="s2">bar</span><span class="si">{t}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="s2">"WW"</span><span class="p">:</span> <span class="s2">"W^{+}W^{-}"</span><span class="p">,</span>
+    <span class="s2">"gammagamma"</span><span class="p">:</span> <span class="sa">r</span><span class="s2">"\gamma\gamma"</span><span class="p">,</span>
+    <span class="s2">"hh"</span><span class="p">:</span> <span class="s2">"hh"</span><span class="p">,</span>
+    <span class="s2">"ZZ"</span><span class="p">:</span> <span class="s2">"ZZ"</span><span class="p">,</span>
+    <span class="s2">"ee"</span><span class="p">:</span> <span class="s2">"e^{+}e^{-}"</span><span class="p">,</span>
+<span class="p">}</span>
 
 <span class="n">channels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"bb"</span><span class="p">,</span> <span class="s2">"WW"</span><span class="p">]</span>
 
@@ -771,19 +792,31 @@
     <span class="k">if</span> <span class="n">channel</span> <span class="o">!=</span> <span class="s2">"gammagamma"</span><span class="p">:</span>
         <span class="n">ax</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">plotter</span><span class="o">.</span><span class="n">plot_thermal_relic</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 
-    <span class="n">ax</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">plotter</span><span class="o">.</span><span class="n">plot_sigmav_ULs_from_hdf5</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">output_file</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s2">"magic comb"</span><span class="p">)</span>
-    <span class="n">ax</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">plotter</span><span class="o">.</span><span class="n">plot_sigmav_CLbands_from_hdf5</span><span class="p">(</span><span class="n">file</span><span class="o">=</span><span class="n">output_file</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">plotter</span><span class="o">.</span><span class="n">plot_sigmav_ULs_from_hdf5</span><span class="p">(</span>
+        <span class="n">file</span><span class="o">=</span><span class="n">output_file</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"magic comb"</span>
+    <span class="p">)</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">lklcom</span><span class="o">.</span><span class="n">plotter</span><span class="o">.</span><span class="n">plot_sigmav_CLbands_from_hdf5</span><span class="p">(</span>
+        <span class="n">file</span><span class="o">=</span><span class="n">output_file</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="n">channel</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span>
+    <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">channel</span> <span class="o">!=</span> <span class="s2">"gammagamma"</span><span class="p">:</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_xbound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span><span class="n">upper</span><span class="o">=</span><span class="mf">100000.0</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_ybound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">1e-28</span><span class="p">,</span><span class="n">upper</span><span class="o">=</span><span class="mf">1e-20</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xbound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="mf">100000.0</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ybound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">1e-28</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="mf">1e-20</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_xbound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span><span class="n">upper</span><span class="o">=</span><span class="mf">25000.0</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_ybound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">1e-30</span><span class="p">,</span><span class="n">upper</span><span class="o">=</span><span class="mf">1e-20</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_xbound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="mf">25000.0</span><span class="p">)</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">set_ybound</span><span class="p">(</span><span class="n">lower</span><span class="o">=</span><span class="mf">1e-30</span><span class="p">,</span> <span class="n">upper</span><span class="o">=</span><span class="mf">1e-20</span><span class="p">)</span>
 
-    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.85</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="sa">r</span><span class="s1">'$\chi\chi \to </span><span class="si">{}</span><span class="s1">$'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">channels_LaTex</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">channel</span><span class="p">)]),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span><span class="n">horizontalalignment</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span><span class="n">verticalalignment</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">transAxes</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+        <span class="mf">0.85</span><span class="p">,</span>
+        <span class="mf">0.1</span><span class="p">,</span>
+        <span class="sa">rf</span><span class="s2">"$\chi\chi \to </span><span class="si">{</span><span class="n">channels_LaTex</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">channel</span><span class="p">)]</span><span class="si">}</span><span class="s2">$"</span><span class="p">,</span>
+        <span class="n">fontsize</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+        <span class="n">horizontalalignment</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+        <span class="n">verticalalignment</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+        <span class="n">transform</span><span class="o">=</span><span class="n">ax</span><span class="o">.</span><span class="n">transAxes</span><span class="p">,</span>
+    <span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"lklcom magic mock"</span><span class="p">)</span>
-    <span class="c1">#plt.savefig(f'mock_{channel}.png')</span>
+    <span class="c1"># plt.savefig(f'mock_{channel}.png')</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
@@ -904,7 +937,7 @@
 
   <p class="copyright">
     
-      © Copyright Tjark Miener.  Last updated 03 Dec 2026 13:06.
+      © Copyright Tjark Miener.  Last updated 03 Dec 2026 13:31.
       <br/>
     
   </p>
