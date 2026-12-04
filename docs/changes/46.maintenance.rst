@@ -1,0 +1,1 @@
+Schedule the GitHub Actions CI workflow to run weekly on Mondays at 08:00 CET (07:00 UTC).
