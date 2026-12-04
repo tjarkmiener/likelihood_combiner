@@ -7,12 +7,12 @@
   {
     "name": "stable",
     "version": "stable",
-    "url": "https://tjarkmiener.github.io/lklcom/v0.6.0/"
+    "url": "https://tjarkmiener.github.io/lklcom/v1.0.0/"
   },
   {
-    "name": "v0.6.0",
-    "version": "v0.6.0",
-    "url": "https://tjarkmiener.github.io/lklcom/v0.6.0/"
+    "name": "v1.0.0",
+    "version": "v1.0.0",
+    "url": "https://tjarkmiener.github.io/lklcom/v1.0.0/"
   },
   {
     "name": "legacy (readthedocs)",
