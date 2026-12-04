@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Change Log &#8212; lklcom 1.0.1.dev3+g2d52a828e documentation</title>
+    <title>Change Log &#8212; lklcom 1.0.1.dev5+gd79e2aec5 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=8f90ea85"></script>
+    <script src="_static/documentation_options.js?v=8c16e343"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -65,7 +65,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.0.1.dev3+g2d52a828e" />
+  <meta name="docsearch:version" content="1.0.1.dev5+gd79e2aec5" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -135,8 +135,8 @@
     
     
     
-    <img src="_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 1.0.1.dev3+g2d52a828e documentation - Home"/>
-    <img src="_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 1.0.1.dev3+g2d52a828e documentation - Home"/>
+    <img src="_static/Gloryduck_logo_transparent.png" class="logo__image only-dark" alt="lklcom 1.0.1.dev5+gd79e2aec5 documentation - Home"/>
+    <img src="_static/Gloryduck_logo_transparent.png" class="logo__image only-light pst-js-only" alt="lklcom 1.0.1.dev5+gd79e2aec5 documentation - Home"/>
   
   
 </a></div>
@@ -498,33 +498,57 @@
                   
   <section id="change-log">
 <h1>Change Log<a class="headerlink" href="#change-log" title="Link to this heading">#</a></h1>
-<section id="lklcom-v1-0-0-2026-12-04">
-<h2>lklcom v1.0.0 (2026-12-04)<a class="headerlink" href="#lklcom-v1-0-0-2026-12-04" title="Link to this heading">#</a></h2>
+<section id="lklcom-1-0-1-dev5-gd79e2aec5-2026-12-04">
+<h2>lklcom 1.0.1.dev5+gd79e2aec5 (2026-12-04)<a class="headerlink" href="#lklcom-1-0-1-dev5-gd79e2aec5-2026-12-04" title="Link to this heading">#</a></h2>
 <section id="api-changes">
 <h3>API Changes<a class="headerlink" href="#api-changes" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>Move the Python package to <code class="docutils literal notranslate"><span class="pre">src/lklcom</span></code> (renaming the import namespace from <code class="docutils literal notranslate"><span class="pre">likelihood_combiner</span></code> to <code class="docutils literal notranslate"><span class="pre">lklcom</span></code>) and standardize all command-line scripts under descriptive <code class="docutils literal notranslate"><span class="pre">lklcom-*</span></code> names (<code class="docutils literal notranslate"><span class="pre">lklcom-run-local</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-run-cluster</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-merge-cluster-results</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-convert-root-to-hdf5</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-convert-hdf5-to-root</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-convert-root-limits-to-hdf5</span></code>, and <code class="docutils literal notranslate"><span class="pre">lklcom-reduce-gloryduck-files</span></code>). [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/28">#28</a>]</p></li>
-<li><p>Rename the <code class="docutils literal notranslate"><span class="pre">gLike</span></code> text conversion command-line scripts from <code class="docutils literal notranslate"><span class="pre">*-root-*</span></code> to <code class="docutils literal notranslate"><span class="pre">*-txt-*</span></code> (<code class="docutils literal notranslate"><span class="pre">lklcom-convert-txt-to-hdf5</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-convert-hdf5-to-txt</span></code>, and <code class="docutils literal notranslate"><span class="pre">lklcom-convert-txt-limits-to-hdf5</span></code>) and update documentation and docstrings accordingly. [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/37">#37</a>]</p></li>
-</ul>
 </section>
 <section id="bug-fixes">
 <h3>Bug Fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>Read PyTables columns directly via <code class="docutils literal notranslate"><span class="pre">table.col(...)</span></code> instead of iterating through <code class="docutils literal notranslate"><span class="pre">table.cols._f_col(...)</span></code> (preventing multi-GiB buffer allocations under NumPy 2 / PyTables 3.11 that could trigger <code class="docutils literal notranslate"><span class="pre">MemoryError</span></code> during documentation builds), and close HDF5 files with context managers. [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/42">#42</a>]</p></li>
-</ul>
 </section>
 <section id="data-model-changes">
 <h3>Data Model Changes<a class="headerlink" href="#data-model-changes" title="Link to this heading">#</a></h3>
 </section>
 <section id="new-features">
 <h3>New Features<a class="headerlink" href="#new-features" title="Link to this heading">#</a></h3>
+</section>
+<section id="maintenance">
+<h3>Maintenance<a class="headerlink" href="#maintenance" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Schedule the GitHub Actions CI workflow to run weekly on Mondays at 08:00 CET (07:00 UTC). [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/46">#46</a>]</p></li>
+</ul>
+</section>
+<section id="refactoring-and-optimization">
+<h3>Refactoring and Optimization<a class="headerlink" href="#refactoring-and-optimization" title="Link to this heading">#</a></h3>
+</section>
+</section>
+<section id="lklcom-v1-0-0-2026-12-04">
+<h2>lklcom v1.0.0 (2026-12-04)<a class="headerlink" href="#lklcom-v1-0-0-2026-12-04" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h3>API Changes<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Move the Python package to <code class="docutils literal notranslate"><span class="pre">src/lklcom</span></code> (renaming the import namespace from <code class="docutils literal notranslate"><span class="pre">likelihood_combiner</span></code> to <code class="docutils literal notranslate"><span class="pre">lklcom</span></code>) and standardize all command-line scripts under descriptive <code class="docutils literal notranslate"><span class="pre">lklcom-*</span></code> names (<code class="docutils literal notranslate"><span class="pre">lklcom-run-local</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-run-cluster</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-merge-cluster-results</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-convert-root-to-hdf5</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-convert-hdf5-to-root</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-convert-root-limits-to-hdf5</span></code>, and <code class="docutils literal notranslate"><span class="pre">lklcom-reduce-gloryduck-files</span></code>). [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/28">#28</a>]</p></li>
+<li><p>Rename the <code class="docutils literal notranslate"><span class="pre">gLike</span></code> text conversion command-line scripts from <code class="docutils literal notranslate"><span class="pre">*-root-*</span></code> to <code class="docutils literal notranslate"><span class="pre">*-txt-*</span></code> (<code class="docutils literal notranslate"><span class="pre">lklcom-convert-txt-to-hdf5</span></code>, <code class="docutils literal notranslate"><span class="pre">lklcom-convert-hdf5-to-txt</span></code>, and <code class="docutils literal notranslate"><span class="pre">lklcom-convert-txt-limits-to-hdf5</span></code>) and update documentation and docstrings accordingly. [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/37">#37</a>]</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>Bug Fixes<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Read PyTables columns directly via <code class="docutils literal notranslate"><span class="pre">table.col(...)</span></code> instead of iterating through <code class="docutils literal notranslate"><span class="pre">table.cols._f_col(...)</span></code> (preventing multi-GiB buffer allocations under NumPy 2 / PyTables 3.11 that could trigger <code class="docutils literal notranslate"><span class="pre">MemoryError</span></code> during documentation builds), and close HDF5 files with context managers. [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/42">#42</a>]</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>Data Model Changes<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+</section>
+<section id="id4">
+<h3>New Features<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Adds the changelog system to the LklCom repository following CTLearn and ctapipe. The changelog is generated from the <code class="docutils literal notranslate"><span class="pre">docs/changes</span></code> directory, which contains <code class="docutils literal notranslate"><span class="pre">{PR_number}.{type}.rst</span></code> files that describe new features, bug fixes, and other changes in a structured format. [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/19">#19</a>]</p></li>
 <li><p>Add structured <code class="docutils literal notranslate"><span class="pre">Rich</span></code> logging and <code class="docutils literal notranslate"><span class="pre">saetass</span></code>-style simulation and I/O progress bars via <code class="docutils literal notranslate"><span class="pre">lklcom.cli</span></code> (configurable through <code class="docutils literal notranslate"><span class="pre">LKLCOM_LOG_LEVEL</span></code>, <code class="docutils literal notranslate"><span class="pre">LKLCOM_QUIET</span></code>, <code class="docutils literal notranslate"><span class="pre">set_log_level</span></code>, <code class="docutils literal notranslate"><span class="pre">set_quiet</span></code>, <code class="docutils literal notranslate"><span class="pre">set_rich_logging</span></code>, and <code class="docutils literal notranslate"><span class="pre">track_simulations</span></code>). [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/43">#43</a>]</p></li>
 </ul>
 </section>
-<section id="maintenance">
-<h3>Maintenance<a class="headerlink" href="#maintenance" title="Link to this heading">#</a></h3>
+<section id="id5">
+<h3>Maintenance<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
 <ul class="simple">
 <li><p>Migrated package configuration from <code class="docutils literal notranslate"><span class="pre">setup.py</span></code> to <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> with <code class="docutils literal notranslate"><span class="pre">setuptools_scm</span></code>, raised the minimum Python version to <code class="docutils literal notranslate"><span class="pre">&gt;=3.12</span></code>, and updated the GitHub Actions CI matrix to test Python 3.12 on Linux and macOS and Python 3.13–3.15 on Linux. [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/20">#20</a>]</p></li>
 <li><p>Added Pixi-based installation and development environment setup, updated user and developer installation instructions for Pixi and pip, and added Pixi environments to CI. [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/21">#21</a>]</p></li>
@@ -541,8 +565,8 @@
 <li><p>Update the GitHub Pages deployment workflow so release tag builds on <code class="docutils literal notranslate"><span class="pre">main</span></code> also refresh the <code class="docutils literal notranslate"><span class="pre">main</span></code> (<code class="docutils literal notranslate"><span class="pre">dev</span></code>) and root documentation directories with the released version string while preserving the <code class="docutils literal notranslate"><span class="pre">dev</span></code> version switcher state. [<a class="reference external" href="https://github.com/tjarkmiener/lklcom/pull/42">#42</a>]</p></li>
 </ul>
 </section>
-<section id="refactoring-and-optimization">
-<h3>Refactoring and Optimization<a class="headerlink" href="#refactoring-and-optimization" title="Link to this heading">#</a></h3>
+<section id="id6">
+<h3>Refactoring and Optimization<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
 </section>
 </section>
 </section>
@@ -585,13 +609,22 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom-v1-0-0-2026-12-04">lklcom v1.0.0 (2026-12-04)</a><ul class="nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom-1-0-1-dev5-gd79e2aec5-2026-12-04">lklcom 1.0.1.dev5+gd79e2aec5 (2026-12-04)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api-changes">API Changes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug Fixes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model-changes">Data Model Changes</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#new-features">New Features</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#maintenance">Maintenance</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#refactoring-and-optimization">Refactoring and Optimization</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lklcom-v1-0-0-2026-12-04">lklcom v1.0.0 (2026-12-04)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">API Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Bug Fixes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Data Model Changes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">New Features</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">Maintenance</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">Refactoring and Optimization</a></li>
 </ul>
 </li>
 </ul>
@@ -631,7 +664,7 @@
 
   <p class="copyright">
     
-      © Copyright Tjark Miener.  Last updated 04 Dec 2026 09:50.
+      © Copyright Tjark Miener.  Last updated 04 Dec 2026 20:39.
       <br/>
     
   </p>
