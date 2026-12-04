@@ -193,7 +193,7 @@ jobs:
           fi
 
           mkdir -p "$site_dir/$version_path"
-          rsync -a --delete docs/_build/html/ "$site_dir/$version_path/"
+          rsync -ac --delete docs/_build/html/ "$site_dir/$version_path/"
 
           update_main=false
           if [[ "$version_path" == "main" ]]; then
@@ -203,7 +203,7 @@ jobs:
             if git merge-base --is-ancestor FETCH_HEAD HEAD; then
               update_main=true
               mkdir -p "$site_dir/main"
-              rsync -a --delete docs/_build/html/ "$site_dir/main/"
+              rsync -ac --delete docs/_build/html/ "$site_dir/main/"
               python3 - "$site_dir/main" "$VERSION" <<'PY'
           import sys
           from pathlib import Path
@@ -221,7 +221,7 @@ jobs:
           fi
 
           if [[ "$update_main" == "true" ]]; then
-            rsync -a --delete \
+            rsync -ac --delete \
               --exclude='/.git' \
               --exclude='/.nojekyll' \
               --exclude='/main' \
@@ -239,16 +239,17 @@ jobs:
           fi
 
           mkdir -p "$RUNNER_TEMP/pages-artifact"
-          rsync -a --exclude='.git' "$site_dir/" "$RUNNER_TEMP/pages-artifact/"
+          rsync -ac --exclude='.git' "$site_dir/" "$RUNNER_TEMP/pages-artifact/"
           echo "artifact_name=github-pages-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - name: Upload GitHub Pages artifact
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.upload)
         uses: actions/upload-pages-artifact@v5
         with:
           name: ${{ steps.merge.outputs.artifact_name }}
           path: ${{ runner.temp }}/pages-artifact
 
   deploy-docs:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.upload)
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.upload)
     needs: prepare-pages
     runs-on: ubuntu-24.04
     permissions:
