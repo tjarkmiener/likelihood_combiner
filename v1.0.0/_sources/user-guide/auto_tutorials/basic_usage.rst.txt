@@ -215,16 +215,16 @@ implement another subclass.
 
  .. code-block:: none
 
-    <lklcom.jfactor.GeringerSameth object at 0x7face6ab1850>
+    <lklcom.jfactor.GeringerSameth object at 0x7f1acf112d20>
     {'Segue1': {'MAGIC': np.float64(18.94), 'IACT': np.float64(19.02), 'HAWC': np.float64(19.36)}, 'Draco': {'HAWC': np.float64(19.05), 'MAGIC': np.float64(18.01), 'IACT': np.float64(18.12)}, 'UrsaMajorII': {'MAGIC': np.float64(18.68), 'IACT': np.float64(18.79), 'HAWC': np.float64(19.42)}}
     {'Segue1': {'MAGIC': np.float64(0.37), 'IACT': np.float64(0.35), 'HAWC': np.float64(0.35)}, 'Draco': {'HAWC': np.float64(0.21), 'MAGIC': np.float64(0.18), 'IACT': np.float64(0.15)}, 'UrsaMajorII': {'MAGIC': np.float64(0.48), 'IACT': np.float64(0.46), 'HAWC': np.float64(0.42)}}
-    <lklcom.jfactor.GeringerSameth object at 0x7faccc6800e0>
+    <lklcom.jfactor.GeringerSameth object at 0x7f1acecde030>
     {'Segue1': {'IACT': np.float64(19.36)}}
     {'Segue1': {'IACT': np.float64(0.35)}}
-    <lklcom.jfactor.Bonnivard object at 0x7face4202900>
+    <lklcom.jfactor.Bonnivard object at 0x7f1acfa36630>
     {'UrsaMajorII': {'IACT': np.float64(18.9449)}}
     {'UrsaMajorII': {'IACT': np.float64(0.4038)}}
-    <lklcom.jfactor.Custom object at 0x7faccb62a1e0>
+    <lklcom.jfactor.Custom object at 0x7f1acec11d60>
     {'Segue1': {'IACT': 19.25}}
     {'Segue1': {'IACT': 0.25}}
 
@@ -366,13 +366,13 @@ directory.
 
     [1.0000000e-28 1.0230001e-28 1.0470000e-28 ... 9.5499997e-19 9.7720005e-19
      9.9999994e-19]
-    [12/03/26 20:48:07] INFO     Combining channel 'bb' across 31 simulations (j_nuisance=True)                             
-      Combining [bb]... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 31/31 sim: simu_30 0:01:15 < 0:00:00
-    [12/03/26 20:49:22] INFO     Combined 31 simulations for channel 'bb' in 75.7 s (0.409 sims/s) ->                       
+    [12/04/26 09:04:40] INFO     Combining channel 'bb' across 31 simulations (j_nuisance=True)                             
+      Combining [bb]... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 31/31 sim: simu_30 0:01:42 < 0:00:00
+    [12/04/26 09:06:22] INFO     Combined 31 simulations for channel 'bb' in 103 s (0.302 sims/s) ->                        
                                  /home/runner/.cache/lklcom/tutorial-output/basic_usage                                     
       Merging [basic_usage_results.hdf5]... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 31/31 file: bb_simu9.h5 0:00:00 < 0:00:00
-    [12/03/26 20:49:23] INFO     Merged 31 files into /home/runner/.cache/lklcom/tutorial-output/basic_usage_results.hdf5 in
-                                 0.183 s                                                                                    
+    [12/04/26 09:06:23] INFO     Merged 31 files into /home/runner/.cache/lklcom/tutorial-output/basic_usage_results.hdf5 in
+                                 0.243 s                                                                                    
 
 
 
@@ -428,10 +428,10 @@ the cluster script on the command line:
 
  .. code-block:: none
 
-      Cluster [WW] ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 31/31 sim: simu_30 0:02:35 < 0:00:00
+      Cluster [WW] ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 31/31 sim: simu_30 0:03:31 < 0:00:00
       Merging [basic_usage_results.hdf5]... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62/62 file: bb_simu9.h5 0:00:00 < 0:00:00
-    [12/03/26 20:51:58] INFO     Merged 62 files into /home/runner/.cache/lklcom/tutorial-output/basic_usage_results.hdf5 in
-                                 0.366 s                                                                                    
+    [12/04/26 09:09:55] INFO     Merged 62 files into /home/runner/.cache/lklcom/tutorial-output/basic_usage_results.hdf5 in
+                                 0.484 s                                                                                    
 
 
 
@@ -540,7 +540,7 @@ the output HDF5 file.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (3 minutes 53.048 seconds)
+   **Total running time of the script:** (5 minutes 16.536 seconds)
 
 
 .. _sphx_glr_download_user-guide_auto_tutorials_basic_usage.py:
